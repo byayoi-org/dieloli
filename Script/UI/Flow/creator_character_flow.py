@@ -230,6 +230,7 @@ def setting_age_tem_panel():
     if ans == "2":
         character_data.age = max(19, character_data.age)
     character.init_character_student_identity(0)
+    course.init_character_textbook(0)
     character_data.like_dressing_style = attr_calculation.get_like_dressing_style()
     character_handle.init_character_dormitory()
     character.init_character_birthday(0)

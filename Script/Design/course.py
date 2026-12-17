@@ -277,16 +277,26 @@ def init_all_character_knowledge():
 
 
 def init_student_textbook():
-    """
-    为所有学生，分发所在年级的所有教科书
-    """
+    """为所有学生分发所在年级的教科书"""
     for character_id in cache.character_data:
-        character_data = cache.character_data[character_id]
-        if 7 <= character_data.age <= 18:
-            grade_type = character_data.age - 7
-            for book_uid, book in game_config.config_book.items():
-                if book.type == grade_type:
-                    character_data.book_bag.add(book_uid)
+        init_character_textbook(character_id)
+
+
+def init_character_textbook(character_id: int):
+    """
+    按角色当前年龄更新教科书，保留其他书籍
+    Keyword arguments:
+    character_id -- 角色id
+    """
+    character_data = cache.character_data[character_id]
+    grade_type = character_data.age - 7
+    for book_uid, book in game_config.config_book.items():
+        if not constant.BookType.PRIMARY_SCHOOL_GRADE_1 <= book.type <= constant.BookType.SENIOR_HIGH_SCHOOL_GRADE_3:
+            continue
+        if book.type == grade_type:
+            character_data.book_bag.add(book_uid)
+        else:
+            character_data.book_bag.discard(book_uid)
 
 
 def init_character_knowledge(i: int):
