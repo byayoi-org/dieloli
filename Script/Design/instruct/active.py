@@ -71,9 +71,16 @@ def handle_move_to_classroom():
     character_data: game_type.Character = cache.character_data[0]
     if 0 in character_data.identity_data:
         identity_data: game_type.StudentIdentity = character_data.identity_data[0]
+        classroom = identity_data.classroom
+    elif 1 in character_data.identity_data:
+        in_class, _, week, session, _ = character.judge_character_in_class_time(0)
+        if not in_class:
+            return
+        classroom = next(iter(cache.teacher_class_time_data[0][week][session]))
+        character_data.identity_data[1].now_classroom = classroom
     else:
-        identity_data: game_type.TeacherIdentity = character_data.identity_data[1]
-    classroom_path = map_handle.get_map_system_path_for_str(identity_data.classroom)
+        return
+    classroom_path = map_handle.get_map_system_path_for_str(classroom)
     character_move.own_charcter_move(classroom_path)
 
 

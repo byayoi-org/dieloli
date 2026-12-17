@@ -1,6 +1,7 @@
 # -*- coding: UTF-8 -*-
-import time
+from functools import wraps
 from types import FunctionType
+from Script import Core
 from Script.Core import (
     text_handle, io_init, get_text,
     game_type, cache_control, hot_reload,
@@ -198,14 +199,7 @@ def _cmd_deal(order_number):
     Keyword arguments:
     order_number -- 对应命令数字
     """
-    global panel_allows_reload
-    # 指令中的移动确认、交易等嵌套输入不能中断外层操作。
-    previous = panel_allows_reload
-    panel_allows_reload = False
-    try:
-        cmd_map[order_number]()
-    finally:
-        panel_allows_reload = previous
+    cmd_map[order_number]()
 
 
 def _cmd_valid(order_number):
@@ -221,23 +215,79 @@ def _cmd_valid(order_number):
 
 __skip_flag__ = False
 exit_flag = False
-panel_allows_reload: bool = False
-""" 当前主面板能否安全地从头绘制 """
+panel_state: dict = {}
+""" 当前面板的临时选项和页码，不写入玩家存档 """
+panel_stack: list = []
+""" 打开的子面板入口、参数和上层面板的临时选项 """
+
+
+def keep_panel_options(*fields):
+    """
+    重绘时从新面板的默认值开始，仅恢复玩家已选的选项
+    Keyword arguments:
+    fields -- 需要保留的面板属性名
+    """
+    def decorator(func):
+        @wraps(func)
+        def draw_panel(self, *args, **kwargs):
+            depth = len(panel_stack)
+            for name, value in panel_state.pop(func.__qualname__, {}).items():
+                setattr(self, name, value)
+            try:
+                return func(self, *args, **kwargs)
+            except hot_reload.ReloadRequested:
+                state = panel_state if len(panel_stack) == depth else panel_stack[depth][3]
+                state[func.__qualname__] = {name: getattr(self, name) for name in fields}
+                raise
+
+        return draw_panel
+
+    return decorator
+
+
+def sub_panel(func: FunctionType) -> FunctionType:
+    """
+    记录可独立重绘的子面板，重载时无需重放打开面板的指令
+    Keyword arguments:
+    func -- 子面板绘制函数
+    """
+    @wraps(func)
+    def draw_panel(*args, **kwargs):
+        global panel_state
+        panel_stack.append((draw_panel, args, kwargs, panel_state))
+        panel_state = {}
+        return resume_panel()
+
+    return draw_panel
+
+
+def resume_panel():
+    """从最内层面板继续，关闭后按原顺序逐层刷新上级面板"""
+    func, args, kwargs, _ = panel_stack[-1]
+    result = func.__wrapped__(*args, **kwargs)
+    Core.flow_handle.panel_state = Core.flow_handle.panel_stack.pop()[3]
+    return result
+
+
+def save_panel_pages():
+    """仅在重载时恢复当前页码，以免平时切换分类也沿用旧页码"""
+    for state in [panel_state] + [parent for _, _, _, parent in panel_stack]:
+        if "pages" in state:
+            state["restore_pages"] = state.pop("pages")
 
 
 # 处理输入
-def order_deal(flag="order", print_order=True, donot_return_null_str=True, allow_reload=False):
+def order_deal(flag="order", print_order=True, donot_return_null_str=True):
     """
     处理命令函数
     Keyword arguments:
     flag -- 类型，默认为order
     print_order -- 是否将输入的order输出到屏幕上
     donot_return_null_str -- 不接受输入空字符串
-    allow_reload -- 是否允许重载后重新进入当前面板
     """
     global __skip_flag__
     __skip_flag__ = False
-    order = hot_reload.read_order(allow_reload)
+    order = hot_reload.read_order()
     if not donot_return_null_str and order == "":
         return ""
     if print_order and order != "":
@@ -287,7 +337,7 @@ def askfor_all(input_list: list, print_order=True):
     global wait_switch
     while 1:
         wait_switch = True
-        order = order_deal("str", print_order, allow_reload=panel_allows_reload)
+        order = order_deal("str", print_order)
         if order in input_list:
             if _cmd_valid(order):
                 _cmd_deal(order)
@@ -347,8 +397,12 @@ def askfor_int(print_order=True):
 def askfor_wait():
     """用于请求一个暂停动作，输入任何数都可以继续"""
     cache.wframe_mouse.mouse_leave_cmd = 1
-    askfor_str(donot_return_null_str=False)
-    cache.wframe_mouse.mouse_leave_cmd = 0
+    Core.flow_handle.wait_switch = True
+    try:
+        hot_reload.read_order(wait_for_continue=True)
+    finally:
+        Core.flow_handle.wait_switch = False
+        Core.cache_control.cache.wframe_mouse.mouse_leave_cmd = 0
 
 
 def open_eventbox():

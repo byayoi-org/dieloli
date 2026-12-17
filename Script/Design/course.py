@@ -24,7 +24,7 @@ def init_phase_course_hour():
                 if not now_course_set:
                     break
                 now_course_id = random.choice(list(now_course_set))
-                now_course_value = random.randint(1, 18)
+                now_course_value = random.randint(1, constant.School.MAX_TEACHING_HOURS)
                 if now_course_value <= now_session_max:
                     now_session_max -= now_course_value
                     now_phase_course_data[now_course_id] = now_course_value
@@ -123,239 +123,118 @@ def get_character_school_phase(character_id: int) -> (int, int):
     return 0, 0
 
 
+teacher_data = {}
+""" 各教师每周已分配的课时数 """
+teacher_course_data = {}
+""" 各教师已分配的科目 """
+
+
 def init_class_teacher():
-    """
-    初始化各班级任课老师
-    """
-    teacher_index = len(cache.teacher_course_experience[0].keys())
-    course_max_a = 0
-    course_max_b = 0
-    for school_id in cache.course_data:
-        for phase in cache.course_data[school_id]:
-            course_max_a += len(cache.course_data[school_id][phase].keys()) * 3
-            for course in cache.course_data[school_id][phase]:
-                if cache.course_data[school_id][phase][course] > 7:
-                    course_max_b += 3
-                else:
-                    course_max_b += 1.5
-    if teacher_index >= course_max_a:
-        course_distribution_a()
-    elif teacher_index >= course_max_b:
-        course_distribution_b()
+    """按各年级现有课表重新分配全校教师，不改变学生班级和各科上课时间"""
+    teacher_data.clear()
+    teacher_course_data.clear()
+    cache.classroom_teacher_data.clear()
+    cache.class_timetable_teacher_data.clear()
+    lessons = []
+    for school_id, phases in cache.course_time_table_data.items():
+        school = game_config.config_school[school_id]
+        for phase, timetable in phases.items():
+            classroom_tag = f"Classroom_{school.min_age + phase - 6}"
+            classes = cache.classroom_teacher_data.setdefault(classroom_tag, {})
+            schedules = cache.class_timetable_teacher_data.setdefault(school_id, {}).setdefault(phase, {})
+            course_times = {}
+            for day, sessions in timetable.items():
+                for session, course in sessions.items():
+                    course_times.setdefault(course, []).append((day, session))
+            for classroom in constant.place_data[classroom_tag]:
+                classes[classroom] = {}
+                schedules[classroom] = {}
+                for course, times in course_times.items():
+                    teachers = []
+                    classes[classroom][course] = teachers
+                    # 补足年级总课时后，单科课时可能超过一位教师的周上限。
+                    for group in value_handle.list_of_groups(times, constant.School.MAX_TEACHING_HOURS):
+                        lessons.append((course, set(group), teachers, schedules[classroom]))
+    # 先安排大课时科目，优先让成年玩家教授自己经验最高的科目。
+    lessons.sort(key=lambda lesson: len(lesson[1]), reverse=True)
+    player_courses = {
+        course: scores[0] for course, scores in cache.teacher_course_experience.items() if 0 in scores
+    }
+    if player_courses and lessons:
+        preferred = max(lessons, key=lambda lesson: player_courses.get(lesson[0], -1))
+        lessons.remove(preferred)
+        lessons.insert(0, preferred)
+    candidates = {
+        course: list(value_handle.sorted_dict_for_values(scores))
+        for course, scores in cache.teacher_course_experience.items()
+    }
+    occupied = {}
+    for course, times, teachers, schedule in lessons:
+        available = candidates.get(course, [])
+        if course in player_courses and 0 not in teacher_data:
+            teacher = 0
+        else:
+            teacher = _select_teacher(available, course, times, occupied)
+        if teacher is None:
+            continue
+        teachers.append(teacher)
+        teacher_data[teacher] = teacher_data.get(teacher, 0) + len(times)
+        teacher_course_data.setdefault(teacher, set()).add(course)
+        occupied.setdefault(teacher, set()).update(times)
+        for day, session in times:
+            schedule.setdefault(day, {})[session] = teacher
+
+
+def _select_teacher(available: list, course: int, times: set, occupied: dict) -> int | None:
+    """优先分配尚未任课的教师，兼课时检查课时上限和时间冲突"""
+    for teacher in available:
+        if teacher not in teacher_data:
+            return teacher
+    for teacher in available:
+        if teacher_data[teacher] + len(times) > constant.School.MAX_TEACHING_HOURS:
+            continue
+        if course not in teacher_course_data[teacher] and not occupied[teacher] & times:
+            return teacher
+    return None
 
 
 def init_teacher_table():
-    """初始化教师上课时间数据"""
-    teacher_table = {}
-    for school_id in cache.course_time_table_data:
-        for phase in cache.course_time_table_data[school_id]:
-            class_time_table = cache.course_time_table_data[school_id][phase]
-            phase_room_id = 0
-            if school_id == 0:
-                phase_room_id = 1 + phase
-            elif school_id == 1:
-                phase_room_id = 7 + phase
-            else:
-                phase_room_id = 10 + phase
-            if f"Classroom_{phase_room_id}" not in cache.classroom_teacher_data:
-                continue
-            classroom_list = constant.place_data[f"Classroom_{phase_room_id}"]
-            for day in class_time_table:
-                for classroom in classroom_list:
-                    if classroom not in cache.classroom_teacher_data[f"Classroom_{phase_room_id}"]:
-                        continue
-                    for i in class_time_table[day]:
-                        now_course = class_time_table[day][i]
-                        if (
-                            now_course
-                            not in cache.classroom_teacher_data[f"Classroom_{phase_room_id}"][
-                                classroom
-                            ]
-                        ):
-                            continue
-                        for now_teacher in cache.classroom_teacher_data[
-                            f"Classroom_{phase_room_id}"
-                        ][classroom][now_course]:
-                            character_data = cache.character_data[now_teacher]
-                            character_data.identity_data[1] = game_type.TeacherIdentity()
-                            cache.teacher_character_set.add(now_teacher)
-                            character_data.identity_data[1].officeroom = map_handle.get_map_system_path_str_for_list(constant.place_data[f"Office_{phase_room_id}"])
-                            teacher_table.setdefault(now_teacher, 0)
-                            if teacher_table[now_teacher] < 18:
-                                teacher_table[now_teacher] += 1
-                                cache.teacher_class_time_table.setdefault(day, {})
-                                cache.teacher_class_time_table[day].setdefault(school_id, {})
-                                cache.teacher_class_time_table[day][school_id].setdefault(phase, {})
-                                cache.teacher_class_time_table[day][school_id][phase].setdefault(
-                                    i, {}
-                                )
-                                cache.teacher_class_time_table[day][school_id][phase][i][
-                                    now_teacher
-                                ] = {classroom: now_course}
-                                cache.class_timetable_teacher_data.setdefault(school_id, {})
-                                cache.class_timetable_teacher_data[school_id].setdefault(phase, {})
-                                cache.class_timetable_teacher_data[school_id][phase].setdefault(
-                                    classroom, {}
-                                )
-                                cache.class_timetable_teacher_data[school_id][phase][
-                                    classroom
-                                ].setdefault(day, {})
-                                cache.class_timetable_teacher_data[school_id][phase][classroom][
-                                    day
-                                ][i] = now_teacher
-                                teacher_timetable = game_type.TeacherTimeTable()
-                                teacher_timetable.class_room = (
-                                    map_handle.get_map_system_path_for_str(classroom)
-                                )
-                                teacher_timetable.class_times = i
-                                teacher_timetable.course = now_course
-                                cache.teacher_class_week_day_data.setdefault(now_teacher, set())
-                                if day not in cache.teacher_class_week_day_data[now_teacher]:
-                                    cache.teacher_class_week_day_data[now_teacher].add(day)
-                                now_config_id = game_config.config_school_session_data[school_id][i]
-                                now_config = game_config.config_school_session[now_config_id]
-                                teacher_timetable.time = now_config.start_time
-                                teacher_timetable.week_day = day
-                                teacher_timetable.end_time = now_config.end_time
-                                cache.teacher_school_timetable.setdefault(now_teacher, [])
-                                cache.teacher_school_timetable[now_teacher].append(
-                                    teacher_timetable
-                                )
-                                cache.teacher_class_time_data.setdefault(now_teacher, {})
-                                cache.teacher_class_time_data[now_teacher].setdefault(day, {})
-                                cache.teacher_class_time_data[now_teacher][day].setdefault(i, {})
-                                cache.teacher_class_time_data[now_teacher][day][i][classroom] = now_course
-
-
-def course_abmain_distribution():
-    """
-    课时分配流程AB通用主课时分配流程
-    """
-    for phase in range(12, 0, -1):
-        school_id = 0
-        school_phase = 0
-        if phase <= 6:
-            school_phase = phase - 1
-        elif phase > 6 and phase <= 9:
-            school_id = 1
-            school_phase = phase - 7
-        elif phase > 9:
-            school_id = 2
-            school_phase = phase - 10
-        class_list = constant.place_data["Classroom_" + str(phase)]
-        cache.classroom_teacher_data.setdefault("Classroom_" + str(phase), {})
-        for classroom in class_list:
-            cache.classroom_teacher_data["Classroom_" + str(phase)].setdefault(classroom, {})
-            for course in cache.course_data[school_id][school_phase]:
-                now_teacher_data = value_handle.sorted_dict_for_values(cache.teacher_course_experience[course])
-                now_course_index = cache.course_data[school_id][school_phase][course]
-                cache.classroom_teacher_data["Classroom_" + str(phase)][classroom].setdefault(course, [])
-                for teacher in now_teacher_data:
-                    if now_course_index > 9:
-                        teacher_data.setdefault(teacher, 0)
-                        teacher_course_data.setdefault(teacher, set())
-                        if teacher_data[teacher] + now_course_index > 18:
-                            continue
-                        if course in teacher_course_data[teacher]:
-                            continue
-                    else:
-                        if teacher in teacher_data:
-                            continue
-                        teacher_data.setdefault(teacher, 0)
-                        teacher_course_data.setdefault(teacher, set())
-                    cache.classroom_teacher_data["Classroom_" + str(phase)][classroom][course].append(teacher)
-                    teacher_data[teacher] += now_course_index
-                    teacher_course_data[teacher].add(course)
-                    break
-
-
-teacher_data = {}
-teacher_course_data = {}
-
-
-def course_distribution_a():
-    """课时分配流程A"""
-    course_abmain_distribution()
-    for phase in range(1, 13):
-        school_id = 0
-        school_phase = 0
-        if phase >= 6:
-            school_phase = phase - 1
-        elif phase > 6 and phase <= 9:
-            school_id = 1
-            school_phase = phase - 7
-        elif phase > 9:
-            school_id = 2
-            school_phase = phase - 10
-        classroom_list = constant.place_data["Classroom_" + str(phase)]
-        cache.classroom_teacher_data.setdefault("Classroom_" + str(phase), {})
-        for classroom in classroom_list:
-            cache.classroom_teacher_data["Classroom_" + str(phase)].setdefault(classroom, {})
-            for course in cache.course_data[school_id][school_phase]:
-                now_course_index = cache.course_data[school_id][school_phase][course]
-                if cache.course_data[school_id][school_phase][course] <= 9:
-                    cache.classroom_teacher_data["Classroom_" + str(phase)][classroom].setdefault(
-                        course, []
-                    )
-                    now_teacher_data = value_handle.sorted_dict_for_values(
-                        cache.teacher_course_experience[course]
-                    )
-                    for teacher in now_teacher_data:
-                        teacher_data.setdefault(teacher, 0)
-                        teacher_course_data.setdefault(teacher, set())
-                        if teacher_data[teacher] + now_course_index > 18:
-                            continue
-                        if course in teacher_course_data[teacher]:
-                            continue
-                        cache.classroom_teacher_data["Classroom_" + str(phase)][classroom][
-                            course
-                        ].append(teacher)
-                        teacher_data[teacher] += now_course_index
-                        teacher_course_data[teacher].add(course)
-                        break
-
-
-def course_distribution_b():
-    """课时分配流程B"""
-    course_abmain_distribution()
-    for phase in range(1, 13):
-        school_id = 0
-        school_phase = 0
-        if phase <= 6:
-            school_phase = phase - 1
-        elif phase > 6 and phase <= 9:
-            school_id = 1
-            school_phase = phase - 7
-        elif phase > 9:
-            school_id = 2
-            school_phase = phase - 10
-        classroom_list = constant.place_data["Classroom_" + str(phase)]
-        cache.classroom_teacher_data.setdefault("Classroom_" + str(phase), {})
-        for course in cache.course_data[school_id][school_phase]:
-            now_course_index = cache.course_data[school_id][school_phase][course]
-            now_teacher_data = value_handle.sorted_dict_for_values(cache.teacher_course_experience[course])
-            for classroom in classroom_list:
-                cache.classroom_teacher_data["Classroom_" + str(phase)].setdefault(classroom, {})
-                cache.classroom_teacher_data["Classroom_" + str(phase)][classroom].setdefault(course, [])
-                for teacher in now_teacher_data:
-                    if now_course_index <= 9:
-                        teacher_data.setdefault(teacher, 0)
-                        teacher_course_data.setdefault(teacher, set())
-                        if teacher_data[teacher] + now_course_index > 18:
-                            continue
-                        if course in teacher_course_data[teacher]:
-                            continue
-                    else:
-                        if teacher in teacher_data:
-                            continue
-                        teacher_data.setdefault(teacher, 0)
-                        teacher_course_data.setdefault(teacher, set())
-                    cache.classroom_teacher_data["Classroom_" + str(phase)][classroom][
-                        course
-                    ].append(teacher)
-                    teacher_data[teacher] += now_course_index
-                    teacher_course_data[teacher].add(course)
-                    break
+    """清除旧任课身份和课表索引，按班级每个课时的任课教师重建"""
+    for teacher_id in cache.teacher_character_set:
+        cache.character_data[teacher_id].identity_data.pop(1, None)
+    cache.teacher_character_set.clear()
+    cache.teacher_school_timetable.clear()
+    cache.teacher_class_week_day_data.clear()
+    cache.teacher_class_time_table.clear()
+    cache.teacher_class_time_data.clear()
+    for school_id, phases in cache.class_timetable_teacher_data.items():
+        school = game_config.config_school[school_id]
+        for phase, classes in phases.items():
+            grade = school.min_age + phase - 6
+            for classroom, days in classes.items():
+                for day, sessions in days.items():
+                    timetable = cache.teacher_class_time_table.setdefault(day, {}).setdefault(school_id, {})
+                    for session, teacher in sessions.items():
+                        if teacher not in cache.teacher_character_set:
+                            identity = game_type.TeacherIdentity()
+                            identity.officeroom = constant.place_data[f"Office_{grade}"][0]
+                            cache.character_data[teacher].identity_data[identity.cid] = identity
+                            cache.teacher_character_set.add(teacher)
+                        course = cache.course_time_table_data[school_id][phase][day][session]
+                        timetable.setdefault(phase, {}).setdefault(session, {})[teacher] = {classroom: course}
+                        cache.teacher_class_week_day_data.setdefault(teacher, set()).add(day)
+                        teacher_day = cache.teacher_class_time_data.setdefault(teacher, {}).setdefault(day, {})
+                        teacher_day[session] = {classroom: course}
+                        session_id = game_config.config_school_session_data[school_id][session]
+                        session_config = game_config.config_school_session[session_id]
+                        lesson = game_type.TeacherTimeTable()
+                        lesson.class_room = map_handle.get_map_system_path_for_str(classroom)
+                        lesson.class_times = session
+                        lesson.course = course
+                        lesson.time = session_config.start_time
+                        lesson.week_day = day
+                        lesson.end_time = session_config.end_time
+                        cache.teacher_school_timetable.setdefault(teacher, []).append(lesson)
 
 
 def init_phase_course_hour_experience():
@@ -416,6 +295,8 @@ def init_character_knowledge(i: int):
     Keyword arguments:
     i -- 角色id
     """
+    for experience in cache.teacher_course_experience.values():
+        experience.pop(i, None)
     init_experience_for_grade(i)
     if cache.character_data[i].age > 18:
         character_data = cache.character_data[i]

@@ -1,4 +1,4 @@
-"""游戏线程在主面板等待输入时重新执行入口，保留 Qt 窗口和当前进度。"""
+"""游戏线程在当前输入点重载代码，保留 Qt 窗口、面板和游戏进度。"""
 import gc
 import importlib
 import io
@@ -23,14 +23,18 @@ _root = Path(__file__).resolve().parents[2]
 """ 游戏根目录 """
 _versions: dict | None = None
 """ 自动重载上次尝试读取的文件版本，关闭时为 None """
-_pending: bool = False
-""" 在创建角色、执行指令或等待文本时收到的重载请求 """
 _previous_modules: dict | None = None
 """ 新流程首次等待输入前保留旧模块，供回退使用 """
+_redraw: bool = False
+""" 文本暂停时已切换版本，当前操作结束后用新代码绘制下一页 """
 
 
 class ReloadRequested(Exception):
     """退出旧面板和主循环，在游戏线程中切换版本"""
+
+
+class RedrawRequested(ReloadRequested):
+    """已在文本暂停处重载，只需释放上一次操作的调用栈"""
 
 
 def init(auto_reload: bool):
@@ -66,9 +70,9 @@ def _source_versions() -> dict:
     return versions
 
 
-def _wait_for_order(allow_reload: bool):
-    """仅在主面板空闲时轮询文件，连续两次相同才处理，以免读到保存中的文件"""
-    if not allow_reload or _versions is None:
+def _wait_for_order():
+    """等待输入时轮询文件，连续两次相同才处理，以免读到保存中的文件"""
+    if _versions is None:
         return io_init.get_order()
     previous = None
     while True:
@@ -81,29 +85,30 @@ def _wait_for_order(allow_reload: bool):
             previous = current
 
 
-def read_order(allow_reload: bool) -> str:
+def read_order(wait_for_continue: bool = False) -> str:
     """
     在游戏线程处理重载请求，其他输入按原顺序交给面板
     Keyword arguments:
-    allow_reload -- 当前输入点是否允许重新进入面板
+    wait_for_continue -- 当前是否在等待玩家继续未完成的操作
     Return arguments:
     str -- 玩家输入
     """
-    global _pending, _versions
+    global _redraw
+    if _redraw and not wait_for_continue:
+        _redraw = False
+        raise RedrawRequested
     if _previous_modules is not None:
         _commit()
     while True:
-        if allow_reload and _pending:
-            _pending = False
-            if _versions is not None:
-                _versions = _source_versions()
-            raise ReloadRequested
-        order = _wait_for_order(allow_reload)
+        order = Core.hot_reload._wait_for_order()
         if order is not main_frame.window.reload_request:
             return order
-        _pending = True
-        if not allow_reload:
-            io_init.put_queue({"reload_status": _("将在返回主面板后重载游戏代码")})
+        if Core.hot_reload._versions is not None:
+            Core.hot_reload._versions = Core.hot_reload._source_versions()
+        if not wait_for_continue:
+            raise ReloadRequested
+        # 事件和结算可能只执行了一半，不能离开调用栈或重复执行。
+        Core.hot_reload.reload_game(continue_action=True)
 
 
 class GameSourceLoader(SourceFileLoader):
@@ -134,6 +139,9 @@ class GameModuleFinder:
 class ProgressPickler(pickle.Pickler):
     """沿用存档序列化方式，让已有游戏对象先取得新版构造函数的默认字段"""
 
+    live_objects: list | None = None
+    """ 暂停中的操作仍持有的游戏数据对象 """
+
     def reducer_override(self, obj):
         """新对象使用新版类型，之后再覆盖已有字段，保留对象之间的引用关系"""
         if type(obj).__module__ != game_type.__name__:
@@ -141,10 +149,12 @@ class ProgressPickler(pickle.Pickler):
         args = ()
         if isinstance(obj, game_type.InteractionSession):
             args = (obj.initiator, [], obj.type)
+        if self.live_objects is not None:
+            self.live_objects.append((obj, args))
         return type(obj), args, vars(obj)
 
 
-def _save_progress() -> bytes:
+def _save_progress(live_objects: list | None = None):
     """在内存中暂存局内数据及后台任务进度，不读写玩家存档"""
     # 地图布局和场景描述由新配置生成，只移交局内的角色位置和互动。
     progress = vars(cache).copy()
@@ -156,34 +166,45 @@ def _save_progress() -> bytes:
         if scene.character_list or social_fields:
             occupants[path] = (scene.character_list, social_fields)
     stream = io.BytesIO()
-    ProgressPickler(stream, protocol=pickle.HIGHEST_PROTOCOL).dump((
+    data = (
         progress, occupants, cache_control.achieve, Design.course.teacher_data, Design.course.teacher_course_data,
         Design.ai_api.now_ai_score, Design.ai_api.add_score, Design.ai_run.action_sequence,
-    ))
-    return stream.getvalue()
+    )
+    pickler = ProgressPickler(stream, protocol=pickle.HIGHEST_PROTOCOL)
+    pickler.live_objects = live_objects
+    panels = (Core.flow_handle.panel_stack, Core.flow_handle.panel_state)
+    if live_objects is not None:
+        # 仅遍历进度，收集暂停的调用栈仍引用的对象。子面板入口单独切换到新版。
+        pickler.dump(data)
+        return data, pickle.dumps(panels, protocol=pickle.HIGHEST_PROTOCOL)
+    pickler.dump((data, panels))
+    return None, stream.getvalue()
 
 
-def _restore_progress(progress: bytes):
+def _restore_progress(progress):
     """将进度恢复到已完成配置初始化的新版缓存中"""
     # 字体及字号由 Qt 按实际屏幕尺寸计算，配置文件中的字号可能为 0。
     old_config = main_frame.normal_config.config_normal
     Config.normal_config.config_normal.font = old_config.font
     Config.normal_config.config_normal.font_size = old_config.font_size
     Config.normal_config.config_normal.order_font_size = old_config.order_font_size
+    data, serialized = progress
+    if data is None:
+        data, panels = pickle.loads(serialized)
+    else:
+        panels = pickle.loads(serialized)
+    Core.flow_handle.panel_stack, Core.flow_handle.panel_state = panels
     (
         saved_cache, occupants, achieve, Design.course.teacher_data, Design.course.teacher_course_data,
         Design.ai_api.now_ai_score, Design.ai_api.add_score, Design.ai_run.action_sequence,
-    ) = pickle.loads(progress)
+    ) = data
     cache.__dict__.update(saved_cache)
     for path, (characters, social_fields) in occupants.items():
         scene = cache.scene_data[path]
         scene.character_list = characters
         scene.social_fields = social_fields
     cache_control.achieve.__dict__.update(achieve.__dict__)
-    if (
-        cache.now_panel_id == Design.constant.Panel.CREATOR_CHARACTER
-        or not callable(Design.constant.panel_data.get(cache.now_panel_id))
-    ):
+    if not callable(Design.constant.panel_data.get(cache.now_panel_id)):
         raise ValueError(_("无法重新进入当前面板 {panel_id}").format(panel_id=cache.now_panel_id))
 
 
@@ -203,13 +224,18 @@ def _detach_modules() -> dict:
     return modules
 
 
-def reload_game():
-    """停下旧流程并重新执行游戏入口，首次重绘成功后才启用新后台任务"""
+def reload_game(continue_action: bool = False):
+    """
+    重新执行游戏入口，面板重绘成功或暂停中的操作就绪后再切换后台任务
+    Keyword arguments:
+    continue_action -- 是否保留文本暂停处尚未完成的操作
+    """
     global _previous_modules
     io_init.put_queue({"reload_status": _("正在重载游戏代码…")})
     try:
         Core.game_init.stop_workers()
-        progress = _save_progress()
+        live_objects = [] if continue_action else None
+        progress = _save_progress(live_objects)
         previous_routes = Config.map_config.route_cache
         _previous_modules = _detach_modules()
         importlib.invalidate_caches()
@@ -235,6 +261,43 @@ def reload_game():
         if not rollback(error):
             Core.game_init.start_workers()
             _report_error(error)
+        return
+    if continue_action:
+        try:
+            Core.hot_reload._continue_action(live_objects)
+        except Exception as error:
+            if not Core.hot_reload.rollback(error):
+                raise
+
+
+def _continue_action(live_objects: list):
+    """保留文本暂停处的局部引用，后续函数调用切换到新版游戏代码"""
+    global _redraw
+    changed = []
+    try:
+        for obj, args in live_objects:
+            old_type = type(obj)
+            new_type = getattr(game_type, old_type.__name__)
+            defaults = vars(new_type(*args))
+            missing = defaults.keys() - vars(obj).keys()
+            obj.__class__ = new_type
+            changed.append((obj, old_type, missing))
+            for name in missing:
+                setattr(obj, name, defaults[name])
+        Core.flow_handle.wait_switch = True
+        _commit()
+    except Exception:
+        for obj, old_type, missing in changed:
+            obj.__class__ = old_type
+            for name in missing:
+                vars(obj).pop(name, None)
+        raise
+    _redraw = True
+    # 目前正在执行的帧仍使用旧模块的全局字典，保留其局部变量和返回位置。
+    for frame, _ in traceback.walk_stack(None):
+        name = frame.f_globals.get("__name__", "")
+        if name.startswith("Script.") and name in sys.modules:
+            frame.f_globals.update(vars(sys.modules[name]))
 
 
 def _commit():

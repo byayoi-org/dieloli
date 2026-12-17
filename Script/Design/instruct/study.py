@@ -93,7 +93,7 @@ def handle_teach_a_lesson():
     for timetable in timetable_list:
         if timetable.week_day != now_week:
             continue
-        if timetable.time <= now_time_value and timetable.end_time <= now_time_value:
+        if timetable.time <= now_time_value <= timetable.end_time:
             now_value = int(now_time_value / 100) * 60 + now_time_value % 100
             end_value = int(timetable.end_time / 100) * 60 + timetable.end_time % 100
             end_time = end_value - now_value + 1

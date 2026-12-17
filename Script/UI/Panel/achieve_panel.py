@@ -34,6 +34,7 @@ class AchievePanel:
             now_list, AchieveInfoDraw, 10, 1, self.width, True, True
         )
 
+    @flow_handle.sub_panel
     def draw(self):
         """绘制对象"""
         while 1:

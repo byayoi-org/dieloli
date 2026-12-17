@@ -13,6 +13,7 @@ from Script.Design.constant.instruct import Instruct
 from Script.Design.constant.instruct_type import InstructType
 from Script.Design.constant.panel import Panel
 from Script.Design.constant.premise import Premise
+from Script.Design.constant.school import School
 from Script.Design.constant.state_machine import StateMachine
 
 

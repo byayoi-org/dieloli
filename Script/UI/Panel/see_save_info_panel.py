@@ -45,6 +45,7 @@ class SeeSaveListPanel:
         )
         """ 页面控制对象 """
 
+    @flow_handle.sub_panel
     def draw(self):
         """绘制对象"""
         while 1:
@@ -140,6 +141,7 @@ class SaveInfoDraw:
         now_draw.width = self.width
         now_draw.draw()
 
+    @flow_handle.sub_panel
     def draw_save_handle(self):
         """处理读写存档"""
         py_cmd.clr_cmd()

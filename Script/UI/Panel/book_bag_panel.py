@@ -114,6 +114,7 @@ class ReadBookDraw:
         """绘制对象"""
         self.now_draw.draw()
 
+    @flow_handle.sub_panel
     def select_book(self):
         """显示书籍详情在事件面板并等待阅读确认"""
         from Script.Core import io_init, py_cmd

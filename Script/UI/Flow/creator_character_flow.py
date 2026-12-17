@@ -1,6 +1,4 @@
 import random
-from functools import wraps
-from typing import List
 from types import FunctionType
 from Script.Core import get_text, game_type, cache_control, flow_handle, py_cmd, save_handle
 from Script.Design import (
@@ -49,6 +47,12 @@ def creator_character_panel():
     character_handle.init_character_list()
     character.init_attr(0)
     game_start()
+    cache.now_panel_id = constant.Panel.CONFIRM_CHARACTER
+
+
+@handle_panel.add_panel(constant.Panel.CONFIRM_CHARACTER)
+def confirm_character_panel():
+    """确认已生成的角色，玩家确认后才入场并建立自动存档"""
     confirm_character_attr_panel()
     character_handle.init_character_position()
     cache_control.achieve.create_npc_index += len(cache.character_data)
@@ -67,8 +71,8 @@ def game_start():
     interest.init_character_interest()
     course.init_all_character_knowledge()
     course.init_student_textbook()
-    course.init_class_teacher()
     course.init_class_time_table()
+    course.init_class_teacher()
     course.init_teacher_table()
     cooking.init_recipes()
     cooking.init_restaurant_data()
@@ -85,12 +89,13 @@ def game_start():
 
 def confirm_character_attr_panel():
     """确认角色属性面板"""
-    attr_panel_id = ""
+    attr_panel_id = flow_handle.panel_state.get("attr_panel_id", "")
     while 1:
         py_cmd.clr_cmd()
         now_attr_panel = see_character_info_panel.SeeCharacterInfoPanel(0, width)
-        if attr_panel_id != "":
+        if attr_panel_id in now_attr_panel.draw_data:
             now_attr_panel.change_panel(attr_panel_id)
+        flow_handle.panel_state["attr_panel_id"] = now_attr_panel.now_panel
         askfor_panel = panel.OneMessageAndSingleColumnButton()
         line_feed_draw.draw()
         now_attr_panel.draw()
@@ -135,6 +140,7 @@ def confirm_character_attr_panel():
         attr_panel_id = now_attr_panel.now_panel
 
 
+@flow_handle.sub_panel
 def change_name():
     """询问更改名字"""
     py_cmd.clr_cmd()
@@ -164,6 +170,7 @@ def change_name():
         break
 
 
+@flow_handle.sub_panel
 def input_sex_panel() -> bool:
     """
     选择性别面板
@@ -196,6 +203,7 @@ def input_sex_panel() -> bool:
         character_data.chest = attr_calculation.get_chest(character_data.chest_tem, character_data.birthday)
 
 
+@flow_handle.sub_panel
 def setting_age_tem_panel():
     """设置年龄模板"""
     py_cmd.clr_cmd()
@@ -218,6 +226,9 @@ def setting_age_tem_panel():
     button_panel.draw()
     ans = flow_handle.askfor_all(return_list.keys())
     character_data.age = attr_calculation.get_age(int(ans))
+    # 成年选项的模板包含 18 岁，学校仍将 18 岁角色分配到高三。
+    if ans == "2":
+        character_data.age = max(19, character_data.age)
     character.init_character_student_identity(0)
     character_data.like_dressing_style = attr_calculation.get_like_dressing_style()
     character_handle.init_character_dormitory()
@@ -226,15 +237,20 @@ def setting_age_tem_panel():
     character.init_character_height(0)
     character.init_character_weight_and_bodyfat(0)
     character.init_character_measurements(0)
+    character_data.knowledge.clear()
+    character_data.language.clear()
+    character.init_character_mother_tongue(0)
     course.init_character_knowledge(0)
     attr_calculation.init_character_hp_and_mp(0)
     course.init_class_teacher()
+    course.init_teacher_table()
     now_id = int(ans)
     if now_id in {1, 2}:
         character_data.chest_tem = attr_calculation.get_rand_npc_chest_tem()
         character_data.chest = attr_calculation.get_chest(character_data.chest_tem, character_data.birthday)
 
 
+@flow_handle.sub_panel
 def setting_weight_panel():
     """设置体重模板"""
     py_cmd.clr_cmd()

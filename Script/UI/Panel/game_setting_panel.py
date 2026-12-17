@@ -34,6 +34,7 @@ class GameSettingPanel:
         self.now_panel = _("语言")
         """ 当前的面板 """
 
+    @flow_handle.keep_panel_options("now_panel")
     def draw(self):
         """绘制对象"""
         title_draw = draw.TitleLineDraw(_("游戏设置"),self.width)

@@ -56,7 +56,7 @@ def start_workers():
 
 
 def stop_workers():
-    """在主面板等待输入时停止后台任务，避免旧代码继续处理指令"""
+    """停止后台任务，避免旧代码继续处理指令"""
     ai_run.stop_observing()
     ai_api.stop_server()
     handle_instruct.stop_worker()
@@ -66,8 +66,10 @@ def run():
     """执行当前版本的主流程，切换代码前先退出旧面板和主循环"""
     try:
         init(start_flow.start_frame)
-    except hot_reload.ReloadRequested:
-        hot_reload.reload_game()
+    except hot_reload.ReloadRequested as request:
+        flow_handle.save_panel_pages()
+        if not isinstance(request, hot_reload.RedrawRequested):
+            hot_reload.reload_game()
     except Exception as error:
         if not hot_reload.rollback(error):
             with open(error_path, "a") as error_file:

@@ -244,6 +244,7 @@ class WearClothingListPanel:
                 now_list, ChangeClothingDraw, 10, 1, width, 1, 1
             )
 
+    @flow_handle.sub_panel
     def draw(self):
         """绘制对象"""
         py_cmd.clr_cmd()

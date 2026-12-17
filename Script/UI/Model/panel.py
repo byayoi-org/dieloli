@@ -714,6 +714,8 @@ class PageHandlePanel:
     def update(self):
         """更新绘制对象"""
         self.return_list = []
+        pages = flow_handle.panel_state.get("restore_pages", {})
+        self.now_page = pages.pop(self.draw_type, self.now_page)
         start_id = self.now_page * self.limit
         total_page = int((len(self.text_list) - 1) / self.limit)
         if start_id >= len(self.text_list):
@@ -798,6 +800,7 @@ class PageHandlePanel:
 
     def draw(self):
         """绘制面板"""
+        flow_handle.panel_state.setdefault("pages", {})[self.draw_type] = self.now_page
         for value in self.draw_list:
             value.draw()
 

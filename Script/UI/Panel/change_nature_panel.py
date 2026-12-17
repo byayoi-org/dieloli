@@ -27,6 +27,7 @@ class ChangeNaturePanel:
         self.nature: Dict[int, int] = player_data.nature.copy()
         """ 当前的角色性格数据 """
 
+    @flow_handle.sub_panel
     def draw(self):
         """ 绘制对象 """
         while 1:

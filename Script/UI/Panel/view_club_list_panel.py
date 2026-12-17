@@ -114,6 +114,7 @@ class ClubInfoDraw:
         """ 绘制对象 """
         self.now_draw.draw()
 
+    @flow_handle.sub_panel
     def ask_join_club(self):
         """ 点击后询问是否加入社团 """
         py_cmd.clr_cmd()

@@ -9,37 +9,29 @@ _: FunctionType = get_text._
 """ 翻译api """
 
 
+@flow_handle.sub_panel
 def own_charcter_move(target_scene: list):
     """
     主角寻路至目标场景
     Keyword arguments:
     target_scene -- 寻路目标场景(在地图系统下的绝对坐标)
     """
-    reset_target_judge = True
-    while 1:
+    while cache.character_data[0].position != target_scene:
+        # 到达中途场景后先询问，重载时从本次询问继续，不重复移动和结算。
+        if flow_handle.panel_state.get("moved") and ask_own_black_move():
+            cache.now_panel_id = constant.Panel.IN_SCENE
+            return
         character_data: game_type.Character = cache.character_data[0]
-        if character_data.position != target_scene:
-            (
-                move_now,
-                _,
-                now_target_position,
-                now_need_time,
-            ) = character_move(0, target_scene)
-            if move_now == "Null":
-                break
-            character_data.behavior.behavior_id = constant.Behavior.MOVE
-            character_data.behavior.move_target = now_target_position
-            character_data.behavior.duration = now_need_time
-            character_data.state = constant.CharacterStatus.STATUS_MOVE
-            update.game_update_flow(now_need_time)
-            if character_data.position != target_scene:
-                if ask_own_black_move():
-                    reset_target_judge = False
-                    break
-        else:
+        move_now, _, now_target_position, now_need_time = character_move(0, target_scene)
+        if move_now == "Null":
             break
-    if reset_target_judge:
-        cache.character_data[0].target_character_id = -1
+        character_data.behavior.behavior_id = constant.Behavior.MOVE
+        character_data.behavior.move_target = now_target_position
+        character_data.behavior.duration = now_need_time
+        character_data.state = constant.CharacterStatus.STATUS_MOVE
+        update.game_update_flow(now_need_time)
+        flow_handle.panel_state["moved"] = True
+    cache.character_data[0].target_character_id = -1
     cache.now_panel_id = constant.Panel.IN_SCENE
 
 

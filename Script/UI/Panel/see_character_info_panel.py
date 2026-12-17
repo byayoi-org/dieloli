@@ -489,7 +489,7 @@ class CharacterRoomText:
             self.officeroom_text = now_officeroom_text
         else:
             self.classroom_text = _("教室位置:暂无")
-        self.officeroom_text = _("办公室位置:暂无")
+            self.officeroom_text = _("办公室位置:暂无")
 
     def draw(self):
         """绘制面板"""
@@ -1173,6 +1173,7 @@ class SeeCharacterInfoHandle:
         self.character_list: List[int] = character_list
         """ 当前面板所属的角色id列表 """
 
+    @flow_handle.sub_panel
     def draw(self):
         """绘制面板"""
         old_button_draw = draw.CenterButton(
@@ -1182,10 +1183,13 @@ class SeeCharacterInfoHandle:
             _("[下一人]"), _("下一人"), self.width / 3, cmd_func=self.next_character
         )
         back_draw = draw.CenterButton(_("[返回]"), _("返回"), self.width / 3)
-        now_panel_id = _("属性")
+        now_panel_id = flow_handle.panel_state.get("attr_panel_id", _("属性"))
         while 1:
             self.return_list = []
             now_character_panel = SeeCharacterInfoPanel(self.character_id, self.width)
+            if now_panel_id not in now_character_panel.draw_data:
+                now_panel_id = now_character_panel.now_panel
+            flow_handle.panel_state["attr_panel_id"] = now_panel_id
             now_character_panel.change_panel(now_panel_id)
             now_character_panel.draw()
             old_button_draw.draw()

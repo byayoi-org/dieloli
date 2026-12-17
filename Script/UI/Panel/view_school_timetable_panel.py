@@ -67,6 +67,7 @@ class StudentTimeTablePanel:
         self.now_week: int = now_date.weekday()
         """ 当前星期 """
 
+    @flow_handle.keep_panel_options("now_week")
     def draw(self):
         """绘制对象"""
         school_id, phase = course.get_character_school_phase(0)

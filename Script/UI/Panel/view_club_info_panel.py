@@ -32,6 +32,7 @@ class ClubInfoPanel:
         self.width: int = width
         self.now_panel = _("成员")
 
+    @flow_handle.keep_panel_options("now_panel")
     def draw(self):
         """ 绘制对象 """
         character_data: game_type.Character = cache.character_data[0]
@@ -285,7 +286,7 @@ class SeeClubActivityPanel:
                     now_list.append(now_tuple)
             now_panel = panel.PageHandlePanel(now_list,SeeClubActivityDraw,10,1,self.width, 1, 1, 0)
             self.all_week_panel[week] = now_panel
-        self.now_week: int = now_date.weekday()
+        self.now_week: int = flow_handle.panel_state.get("club_week", now_date.weekday())
 
     def draw(self):
         """ 绘制对象 """
@@ -340,6 +341,7 @@ class SeeClubActivityPanel:
         week -- 切换的星期
         """
         self.now_week = week
+        flow_handle.panel_state["club_week"] = week
 
 
 class SeeClubActivityDraw:

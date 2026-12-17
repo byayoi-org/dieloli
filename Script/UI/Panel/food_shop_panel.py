@@ -41,6 +41,7 @@ class FoodShopPanel:
         self.handle_panel: panel.PageHandlePanel = None
         """ 当前名字列表控制面板 """
 
+    @flow_handle.keep_panel_options("now_panel")
     def draw(self):
         """绘制对象"""
         scene_position = cache.character_data[0].position
@@ -165,6 +166,7 @@ class SeeFoodListByFoodNameDraw:
         """绘制对象"""
         self.now_draw.draw()
 
+    @flow_handle.sub_panel
     def see_food_shop_food_list(self):
         """按食物名字显示食物商店的食物列表"""
         title_draw = draw.TitleLineDraw(self.text, window_width)

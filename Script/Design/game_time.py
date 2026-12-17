@@ -457,7 +457,7 @@ def judge_attend_class_today(character_id: int) -> bool:
         if now_week < 5:
             return 1
         return 0
-    elif now_week in cache.teacher_class_week_day_data[character_id]:
+    elif now_week in cache.teacher_class_week_day_data.get(character_id, ()):
         return 1
     return 0
 

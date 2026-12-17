@@ -38,6 +38,7 @@ class SeeMapPanel:
         self.now_map: List[str] = map_handle.get_map_for_path(character_data.position)
         """ 当前查看的地图坐标 """
 
+    @flow_handle.keep_panel_options("now_map")
     def draw(self):
         """绘制对象"""
         move_menu_panel_data = {
@@ -287,7 +288,7 @@ class MoveMenuPanel:
         """ 最大绘制宽度 """
         self.return_list: List[str] = []
         """ 监听的按钮列表 """
-        self.now_type: int = 0
+        self.now_type: int = flow_handle.panel_state.get("move_type", 0)
         """ 当前的移动菜单类型 """
         self.draw_list: List[draw.NormalDraw] = []
         """ 绘制的对象列表 """
@@ -325,6 +326,7 @@ class MoveMenuPanel:
         to_type -- 指定的新类型id
         """
         self.now_type = self.move_type_id_data[to_type]
+        flow_handle.panel_state["move_type"] = self.now_type
         py_cmd.clr_cmd()
 
     def draw(self):

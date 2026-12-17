@@ -31,3 +31,5 @@ class Panel:
     """ 成就面板 """
     BOOK_BAG = 14
     """ 书籍背包面板 """
+    CONFIRM_CHARACTER = 15
+    """ 确认新建角色属性面板 """

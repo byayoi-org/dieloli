@@ -47,6 +47,7 @@ class ClothingShopPanel:
         self.handle_panel: panel.PageHandlePanel = None
         """ 当前服装列表控制面板 """
 
+    @flow_handle.keep_panel_options("clothing_type", "clothing_sex_type")
     def draw(self):
         """绘制对象"""
         title_draw = draw.TitleLineDraw(_("服装超市"), self.width)
@@ -214,6 +215,7 @@ class SeeClothingListByClothingNameDraw:
         """绘制对象"""
         self.now_draw.draw()
 
+    @flow_handle.sub_panel
     def see_clothing_shop_clothing_list(self):
         """按服装名字显示服装商店的服装列表"""
         py_cmd.clr_cmd()

@@ -55,6 +55,7 @@ class CharacterStatusListPanel:
         ]
         """ 死亡的角色列表 """
 
+    @flow_handle.keep_panel_options("now_panel", "now_gender_type", "now_age_type")
     def draw(self):
         """绘制对象"""
         title_draw = draw.TitleLineDraw(_("Alpha监控台"), self.width)
@@ -280,6 +281,7 @@ class SeeCharacterStatusDraw:
         """绘制对象"""
         self.now_draw.draw()
 
+    @flow_handle.sub_panel
     def ask_for_select_character(self):
         """ 选择点击角色按钮的目的 """
         py_cmd.clr_cmd()
