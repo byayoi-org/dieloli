@@ -41,6 +41,9 @@ def load_settle_data():
         for row in reader:
             if "settle_id" in row and "settle_info" in row:
                 sid = row["settle_id"]
+                # 阅读事件会依次执行书内的结算器，不能让书籍再次触发阅读结算。
+                if sid == "read_book":
+                    continue
                 settle_data[sid] = row["settle_info"]
                 s_type = row["settle_type"]
                 settle_type_data.setdefault(s_type, {})

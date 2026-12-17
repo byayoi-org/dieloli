@@ -829,6 +829,7 @@ settle_type,son_type,settle_info,settle_id
 角色好感类结算器,交互对象,减少交互对象对角色的的大量好感,target_sub_large_favorability
 角色行为类结算器,其他,移动至目标场景,move_to_target_scene
 角色行为类结算器,其他,食用指定食物,eat_food
+角色行为类结算器,其他,按所读书籍结算阅读效果,read_book
 角色行为类结算器,其他,打断交互对象活动,interrupt_target_activity
 角色行为类结算器,其他,按学习课程增加少量对应技能经验,add_small_attend_class_experience
 角色行为类结算器,其他,按课程增加教室内本班级学生的技能经验,add_students_course_experience_for_in_classroom

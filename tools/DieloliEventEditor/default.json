@@ -15826,5 +15826,249 @@
             "sub_small_mana_point": 1,
             "let_target_chat_self": 1
         }
+    },
+    "b8e6c1d7-d31a-470a-9db3-cd7ef26c94c2": {
+        "uid": "b8e6c1d7-d31a-470a-9db3-cd7ef26c94c2",
+        "adv_id": "",
+        "status_id": "74",
+        "start": 1,
+        "text": "{Name}翻开了《{BookName}》",
+        "premise": {},
+        "settle": {}
+    },
+    "d9e892e8-9d6b-4469-a6cf-39733d930989": {
+        "uid": "d9e892e8-9d6b-4469-a6cf-39733d930989",
+        "adv_id": "",
+        "status_id": "74",
+        "start": 1,
+        "text": "{Name}从目录里挑了感兴趣的一节，照着页码翻了过去",
+        "premise": {},
+        "settle": {}
+    },
+    "065150f9-9746-4e72-8008-2cfd6252c75f": {
+        "uid": "065150f9-9746-4e72-8008-2cfd6252c75f",
+        "adv_id": "",
+        "status_id": "74",
+        "start": 1,
+        "text": "「咦？」\n{Name}随手翻了几页《{BookName}》，又翻回来仔细看了起来",
+        "premise": {},
+        "settle": {}
+    },
+    "ea78c18c-0925-4179-b305-7e74081a32ba": {
+        "uid": "ea78c18c-0925-4179-b305-7e74081a32ba",
+        "adv_id": "",
+        "status_id": "74",
+        "start": 1,
+        "text": "{Name}抹掉课桌上的橡皮屑，摊开了《{BookName}》",
+        "premise": {
+            "in_classroom": 1
+        },
+        "settle": {}
+    },
+    "faf4dbd8-3ea2-4c85-bfec-911a6834ef86": {
+        "uid": "faf4dbd8-3ea2-4c85-bfec-911a6834ef86",
+        "adv_id": "",
+        "status_id": "74",
+        "start": 1,
+        "text": "图书馆里静悄悄的\n{Name}刚翻了一页，便嫌自己翻书的声音太响了",
+        "premise": {
+            "in_library": 1
+        },
+        "settle": {}
+    },
+    "8a684db9-a5ac-49d9-afdd-c1f56c432b18": {
+        "uid": "8a684db9-a5ac-49d9-afdd-c1f56c432b18",
+        "adv_id": "",
+        "status_id": "74",
+        "start": 1,
+        "text": "风抢先替{Name}翻了好几页\n{Name}赶紧按住书角，一页页翻了回去",
+        "premise": {
+            "out_door": 1
+        },
+        "settle": {}
+    },
+    "b7ce0b0e-775c-47ac-8051-3bb5bd82d494": {
+        "uid": "b7ce0b0e-775c-47ac-8051-3bb5bd82d494",
+        "adv_id": "",
+        "status_id": "74",
+        "start": 1,
+        "text": "{Name}闭着眼睛把《{BookName}》随手一翻\n「好，就从这页开始！」",
+        "premise": {
+            "is_childish": 1
+        },
+        "settle": {}
+    },
+    "d03782c1-4721-41c9-884e-27dbdc3bff10": {
+        "uid": "d03782c1-4721-41c9-884e-27dbdc3bff10",
+        "adv_id": "",
+        "status_id": "74",
+        "start": 1,
+        "text": "{Name}打了个哈欠，用手指点着书上的字，一行行往下读",
+        "premise": {
+            "is_tired": 1
+        },
+        "settle": {}
+    },
+    "22c375dd-c136-4f16-b5c6-a56d9d3e7317": {
+        "uid": "22c375dd-c136-4f16-b5c6-a56d9d3e7317",
+        "adv_id": "",
+        "status_id": "74",
+        "start": 1,
+        "text": "还没看上两行，{Name}倒先数清了这一节有几页",
+        "premise": {
+            "is_impetuous": 1
+        },
+        "settle": {}
+    },
+    "a8960220-ef77-4003-84d3-0ed3fb84aad7": {
+        "uid": "a8960220-ef77-4003-84d3-0ed3fb84aad7",
+        "adv_id": "",
+        "status_id": "74",
+        "start": 1,
+        "text": "《{BookName}》才翻开，{TargetName}也凑了过来\n{Name}把书往两人中间挪了挪",
+        "premise": {
+            "have_target": 1,
+            "target_is_live": 1,
+            "target_not_stranger": 1
+        },
+        "settle": {}
+    },
+    "389c460c-e815-4edd-be3e-39e70df51e69": {
+        "uid": "389c460c-e815-4edd-be3e-39e70df51e69",
+        "adv_id": "",
+        "status_id": "74",
+        "start": 0,
+        "text": "{Name}记下页码，合上了《{BookName}》",
+        "premise": {},
+        "settle": {
+            "read_book": 1,
+            "sub_small_mana_point": 1
+        }
+    },
+    "8f8af5f6-f4d6-47a0-90a1-f40a6b61190e": {
+        "uid": "8f8af5f6-f4d6-47a0-90a1-f40a6b61190e",
+        "adv_id": "",
+        "status_id": "74",
+        "start": 0,
+        "text": "一句话分在了两页上\n{Name}翻过去读完了下半句，这才把书合上",
+        "premise": {},
+        "settle": {
+            "read_book": 1,
+            "sub_small_mana_point": 1
+        }
+    },
+    "af897214-5d41-451b-a9a9-60bb78eec05b": {
+        "uid": "af897214-5d41-451b-a9a9-60bb78eec05b",
+        "adv_id": "",
+        "status_id": "74",
+        "start": 0,
+        "text": "「原来是这样啊」\n{Name}又把那几行看了一遍，心满意足地收起了《{BookName}》",
+        "premise": {},
+        "settle": {
+            "read_book": 1,
+            "sub_small_mana_point": 1,
+            "add_small_happy": 1
+        }
+    },
+    "7b07910a-98a7-491d-a817-3a343a76c5a0": {
+        "uid": "7b07910a-98a7-491d-a817-3a343a76c5a0",
+        "adv_id": "",
+        "status_id": "74",
+        "start": 0,
+        "text": "{Name}合上书，在草稿纸上默写了几行\n翻开书一看，偏偏漏了个「不」字",
+        "premise": {
+            "in_classroom": 1
+        },
+        "settle": {
+            "read_book": 1,
+            "sub_small_mana_point": 1
+        }
+    },
+    "e1201460-305c-416b-88a8-4562668be814": {
+        "uid": "e1201460-305c-416b-88a8-4562668be814",
+        "adv_id": "",
+        "status_id": "74",
+        "start": 0,
+        "text": "「咕——」\n{Name}低头看了看肚子，合上了《{BookName}》",
+        "premise": {
+            "hunger": 1
+        },
+        "settle": {
+            "read_book": 1,
+            "sub_small_mana_point": 1
+        }
+    },
+    "9bece76f-5465-4a60-b24d-0892fa5a1783": {
+        "uid": "9bece76f-5465-4a60-b24d-0892fa5a1783",
+        "adv_id": "",
+        "status_id": "74",
+        "start": 0,
+        "text": "{Name}把看过的几页捏在手里比了比\n「才这么薄啊？」",
+        "premise": {
+            "is_childish": 1
+        },
+        "settle": {
+            "read_book": 1,
+            "sub_small_mana_point": 1
+        }
+    },
+    "aeabdd45-d862-41ed-9f7c-de99c288d494": {
+        "uid": "aeabdd45-d862-41ed-9f7c-de99c288d494",
+        "adv_id": "",
+        "status_id": "74",
+        "start": 0,
+        "text": "「这句话怎么这么眼熟……」\n同一行看了三遍，{Name}终于打着哈欠放下了书",
+        "premise": {
+            "is_tired": 1
+        },
+        "settle": {
+            "read_book": 1,
+            "sub_small_mana_point": 1
+        }
+    },
+    "4870fc94-7083-4a7f-a6d6-1a62a8b22bfc": {
+        "uid": "4870fc94-7083-4a7f-a6d6-1a62a8b22bfc",
+        "adv_id": "",
+        "status_id": "74",
+        "start": 0,
+        "text": "合上《{BookName}》后，{Name}试着把刚才那段背了一遍\n有两个字拿不准，又翻开看了一眼",
+        "premise": {
+            "is_rigorous": 1
+        },
+        "settle": {
+            "read_book": 1,
+            "sub_small_mana_point": 1
+        }
+    },
+    "42807425-e0ce-4c97-addc-fbca05e3749a": {
+        "uid": "42807425-e0ce-4c97-addc-fbca05e3749a",
+        "adv_id": "",
+        "status_id": "74",
+        "start": 0,
+        "text": "明明只想再看一页\n等{Name}舍得放下《{BookName}》时，已经多看了三页",
+        "premise": {
+            "is_indulge": 1
+        },
+        "settle": {
+            "read_book": 1,
+            "sub_small_mana_point": 1,
+            "add_small_happy": 1
+        }
+    },
+    "7dbee305-19cf-46a7-ae62-090ee21d4805": {
+        "uid": "7dbee305-19cf-46a7-ae62-090ee21d4805",
+        "adv_id": "",
+        "status_id": "74",
+        "start": 0,
+        "text": "「等一下，还有两行」\n{TargetName}伸手按住了书页\n{Name}等到对方点了头，才把书合上",
+        "premise": {
+            "have_target": 1,
+            "target_is_live": 1,
+            "target_not_stranger": 1
+        },
+        "settle": {
+            "read_book": 1,
+            "sub_small_mana_point": 1
+        }
     }
 }
