@@ -64,14 +64,33 @@ def init_attr(character_id: int):
     for nature_id in new_nature:
         if nature_id not in character_data.nature:
             character_data.nature[nature_id] = new_nature[nature_id]
-    if character_data.age <= 18:
-        now_identity = game_type.StudentIdentity()
-        now_identity.grade = character_data.age - 6
-        now_identity.classroom = random.choice(constant.place_data[f"Classroom_{now_identity.grade}"])
-        character_data.identity_data[now_identity.cid] = now_identity
-        cache.classroom_students_data.setdefault(now_identity.classroom, set())
-        cache.classroom_students_data[now_identity.classroom].add(character_id)
-        cache.student_character_set.add(character_data.cid)
+    init_character_student_identity(character_id)
+
+
+def init_character_student_identity(character_id: int):
+    """
+    按年龄更新学生身份、年级和班级名单
+    Keyword arguments:
+    character_id -- 角色id
+    """
+    character_data: game_type.Character = cache.character_data[character_id]
+    student: game_type.StudentIdentity = character_data.identity_data.get(0)
+    grade = character_data.age - 6
+    if student is not None:
+        if student.grade == grade:
+            return
+        cache.classroom_students_data[student.classroom].discard(character_id)
+    if not 7 <= character_data.age <= 18:
+        character_data.identity_data.pop(0, None)
+        cache.student_character_set.discard(character_id)
+        return
+    if student is None:
+        student = game_type.StudentIdentity()
+        character_data.identity_data[student.cid] = student
+    student.grade = grade
+    student.classroom = random.choice(constant.place_data[f"Classroom_{grade}"])
+    cache.classroom_students_data.setdefault(student.classroom, set()).add(character_id)
+    cache.student_character_set.add(character_id)
 
 
 def init_character_mother_tongue(character_id: int):
