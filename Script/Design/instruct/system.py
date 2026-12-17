@@ -1,5 +1,4 @@
 from types import FunctionType
-import threading
 from Script.Core import cache_control, game_type, get_text, py_cmd
 from Script.Design import constant, handle_instruct, ai_run
 from Script.UI.Panel import see_character_info_panel, see_save_info_panel, achieve_panel
@@ -221,8 +220,8 @@ def handle_save():
 def handle_observe_on():
     """处理开启看海模式指令"""
     cache.observe_switch = True
-    ai_thread = threading.Thread(target=ai_run.run_interactive)
-    ai_thread.start()
+    ai_run.action_sequence.clear()
+    ai_run.start_observing()
 
 
 @handle_instruct.add_instruct(

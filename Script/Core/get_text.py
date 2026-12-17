@@ -20,17 +20,19 @@ def init_translation():
     global _
     global translation_values
     global translation
-    _.__init__()
-    if "language" in normal_config.config_normal.__dict__:
-        translation = gettext.translation(
-            "dieloli", po_data, [normal_config.config_normal.language, "zh_CN"]
-        )
-        """ 翻译对象类型 """
-    else:
-        translation = gettext.translation(
-            "dieloli",  po_data, ["zh_CN", "zh_CN"]
-        )
-        """ 翻译对象类型 """
+    # 直接读取本次构建的 mo，避免 gettext.translation 复用旧文件的缓存。
+    language = getattr(normal_config.config_normal, "language", "zh_CN")
+    paths = gettext.find("dieloli", po_data, [language, "zh_CN"], all=True)
+    translation = None
+    for path in paths:
+        with open(path, "rb") as mo_file:
+            catalog = gettext.GNUTranslations(mo_file)
+        if translation is None:
+            translation = catalog
+        else:
+            translation.add_fallback(catalog)
+    if translation is None:
+        raise FileNotFoundError(po_data)
     translation.install()
     translation_values = set(translation._catalog.values())
     _ = translation.gettext

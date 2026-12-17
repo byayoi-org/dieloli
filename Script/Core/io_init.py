@@ -1,14 +1,11 @@
 # -*- coding: UTF-8 -*-
 import threading
-import queue
-import json
-from multiprocessing import Process
 from Script.Core import main_frame
 from Script.Config import game_config, normal_config
 
 input_evnet = threading.Event()
-_send_queue = queue.Queue()
-_order_queue = queue.Queue()
+_send_queue = main_frame.window.main_queue
+_order_queue = main_frame.window.order_queue
 order_swap = None
 
 
@@ -21,15 +18,18 @@ def _input_evnet_set(order):
     put_order(order)
 
 
-def get_order():
+def get_order(timeout: float | None = None):
     """
     获取一个命令
+    Keyword arguments:
+    timeout -- 等待命令的最长秒数，默认一直等待
     """
-    return _order_queue.get()
+    return _order_queue.get(timeout=timeout)
 
 
-main_frame.window.bind_return(_input_evnet_set)
-main_frame.window.bind_queue(_send_queue)
+def bind_input():
+    """新流程就绪后切换输入处理函数，保留窗口和队列"""
+    main_frame.window.bind_return(_input_evnet_set)
 
 
 def _get_input_event():
@@ -37,17 +37,6 @@ def _get_input_event():
     获取输入事件锁
     """
     return input_evnet
-
-
-def run(open_func: object):
-    """
-    运行游戏
-    Keyword arguments:
-    open_func -- 开场流程函数
-    """
-    flowthread = threading.Thread(target=open_func, name="flowthread")
-    flowthread.start()
-    main_frame.run()
 
 
 def put_queue(message: str):
@@ -59,11 +48,11 @@ def put_queue(message: str):
     _send_queue.put_nowait(message)
 
 
-def put_order(message: str):
+def put_order(message: object):
     """
     向命令队列中推送信息
     Keyword arguments:
-    message -- 推送的信息
+    message -- 玩家输入或窗口控制请求
     """
     _order_queue.put_nowait(message)
 

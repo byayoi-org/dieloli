@@ -1,10 +1,11 @@
+import json
 import threading
 import time
-from http.server import BaseHTTPRequestHandler, HTTPServer
-import json
+import traceback
 import urllib.parse
+from http.server import BaseHTTPRequestHandler, HTTPServer
 from Script.Design import constant, character_handle
-from Script.Core import game_type, cache_control, flow_handle, main_frame, save_handle
+from Script.Core import game_type, cache_control, flow_handle, io_init, save_handle
 from Script.UI.Flow import creator_character_flow
 
 cache: game_type.Cache = cache_control.cache
@@ -17,6 +18,10 @@ rewards = {}
 now_ai_score = 0
 add_score = 0
 STEP_EXCLUSIVE = threading.Lock()
+server: HTTPServer | None = None
+""" 当前版本的 AI 服务 """
+server_thread: threading.Thread | None = None
+""" AI 服务线程 """
 
 class GameRequestHandler(BaseHTTPRequestHandler):
     """
@@ -43,7 +48,6 @@ class GameRequestHandler(BaseHTTPRequestHandler):
                 else:
                     self.send_error(404, "接口未找到")
         except Exception:
-            import traceback
             traceback.print_exc()   # 或 logging.exception
             self.send_error(500, "Internal Server Error")
 
@@ -59,7 +63,6 @@ class GameRequestHandler(BaseHTTPRequestHandler):
                 else:
                     self.send_error(404, "接口未找到")
         except Exception:
-            import traceback
             traceback.print_exc()   # 或 logging.exception
             self.send_error(500, "Internal Server Error")
 
@@ -120,7 +123,7 @@ class GameRequestHandler(BaseHTTPRequestHandler):
         if action not in set(flow_handle.cmd_map.keys()) and action != "":
             self.send_error(400, "无效的动作")
             return
-        main_frame.window.input_event_func(action)
+        io_init.put_order(action)
         time.sleep(1)
         cache.wframe_mouse.w_frame_skip_wait_mouse = 1
         while 1:
@@ -198,7 +201,7 @@ class GameRequestHandler(BaseHTTPRequestHandler):
         now_list = ["21"]
         response = {'actions': list(cmd_map_set)}
         if len(cmd_map_set) == 0:
-            main_frame.window.send_input()
+            io_init.put_order("")
             cache.wframe_mouse.mouse_leave_cmd = 1
         self.send_response(200)
         self.send_header('Content-Type', 'application/json')
@@ -229,8 +232,34 @@ class GameRequestHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(json.dumps(response).encode('utf-8'))
 
+
+def start_server():
+    """启动当前版本的 AI 服务，端口已占用时仍允许手动游玩"""
+    global server, server_thread
+    if server is not None:
+        return
+    try:
+        server = HTTPServer(('', 5000), GameRequestHandler)
+    except OSError:
+        traceback.print_exc()
+        return
+    server_thread = threading.Thread(target=run_server, name="ai_server", daemon=True)
+    server_thread.start()
+
+
 def run_server():
-    server_address = ('', 5000)
-    httpd = HTTPServer(server_address, GameRequestHandler)
+    """处理 AI 请求，定期检查是否需要停止服务"""
     print('HTTP服务器已启动，正在监听端口5000...')
-    httpd.serve_forever()
+    server.serve_forever(poll_interval=0.1)
+
+
+def stop_server():
+    """等待当前请求完成并释放端口，供新版本使用"""
+    global server, server_thread
+    if server is not None:
+        if server_thread.is_alive():
+            server.shutdown()
+        server.server_close()
+        server_thread.join()
+        server = None
+        server_thread = None

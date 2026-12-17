@@ -18,7 +18,7 @@ from PySide6.QtGui import (
     QTextCharFormat, QTextImageFormat, QImage,
     QCursor, QTextCursor, QPixmap,
     QTextDocument, QFontDatabase, QTextCursor,
-    QPainter, QPen,
+    QPainter, QPen, QKeySequence, QShortcut,
 )
 from PySide6.QtWidgets import (
     QApplication, QMainWindow, QWidget,
@@ -28,10 +28,12 @@ from PySide6.QtWidgets import (
 
 import screeninfo
 
+from Script import Core
 from Script.Core import (
-    text_handle, game_type, cache_control,
+    game_type, cache_control,
 )
 from Script.Config import normal_config, game_config
+from Script.Design.constant import HotReload
 
 cache: game_type.Cache = cache_control.cache
 
@@ -50,6 +52,10 @@ class MainWindow(QMainWindow):
         self.input_event_func = None
         self.send_order_state = False
         self.main_queue = Queue()
+        self.order_queue = Queue()
+        """ 跨重载保留的游戏输入队列 """
+        self.reload_request = object()
+        """ 窗口控制消息，与玩家输入的字符串区分 """
         self.cmd_tag_map = {}
         self.instruct_cmd_tag_map = {}
         self.user_scrolling = False  # 用户是否正在滚动的标志位
@@ -291,6 +297,16 @@ class MainWindow(QMainWindow):
         """
         self.main_queue = q
 
+    def bind_reload(self):
+        """绑定源码版的重载快捷键和提示"""
+        self.reload_shortcut = QShortcut(QKeySequence(HotReload.SHORTCUT), self)
+        self.reload_shortcut.setAutoRepeat(False)
+        self.reload_shortcut.activated.connect(lambda: self.input_event_func(self.reload_request))
+        self.prompt_label.setTextFormat(Qt.PlainText)
+        self.prompt_timer = QTimer(self)
+        self.prompt_timer.setSingleShot(True)
+        self.prompt_timer.timeout.connect(lambda: self.prompt_label.setText("~$"))
+
     def open_eventbox(self):
         """打开事件文本面板"""
         self.textbox_layout.setStretch(0, 6)
@@ -311,6 +327,14 @@ class MainWindow(QMainWindow):
         while not self.main_queue.empty():
             json_data = self.main_queue.get()
             # 处理 json_data
+            if "reload_shortcut" in json_data:
+                self.reload_shortcut.setKey(QKeySequence(json_data["reload_shortcut"]))
+            if "reload_status" in json_data:
+                message = self.prompt_label.fontMetrics().elidedText(
+                    json_data["reload_status"], Qt.ElideRight, self.width() * 3 // 4
+                )
+                self.prompt_label.setText(message + "  ~$")
+                self.prompt_timer.start(HotReload.STATUS_TIME)
             if 'clear_cmd' in json_data and json_data['clear_cmd'] == 'true':
                 self.clear_screen()
             if "open_eventbox" in json_data:
@@ -936,6 +960,17 @@ class CommandTextEdit(QTextEdit):
 app = QApplication(sys.argv)
 window = MainWindow()
 
+
+def run_flow():
+    """在同一个游戏线程中进入当前版本的主流程，重载时释放旧调用栈"""
+    while True:
+        Core.game_init.run()
+
+
 def run():
+    """启动游戏线程及 Qt 事件循环"""
+    if not getattr(sys, "frozen", False):
+        window.bind_reload()
+    threading.Thread(target=run_flow, name="flowthread").start()
     window.show()
     app.exec()

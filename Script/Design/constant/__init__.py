@@ -8,6 +8,7 @@ from Script.Design.constant.behavior_effect import BehaviorEffect
 from Script.Design.constant.book_type import BookType
 from Script.Design.constant.character_status import CharacterStatus
 from Script.Design.constant.dressing_style import DressingStyle
+from Script.Design.constant.hot_reload import HotReload
 from Script.Design.constant.instruct import Instruct
 from Script.Design.constant.instruct_type import InstructType
 from Script.Design.constant.panel import Panel

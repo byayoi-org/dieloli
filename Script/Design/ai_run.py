@@ -1,13 +1,20 @@
-import requests
+import argparse
+import os
+import threading
 from typing import List, Dict, Tuple
+import requests
 import torch
 import torch.nn as nn
-import os
-import argparse
 from Script.Core import game_path_config, cache_control, game_type
 
 cache: game_type.Cache = cache_control.cache
 """ 游戏缓存数据 """
+observe_thread: threading.Thread | None = None
+""" 看海模式线程 """
+stop_event = threading.Event()
+""" 重载时请求停止看海线程，不改变玩家的模式选择 """
+action_sequence: List[int] = []
+""" 当前看海模式的指令历史 """
 action_vocab: Dict[str, int] = {'<UNK>': 0}
 action_vocab_rev: Dict[int, str] = {0: '<UNK>'}
 panel_vocab: Dict[str, int] = {'<UNK>': 0}
@@ -90,9 +97,25 @@ class PolicyNetwork(nn.Module):
         logits = self.action_head(out[:, -1, :])              # (1, V)
         return logits.squeeze(0)                              # (V,)
 
-# ----------------------------
-# 交互逻辑：加载模型时 strict=False
-# ----------------------------
+
+def start_observing():
+    """启动看海模式，重载时沿用已有指令历史"""
+    global observe_thread
+    if observe_thread is None or not observe_thread.is_alive():
+        stop_event.clear()
+        observe_thread = threading.Thread(target=run_interactive, name="ai_observe")
+        observe_thread.start()
+
+
+def stop_observing():
+    """等当前 AI 操作完成后停止看海线程"""
+    global observe_thread
+    if observe_thread is not None:
+        stop_event.set()
+        observe_thread.join()
+        observe_thread = None
+
+
 def run_interactive() -> None:
     model_path = game_path_config.AI_MODEL_PATH
     env = GameEnv()
@@ -110,9 +133,7 @@ def run_interactive() -> None:
         print(f"警告：模型文件 {model_path} 不存在，使用随机初始化权重。")
     policy.eval()
 
-    action_sequence: List[int] = []
-
-    while cache.observe_switch:
+    while cache.observe_switch and not stop_event.is_set():
         actions = env.get_available_actions()
         panel_id = env.get_panel_info()
 
@@ -126,5 +147,7 @@ def run_interactive() -> None:
             choice = torch.argmax(avail_logits).item()
 
         action = actions[choice]
+        if stop_event.is_set():
+            break
         next_state, reward, done = env.step(action)
         action_sequence.append(action_vocab.get(action, 0))

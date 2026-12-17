@@ -2,4 +2,4 @@
 ./buildpo.py
 ./buildmo.py
 ./init_data.py
-./game.py
+./game.py --hot-reload

@@ -25,13 +25,29 @@ instruct_queue = queue.Queue()
 
 def init_instruct_handle_thread():
     """初始化指令处理线程"""
-    while 1:
-        instruct_queue.get()
+    while instruct_queue.get() is not None:
+        pass
 
 
-instruct_handle_thread = Thread(target=init_instruct_handle_thread)
+instruct_handle_thread: Thread | None = None
 """ 指令处理线程 """
-instruct_handle_thread.start()
+
+
+def start_worker():
+    """启动指令线程，避免导入新模块时重复创建线程"""
+    global instruct_handle_thread
+    if instruct_handle_thread is None:
+        instruct_handle_thread = Thread(target=init_instruct_handle_thread, name="instruct")
+        instruct_handle_thread.start()
+
+
+def stop_worker():
+    """处理完队列中的指令后结束当前版本的线程"""
+    global instruct_handle_thread
+    if instruct_handle_thread is not None:
+        instruct_queue.put(None)
+        instruct_handle_thread.join()
+        instruct_handle_thread = None
 
 
 def handle_instruct(instruct: int):

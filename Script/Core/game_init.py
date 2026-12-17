@@ -1,8 +1,9 @@
 # -*- coding: UTF-8 -*-
 import os
 import traceback
-from Script.Core import flow_handle, io_init, main_frame
+from Script.Core import flow_handle, io_init, hot_reload, cache_control
 from Script.Config import normal_config
+from Script.Design import ai_api, ai_run, handle_instruct, start_flow
 
 # 字符串定义###########################################################
 NO_EVENT_FUNC = "no_event_func"
@@ -20,7 +21,6 @@ def init(main_flow: object):
     main_flow -- 游戏主流程
     """
     io_init.clear_screen()
-    io_init.clear_order()
     flow_handle.cmd_clear()
     # 设置背景颜色
     io_init.set_background(normal_config.config_normal.background)
@@ -43,25 +43,36 @@ def init(main_flow: object):
             if flow_handle.exit_flag:
                 break
 
+    run_main_flow()
+
+
+def start_workers():
+    """启用当前版本的输入、指令处理、AI 服务和看海模式"""
+    io_init.bind_input()
+    handle_instruct.start_worker()
+    ai_api.start_server()
+    if cache_control.cache.observe_switch:
+        ai_run.start_observing()
+
+
+def stop_workers():
+    """在主面板等待输入时停止后台任务，避免旧代码继续处理指令"""
+    ai_run.stop_observing()
+    ai_api.stop_server()
+    handle_instruct.stop_worker()
+
+
+def run():
+    """执行当前版本的主流程，切换代码前先退出旧面板和主循环"""
     try:
-        run_main_flow()
-    except Exception:
-        traceback.print_exc(file=open(error_path, "a"))
-        os._exit(0)
-
-
-def run(main_func: object):
-    """
-    执行游戏主流程
-    Keyword arguments:
-    main_func -- 游戏主流程
-    """
-
-    def _init():
-        init(main_func)
-
-    io_init.run(_init)
-    main_frame.run()
+        init(start_flow.start_frame)
+    except hot_reload.ReloadRequested:
+        hot_reload.reload_game()
+    except Exception as error:
+        if not hot_reload.rollback(error):
+            with open(error_path, "a") as error_file:
+                traceback.print_exc(file=error_file)
+            os._exit(0)
 
 
 def console_log(string: str):

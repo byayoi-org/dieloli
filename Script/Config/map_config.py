@@ -23,12 +23,19 @@ all_map_data_path = os.path.join(game_path_config.MAP_DATA_PATH, "MapData")
 """ 预处理的所有地图数据路径 """
 all_move_time_path = os.path.join(game_path_config.MAP_DATA_PATH, "MoveTime")
 """ 预处理的所有场景移动时间数据路径 """
+route_cache: dict = {}
+""" 预热文件版本及解析结果，只保留不含游戏对象的寻路表 """
 _: FunctionType = get_text._
 """ 翻译api """
 
 
-def init_map_data():
-    """载入地图和场景数据"""
+def init_map_data(previous_routes: dict | None = None):
+    """
+    载入地图和场景数据
+    Keyword arguments:
+    previous_routes -- 热重载前已解析的寻路表，文件变化时重新读取
+    """
+    route_cache.clear()
     if (
         os.path.exists(all_scene_data_path)
         and os.path.exists(all_map_data_path)
@@ -42,8 +49,8 @@ def init_map_data():
             cache.map_data = pickle.load(all_map_data_file)
         with open(all_place_data_path, "rb") as all_place_data_file:
             constant.place_data = pickle.load(all_place_data_file)
-        map_handle.scene_move_time = json_handle.load_json(all_move_time_path)
-        map_handle.scene_path_edge = json_handle.load_json(scene_path_edge_path)
+        map_handle.scene_move_time = _load_routes(all_move_time_path, previous_routes)
+        map_handle.scene_path_edge = _load_routes(scene_path_edge_path, previous_routes)
     else:
         load_dir_now(map_data_path)
         with open(all_map_data_path, "wb") as all_map_data_file:
@@ -62,6 +69,21 @@ def init_map_data():
     for map_path in cache.map_data:
         map_data = cache.map_data[map_path]
         map_data.map_name = _(map_data.map_name)
+
+
+def _load_routes(path: str, previous_routes: dict | None) -> dict:
+    """未变动的寻路表可以直接复用，避免同时在内存中展开两份大型 JSON"""
+    stat = os.stat(path)
+    version = (path, stat.st_mtime_ns, stat.st_size)
+    # 解析逻辑变化时也要重新读表，打包版可能没有对应的源码文件。
+    for source in (__file__, json_handle.__file__):
+        if os.path.isfile(source):
+            version += (os.stat(source).st_mtime_ns,)
+    if previous_routes and version in previous_routes:
+        route_cache[version] = previous_routes[version]
+    else:
+        route_cache[version] = json_handle.load_json(path)
+    return route_cache[version]
 
 
 def load_dir_now(data_path: str):
