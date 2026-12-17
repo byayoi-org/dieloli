@@ -14,6 +14,11 @@ _: FunctionType = get_text._
 describe_list = [_("可爱的"), _("性感的"), _("帅气的"), _("清新的"), _("典雅的"), _("清洁的"), _("保暖的")]
 
 
+def _pad_settle_row(text_list: list[str]):
+    """将结算末行补齐到四列，使下一组内容从首列开始"""
+    text_list.extend([""] * (-len(text_list) % 4))
+
+
 def handle_settle_behavior(character_id: int, now_time: int, event_id: str, now_target_id: str) -> panel.LeftDrawTextListWaitPanel:
     """
     处理结算角色事件
@@ -80,35 +85,25 @@ def handle_settle_behavior(character_id: int, now_time: int, event_id: str, now_
             now_text_list.append(
                 _("体力:") + text_handle.number_to_symbol_string(round(status_data.mana_point, 2))
             )
-        if len(now_text_list) < 2:
-            now_text_list.append("")
-        if len(now_text_list):
-            if len(now_text_list) % 4:
-                now_text_list.extend([""] * (len(now_text_list) % 4))
+        _pad_settle_row(now_text_list)
         if status_data.status:
             now_list = [f"{game_config.config_character_state[i].name}:{attr_text.get_value_text(status_data.status[i])}" for i in status_data.status if round(status_data.status[i], 2)]
             if now_list:
                 now_text_list.extend([_("状态变化:"), "", "", ""])
                 now_text_list.extend(now_list)
-        if len(now_text_list):
-            if len(now_text_list) % 4:
-                now_text_list.extend([""] * (len(now_text_list) % 4))
+                _pad_settle_row(now_text_list)
         if status_data.knowledge:
             now_list = [f"{game_config.config_knowledge[i].name}:{attr_text.get_value_text(status_data.knowledge[i])}" for i in status_data.knowledge if round(status_data.knowledge[i], 2)]
             if len(now_list):
                 now_text_list.extend([_("增加技能经验:"), "", "", ""])
                 now_text_list.extend(now_list)
-        if len(now_text_list):
-            if len(now_text_list) % 4:
-                now_text_list.extend([""] * (len(now_text_list) % 4))
+                _pad_settle_row(now_text_list)
         if status_data.language:
             now_list = [f"{game_config.config_language[i].name}:{attr_text.get_value_text(status_data.language[i])}" for i in status_data.language if round(status_data.language[i], 2)]
             if len(now_list):
                 now_text_list.extend([_("增加语言经验:"), "", "", ""])
                 now_text_list.extend(now_list)
-        if len(now_text_list):
-            if len(now_text_list) % 4:
-                now_text_list.extend([""] * (len(now_text_list) % 4))
+                _pad_settle_row(now_text_list)
         if status_data.sex_experience:
             now_list = [
                 f"{game_config.config_organ[i].name}" + _("经验:") + text_handle.number_to_symbol_string(round(status_data.sex_experience[i], 2))
@@ -117,9 +112,7 @@ def handle_settle_behavior(character_id: int, now_time: int, event_id: str, now_
             if len(now_list):
                 now_text_list.extend([_("增加性经验:"), "", "", ""])
                 now_text_list.extend(now_list)
-        if len(now_text_list):
-            if len(now_text_list) % 4:
-                now_text_list.extend([""] * (len(now_text_list) % 4))
+                _pad_settle_row(now_text_list)
         if status_data.wear:
             now_text_list.extend([_("穿上了:"), "", "", ""])
             for clothing in status_data.wear.values():
@@ -129,9 +122,7 @@ def handle_settle_behavior(character_id: int, now_time: int, event_id: str, now_
                 describe = describe_list[describe_id]
                 clothing_name = f"[{clothing.evaluation}{describe}{clothing_config.name}]"
                 now_text_list.append(clothing_name)
-        if len(now_text_list):
-            if len(now_text_list) % 4:
-                now_text_list.extend([""] * (len(now_text_list) % 4))
+            _pad_settle_row(now_text_list)
         if status_data.undress:
             now_text_list.extend([_("脱下了:"), "", "", ""])
             for clothing in status_data.undress.values():
@@ -141,9 +132,7 @@ def handle_settle_behavior(character_id: int, now_time: int, event_id: str, now_
                 describe = describe_list[describe_id]
                 clothing_name = f"[{clothing.evaluation}{describe}{clothing_config.name}]"
                 now_text_list.append(clothing_name)
-        if len(now_text_list):
-            if len(now_text_list) % 4:
-                now_text_list.extend([""] * (len(now_text_list) % 4))
+            _pad_settle_row(now_text_list)
         target_change_judge = False
         target_draw_list = []
         if status_data.target_change:
@@ -169,17 +158,14 @@ def handle_settle_behavior(character_id: int, now_time: int, event_id: str, now_
                     target_text_judge = True
                 if target_change.new_social != target_change.old_social:
                     now_text = game_config.config_social_type[target_change.old_social].name + "->" + game_config.config_social_type[target_change.new_social].name
-                    target_text_list.extend([now_text, ""])
+                    target_text_list.extend([now_text, "", "", ""])
                     target_text_judge = True
                 if target_change.status:
                     now_list = [f"{game_config.config_character_state[i].name}:{attr_text.get_value_text(target_change.status[i])}" for i in target_change.status if round(target_change.status[i], 2)]
                     if now_list:
                         target_text_list.extend([_("状态变化:"), "", "", ""])
                         target_text_list.extend(now_list)
-                        target_text_judge = True
-                if len(now_text_list):
-                    if len(now_text_list) % 4:
-                        target_text_list.extend([""] * (len(now_text_list) % 4))
+                        _pad_settle_row(target_text_list)
                         target_text_judge = True
                 if target_change.sex_experience:
                     now_list = [
@@ -189,6 +175,7 @@ def handle_settle_behavior(character_id: int, now_time: int, event_id: str, now_
                     if len(now_list):
                         target_text_list.extend([_("增加性经验:"), "", "", ""])
                         target_text_list.extend(now_list)
+                        _pad_settle_row(target_text_list)
                         target_text_judge = True
                 if target_text_judge:
                     target_draw_list.extend(target_text_list)
