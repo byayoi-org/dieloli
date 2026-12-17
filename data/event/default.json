@@ -10338,7 +10338,7 @@
         "adv_id": "",
         "status_id": "5",
         "start": 1,
-        "text": "{Name}走到{TargetName}身前\n手指戳向{TargetName}的腰部\n「摸起来很软」\n{Name}的手指压迫衣料表面\n指尖反复按压该区域",
+        "text": "{Name}凑到课桌旁，偷偷戳了一下{TargetName}的腰\n「不许戳回来啊！」\n话还没说完，自己倒先笑着躲开了",
         "premise": {
             "target_average_stature_height": 1,
             "is_childish": 1,
@@ -12552,7 +12552,7 @@
         "adv_id": "",
         "status_id": "5",
         "start": 1,
-        "text": "{Name}伸出食指戳击{TargetName}的侧腹\n指尖陷入躯干表面的脂肪层\n「像水袋」\n{Name}收回手指连续按压该区域\n视线锁定在布料的凹陷处",
+        "text": "{Name}轻轻戳了戳{TargetName}的腰\n「怎么这么软呀？」\n说着又往自己腰上戳了一下\n「……咦，我的也挺软。」",
         "premise": {
             "target_average_stature_height": 1,
             "is_childish": 1,
