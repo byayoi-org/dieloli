@@ -12747,7 +12747,7 @@
         "adv_id": "",
         "status_id": "5",
         "start": 0,
-        "text": "{Name}听完{TargetName}的话\n{Name}指出{TargetName}话语里的事实错误\n{TargetName}低下头\n{TargetName}看着脚尖",
+        "text": "{TargetName}一跺脚：「这事我都说了八百遍了！」\n{Name}还真掰着手指数了数。\n「算上这回，才三遍。」\n{TargetName}低头盯着脚尖，小声嘟囔：「……谁让你数了。」",
         "premise": {
             "is_rigorous": 1,
             "target_is_childish": 1,
@@ -15120,7 +15120,7 @@
         "adv_id": "",
         "status_id": "5",
         "start": 0,
-        "text": "{Name}用指关节敲击桌面\n{Name}注视着{TargetName}的眼睛\n「这是常识性的错误」\n{TargetName}缩起肩膀\n{TargetName}将视线移向桌面下方",
+        "text": "{Name}指了指{TargetName}写在本子上的日期。\n「六月三十一号？」\n{TargetName}悄悄在课桌底下数了数指关节，红着脸伸出手来。\n「……橡皮借我一下。」",
         "premise": {
             "is_rigorous": 1,
             "target_is_childish": 1,
@@ -15415,7 +15415,7 @@
         "adv_id": "",
         "status_id": "5",
         "start": 0,
-        "text": "{Name}指出刚才对话中的常识错误\n{TargetName}发声的动作停止\n{TargetName}的视线移向侧面的地板\n{TargetName}的手指收紧捏住衣角\n{Name}维持原本的站立姿势",
+        "text": "「可鲸鱼的名字里就有个『鱼』字啊！」\n{Name}反问道：「那蜗牛也算牛吗？」\n{TargetName}张了张嘴，半天才憋出一句。\n「……那它干嘛叫鲸鱼啊？」",
         "premise": {
             "is_rigorous": 1,
             "target_is_childish": 1,

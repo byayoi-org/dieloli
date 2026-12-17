@@ -12236,10 +12236,10 @@ msgstr ""
 
 #: Event:88110b17-8bdb-4ebc-a872-82e39c073c02
 msgid ""
-"{Name}听完{TargetName}的话\n"
-"{Name}指出{TargetName}话语里的事实错误\n"
-"{TargetName}低下头\n"
-"{TargetName}看着脚尖"
+"{TargetName}一跺脚：「这事我都说了八百遍了！」\n"
+"{Name}还真掰着手指数了数。\n"
+"「算上这回，才三遍。」\n"
+"{TargetName}低头盯着脚尖，小声嘟囔：「……谁让你数了。」"
 msgstr ""
 
 #: Event:03bcf4a5-9dbf-49f8-9b64-839c056c34ef
@@ -13534,11 +13534,10 @@ msgstr ""
 
 #: Event:49c1cdab-e65d-4af2-8e64-f7f53ffda769
 msgid ""
-"{Name}用指关节敲击桌面\n"
-"{Name}注视着{TargetName}的眼睛\n"
-"「这是常识性的错误」\n"
-"{TargetName}缩起肩膀\n"
-"{TargetName}将视线移向桌面下方"
+"{Name}指了指{TargetName}写在本子上的日期。\n"
+"「六月三十一号？」\n"
+"{TargetName}悄悄在课桌底下数了数指关节，红着脸伸出手来。\n"
+"「……橡皮借我一下。」"
 msgstr ""
 
 #: Event:aa5122b6-f744-4902-804f-f3fd295e8b6f
@@ -13694,11 +13693,10 @@ msgstr ""
 
 #: Event:dbfdf1cd-e045-447d-9e32-7718a7ac0017
 msgid ""
-"{Name}指出刚才对话中的常识错误\n"
-"{TargetName}发声的动作停止\n"
-"{TargetName}的视线移向侧面的地板\n"
-"{TargetName}的手指收紧捏住衣角\n"
-"{Name}维持原本的站立姿势"
+"「可鲸鱼的名字里就有个『鱼』字啊！」\n"
+"{Name}反问道：「那蜗牛也算牛吗？」\n"
+"{TargetName}张了张嘴，半天才憋出一句。\n"
+"「……那它干嘛叫鲸鱼啊？」"
 msgstr ""
 
 #: Event:1477ab09-3887-4139-a675-750effde0b87
