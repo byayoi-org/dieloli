@@ -2156,6 +2156,10 @@ class Premise:
     """ 角色一丝不挂 """
     NOT_NAKED = "not_naked"
     """ 角色不是一丝不挂 """
+    NEEDS_DAILY_CLOTHING = "needs_daily_clothing"
+    """ 角色有待补穿的日常衣物 """
+    READY_TO_GO_OUT = "ready_to_go_out"
+    """ 角色已穿齐可用的日常衣物 """
     NO_WEAR_COAT = "no_wear_coat"
     """ 没穿外套 """
     WEAR_COAT = "wear_coat"
@@ -2378,6 +2382,10 @@ class Premise:
     角色行为类前提
     =========================
     """
+    IS_IDLE = "is_idle"
+    """ 角色处于空闲状态 """
+    JUST_WOKE_UP = "just_woke_up"
+    """ 角色刚起床 """
     GET_INTO_PLAYER_SCENE = "get_into_player_scene"
     """ 进入玩家所在场景 """
     LEAVE_PLAYER_SCENE = "leave_player_scene"

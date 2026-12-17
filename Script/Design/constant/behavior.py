@@ -151,3 +151,9 @@ class Behavior:
     """ 给对方深喉 """
     READ_BOOK = 74
     """ 阅读书籍 """
+    DRESS_AFTER_WAKING = 76
+    """ 起床穿衣 """
+    DRESS_FOR_CLASS = 77
+    """ 上课前穿衣 """
+    DRESS_FOR_OUTING = 78
+    """ 外出时整理衣着 """

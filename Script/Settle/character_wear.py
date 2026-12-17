@@ -1,5 +1,6 @@
 from types import FunctionType
 from Script.Design import (
+    clothing,
     settle_behavior,
     constant,
 )
@@ -18,6 +19,19 @@ window_width: int = normal_config.config_normal.text_width
 """ 窗体宽度 """
 cache: game_type.Cache = cache_control.cache
 """ 游戏缓存数据 """
+
+
+@settle_behavior.add_settle_behavior_effect(constant.BehaviorEffect.WEAR_DAILY_CLOTHING)
+def handle_wear_daily_clothing(
+    character_id: int, add_time: int, change_data: game_type.CharacterStatusChange, now_time: int
+):
+    """保留已穿的衣物，从衣柜中选最干净的衣物补齐空缺"""
+    character_data: game_type.Character = cache.character_data[character_id]
+    for slot in clothing.missing_daily_clothing(character_data):
+        items = character_data.clothing[slot]
+        item = max(items.values(), key=lambda item: item.cleanliness)
+        character_data.put_on[slot] = item.uid
+        change_data.wear[slot] = item
 
 
 @settle_behavior.add_settle_behavior_effect(constant.BehaviorEffect.WEAR_UNDERWEAR)

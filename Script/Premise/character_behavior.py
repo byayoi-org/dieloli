@@ -5,6 +5,20 @@ cache: game_type.Cache = cache_control.cache
 """ 游戏缓存数据 """
 
 
+@handle_premise.add_premise(constant.Premise.IS_IDLE)
+def handle_is_idle(character_id: int) -> int:
+    """校验角色是否空闲，避免社交请求触发重选时打断正在进行的行为"""
+    character_data: game_type.Character = cache.character_data[character_id]
+    return int(character_data.state == constant.CharacterStatus.STATUS_ARDER)
+
+
+@handle_premise.add_premise(constant.Premise.JUST_WOKE_UP)
+def handle_just_woke_up(character_id: int) -> int:
+    """校验角色是否刚起床，尚未开始第一项活动"""
+    character_data: game_type.Character = cache.character_data[character_id]
+    return int(character_data.just_woke_up)
+
+
 @handle_premise.add_premise(constant.Premise.GET_INTO_PLAYER_SCENE)
 def handle_get_into_player_scene(character_id: int) -> int:
     """

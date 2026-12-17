@@ -1916,6 +1916,18 @@ msgstr "Oral Sex with Vacuum"
 msgid "互动"
 msgstr ""
 
+#: class:Status id:76 type:name
+msgid "起床穿衣"
+msgstr "Getting dressed after waking up"
+
+#: class:Status id:77 type:name
+msgid "上课前穿衣"
+msgstr "Getting dressed for class"
+
+#: class:Status id:78 type:name
+msgid "外出时整理衣着"
+msgstr "Getting ready to go out"
+
 #: class:SolarPeriod id:0 type:name
 msgid "春分"
 msgstr "Vernal Equinox"
@@ -7523,6 +7535,14 @@ msgstr ""
 msgid "角色不是一丝不挂"
 msgstr ""
 
+#: class:Premise id:needs_daily_clothing type:premise
+msgid "角色有待补穿的日常衣物"
+msgstr "The character has clothes left to put on."
+
+#: class:Premise id:ready_to_go_out type:premise
+msgid "角色已穿齐可用的日常衣物"
+msgstr "The character has put on all available everyday clothing."
+
 #: class:Premise id:no_wear_coat type:premise
 msgid "角色没穿外套"
 msgstr ""
@@ -7770,6 +7790,14 @@ msgstr ""
 #: class:Premise id:target_less_than_adore type:premise
 msgid "交互对象的好感小于爱慕"
 msgstr ""
+
+#: class:Premise id:is_idle type:premise
+msgid "角色处于空闲状态"
+msgstr "The character is idle."
+
+#: class:Premise id:just_woke_up type:premise
+msgid "角色刚起床"
+msgstr "The character has just woken up."
 
 #: class:Premise id:get_into_player_scene type:premise
 msgid "角色进入了玩家所在场景"
@@ -14001,6 +14029,34 @@ msgid ""
 "{TargetName}伸手按住了书页\n"
 "{Name}等到对方点了头，才把书合上"
 msgstr ""
+
+#: Event:b10c2a27-138d-4bfa-837d-1b3ee9660566
+msgid "{Name}坐起身，拿起放在床边的衣服"
+msgstr "{Name} sat up and reached for the clothes by the bed."
+
+#: Event:2e180798-6d38-4e93-808d-670fcb4fead5
+msgid "{Name}穿好衣服，把被子叠了起来"
+msgstr "{Name} got dressed and folded the quilt."
+
+#: Event:82c2f408-2b9d-4ad2-b1e0-bda78b864d2e
+msgid "{Name}看了眼时间，赶紧拿起上课要穿的衣服"
+msgstr "{Name} checked the time and quickly grabbed some clothes for class."
+
+#: Event:334409c3-f2d1-432b-b0e5-3b29a2139765
+msgid "{Name}穿戴整齐，准备去上课"
+msgstr "{Name} finished getting dressed for class."
+
+#: Event:168aa58a-eeb4-4642-bc9a-b7382083a93e
+msgid "{Name}准备出门，先在衣柜里找齐了衣物"
+msgstr "Before heading out, {Name} picked out an outfit from the wardrobe."
+
+#: Event:dbfe7060-d002-4948-b581-ff73906c7ff0
+msgid "{Name}发现衣着不整，找了个僻静的地方整理衣物"
+msgstr "{Name} noticed something missing and found a quiet place to finish getting dressed."
+
+#: Event:48f5e5d0-d60a-4a79-9004-bef8fea68bbe
+msgid "{Name}穿好衣物，抚平了衣服上的褶皱"
+msgstr "{Name} finished getting dressed and smoothed out the wrinkles."
 
 #: ClothingName:621d296a-9c1d-49c4-afd1-034359005878
 msgid "深衣"

@@ -265,10 +265,34 @@ def character_wear_clothing(character_id: int):
     Keyword arguments:
     character_id -- 角色id
     """
+    _start_dressing(character_id, constant.Behavior.WEAR)
+
+
+def _start_dressing(character_id: int, behavior_id: int):
+    """共用穿衣状态，具体穿着由对应行为的结束事件结算"""
     character_data: game_type.Character = cache.character_data[character_id]
-    character_data.behavior.behavior_id = constant.Behavior.WEAR
+    character_data.behavior.start_time = cache.game_time
+    character_data.behavior.behavior_id = behavior_id
     character_data.behavior.duration = 2
     character_data.state = constant.CharacterStatus.STATUS_WEAR
+
+
+@handle_state_machine.add_state_machine(constant.StateMachine.DRESS_AFTER_WAKING)
+def character_dress_after_waking(character_id: int):
+    """起床后穿衣"""
+    _start_dressing(character_id, constant.Behavior.DRESS_AFTER_WAKING)
+
+
+@handle_state_machine.add_state_machine(constant.StateMachine.DRESS_FOR_CLASS)
+def character_dress_for_class(character_id: int):
+    """上课前穿衣"""
+    _start_dressing(character_id, constant.Behavior.DRESS_FOR_CLASS)
+
+
+@handle_state_machine.add_state_machine(constant.StateMachine.DRESS_FOR_OUTING)
+def character_dress_for_outing(character_id: int):
+    """外出时整理衣着"""
+    _start_dressing(character_id, constant.Behavior.DRESS_FOR_OUTING)
 
 
 @handle_state_machine.add_state_machine(constant.StateMachine.UNDRESS)

@@ -44,6 +44,9 @@ wear_clean_coat,穿着类状态机,穿着干净的外套
 undress_coat,穿着类状态机,脱掉外套
 target_undress,穿着类状态机,让交互对象脱掉衣服
 wear_clothing,穿着类状态机,穿上衣服
+dress_after_waking,穿着类状态机,起床穿衣
+dress_for_class,穿着类状态机,上课前穿衣
+dress_for_outing,穿着类状态机,外出时整理衣着
 attend_class,学习类状态机,在教室上课
 teach_a_lesson,学习类状态机,在教室教课
 self_study,学习类状态机,自习

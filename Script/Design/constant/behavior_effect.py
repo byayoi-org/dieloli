@@ -1703,6 +1703,8 @@ class BehaviorEffect:
     角色穿着类结算器
     =========================
     """
+    WEAR_DAILY_CLOTHING = "wear_daily_clothing"
+    """ 补穿日常衣物 """
     WEAR_UNDERWEAR = "wear_underwear"
     """ 穿着上衣 """
     WEAR_UNDERPANTS = "wear_underpants"

@@ -430,6 +430,8 @@ class Character:
         """ 角色的性等级描述数据 """
         self.state: int = 0
         """ 角色当前状态 """
+        self.just_woke_up: bool = True
+        """ 新游戏或睡醒后，尚未开始第一项活动 """
         self.clothing: Dict[int, Dict[UUID, Clothing]] = {}
         """
         角色拥有的服装数据

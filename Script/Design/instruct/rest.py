@@ -75,6 +75,7 @@ def handle_sleep():
         # 初始化角色状态
         character_data.state = constant.CharacterStatus.STATUS_ARDER
         if character_id:
+            character_data.just_woke_up = True
             for status_id in character_data.status:
                 character_data.status[status_id] = 0
         else:

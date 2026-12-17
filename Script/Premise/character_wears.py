@@ -1,9 +1,23 @@
 from uuid import UUID
-from Script.Design import handle_premise, constant
+from Script.Design import clothing, handle_premise, constant
 from Script.Core import game_type, cache_control
 
 cache: game_type.Cache = cache_control.cache
 """ 游戏缓存数据 """
+
+
+@handle_premise.add_premise(constant.Premise.NEEDS_DAILY_CLOTHING)
+def handle_needs_daily_clothing(character_id: int) -> int:
+    """校验角色是否有能补穿的日常衣物"""
+    character_data: game_type.Character = cache.character_data[character_id]
+    return int(next(clothing.missing_daily_clothing(character_data), None) is not None)
+
+
+@handle_premise.add_premise(constant.Premise.READY_TO_GO_OUT)
+def handle_ready_to_go_out(character_id: int) -> int:
+    """没有可补穿的衣物时允许出门，避免因缺少衣物而反复穿衣"""
+    character_data: game_type.Character = cache.character_data[character_id]
+    return int(next(clothing.missing_daily_clothing(character_data), None) is None)
 
 
 @handle_premise.add_premise(constant.Premise.NO_WEAR_UNDERWEAR)

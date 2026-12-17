@@ -141,10 +141,8 @@ def check_character_status_judge(character_id: int) -> int:
     if character_data.state == constant.CharacterStatus.STATUS_DEAD:
         return 1
         
-    # Check if we have incoming social requests to evaluate
-    if character_data.social_requests:
-        # Sort by weight or just check the first one
-        # For simplicity, we just trigger an evaluation if we have requests
+    # 穿衣结束后再评估邀请，避免尚未结算就被新活动覆盖。
+    if character_data.social_requests and character_data.state != constant.CharacterStatus.STATUS_WEAR:
         return 0
         
     # 当角色状态为闲置时需要查找目标
@@ -305,6 +303,11 @@ def run_character_target(target: game_type.ExecuteTarget):
     now_time: int = cache.game_time
     character_id: int = target.character_id
     character_data: game_type.Character = cache.character_data[target.character_id]
+    if target.uid:
+        character_data.just_woke_up = False
+    elif character_data.state == constant.CharacterStatus.STATUS_ARDER:
+        # 夜间脱衣后可能暂时没有可执行目标，避免一直用夜间时间判断能否穿衣。
+        character_data.behavior.start_time = now_time
     
     if target.uid == "SOCIAL_SESSION_ACCEPT":
         # Handle accepting social session
@@ -418,6 +421,8 @@ def judge_character_status(character_id: int, now_time: int) -> int:
                 character_data.extreme_exhaustion_time = 0
     character_data.behavior.temporary_status = game_type.TemporaryStatus()
     if cache.game_time >= end_time:
+        if character_data.state == constant.CharacterStatus.STATUS_SLEEP:
+            character_data.just_woke_up = True
         event.handle_event(character_id, 0, cache.game_time, cache.game_time)
         character_data.behavior.start_time = cache.game_time
         character_data.behavior.duration = 0

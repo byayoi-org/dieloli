@@ -799,6 +799,7 @@ settle_type,son_type,settle_info,settle_id
 角色穿着类结算器,穿着,穿着鞋子,wear_shoes
 角色穿着类结算器,穿着,穿着袜子,wear_socks
 角色穿着类结算器,穿着,穿着外套,wear_coat
+角色穿着类结算器,穿着,补穿日常衣物,wear_daily_clothing
 角色穿着类结算器,脱下,脱下上衣,undress_underwear
 角色穿着类结算器,脱下,脱下内裤,undress_underpants
 角色穿着类结算器,脱下,脱下胸罩,undress_bra

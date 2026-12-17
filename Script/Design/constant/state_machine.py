@@ -114,6 +114,12 @@ class StateMachine:
     """ 让交互对象脱掉衣服 """
     WEAR_CLOTHING = "wear_clothing"
     """ 穿上衣服 """
+    DRESS_AFTER_WAKING = "dress_after_waking"
+    """ 起床穿衣 """
+    DRESS_FOR_CLASS = "dress_for_class"
+    """ 上课前穿衣 """
+    DRESS_FOR_OUTING = "dress_for_outing"
+    """ 外出时整理衣着 """
     UNDRESS = "undress"
     """ 脱掉衣服 """
 

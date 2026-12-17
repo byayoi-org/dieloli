@@ -1,12 +1,34 @@
 import random
 import math
 import uuid
-from typing import Dict
+from typing import Dict, Iterator
 from Script.Core import game_type, cache_control
 from Script.Config import game_config
 
 cache: game_type.Cache = cache_control.cache
 """ 游戏缓存数据 """
+
+
+def missing_daily_clothing(character_data: game_type.Character) -> Iterator[int]:
+    """
+    依次返回衣柜里能补穿的日常衣物部位，裤子和裙子只选一件。
+    Keyword arguments:
+    character_data -- 角色数据
+    """
+    wardrobe = character_data.clothing
+    put_on = character_data.put_on
+    # 没有上衣时可以用外套，正常穿衣无需额外加外套。
+    top = 1 if wardrobe.get(1) else 0
+    for slot in (7, 6, top, 5, 4):
+        if wardrobe.get(slot) and put_on.get(slot) not in wardrobe[slot]:
+            yield slot
+    if any(put_on.get(slot) in wardrobe.get(slot, {}) for slot in (2, 3)):
+        return
+    bottoms = (3, 2) if character_data.sex == 1 else (2, 3)
+    for slot in bottoms:
+        if wardrobe.get(slot):
+            yield slot
+            return
 
 
 def creator_suit(suit_name: str) -> Dict[int, game_type.Clothing]:

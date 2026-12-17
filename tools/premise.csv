@@ -962,6 +962,8 @@ no_wear_socks,角色穿着类前提,角色没穿袜子
 player_is_naked,角色穿着类前提,玩家一丝不挂
 is_naked,角色穿着类前提,角色一丝不挂
 not_naked,角色穿着类前提,角色不是一丝不挂
+needs_daily_clothing,角色穿着类前提,角色有待补穿的日常衣物
+ready_to_go_out,角色穿着类前提,角色已穿齐可用的日常衣物
 no_wear_coat,角色穿着类前提,角色没穿外套
 wear_coat,角色穿着类前提,角色穿着外套
 wear_underwear,角色穿着类前提,角色穿着上衣
@@ -1060,6 +1062,8 @@ is_beyond_friendship_target,角色好感类前提,交互对象对角色抱有超
 no_beyond_friendship_target,角色好感类前提,交互对象对角色没有超越友谊的想法
 have_like_target,角色好感类前提,角色有喜欢的人
 have_dislike_target,角色好感类前提,角色有讨厌的人
+is_idle,角色行为类前提,角色处于空闲状态
+just_woke_up,角色行为类前提,角色刚起床
 get_into_player_scene,角色行为类前提,角色进入了玩家所在场景
 leave_player_scene,角色行为类前提,角色离开了玩家所在场景
 target_is_sleep,角色行为类前提,交互对象正在睡觉

@@ -16070,5 +16070,78 @@
             "read_book": 1,
             "sub_small_mana_point": 1
         }
+    },
+    "b10c2a27-138d-4bfa-837d-1b3ee9660566": {
+        "uid": "b10c2a27-138d-4bfa-837d-1b3ee9660566",
+        "adv_id": "",
+        "status_id": "76",
+        "start": 1,
+        "text": "{Name}坐起身，拿起放在床边的衣服",
+        "premise": {},
+        "settle": {}
+    },
+    "2e180798-6d38-4e93-808d-670fcb4fead5": {
+        "uid": "2e180798-6d38-4e93-808d-670fcb4fead5",
+        "adv_id": "",
+        "status_id": "76",
+        "start": 0,
+        "text": "{Name}穿好衣服，把被子叠了起来",
+        "premise": {},
+        "settle": {
+            "wear_daily_clothing": 1
+        }
+    },
+    "82c2f408-2b9d-4ad2-b1e0-bda78b864d2e": {
+        "uid": "82c2f408-2b9d-4ad2-b1e0-bda78b864d2e",
+        "adv_id": "",
+        "status_id": "77",
+        "start": 1,
+        "text": "{Name}看了眼时间，赶紧拿起上课要穿的衣服",
+        "premise": {},
+        "settle": {}
+    },
+    "334409c3-f2d1-432b-b0e5-3b29a2139765": {
+        "uid": "334409c3-f2d1-432b-b0e5-3b29a2139765",
+        "adv_id": "",
+        "status_id": "77",
+        "start": 0,
+        "text": "{Name}穿戴整齐，准备去上课",
+        "premise": {},
+        "settle": {
+            "wear_daily_clothing": 1
+        }
+    },
+    "168aa58a-eeb4-4642-bc9a-b7382083a93e": {
+        "uid": "168aa58a-eeb4-4642-bc9a-b7382083a93e",
+        "adv_id": "",
+        "status_id": "78",
+        "start": 1,
+        "text": "{Name}准备出门，先在衣柜里找齐了衣物",
+        "premise": {
+            "in_dormitory": 1
+        },
+        "settle": {}
+    },
+    "dbfe7060-d002-4948-b581-ff73906c7ff0": {
+        "uid": "dbfe7060-d002-4948-b581-ff73906c7ff0",
+        "adv_id": "",
+        "status_id": "78",
+        "start": 1,
+        "text": "{Name}发现衣着不整，找了个僻静的地方整理衣物",
+        "premise": {
+            "not_in_dormitory": 1
+        },
+        "settle": {}
+    },
+    "48f5e5d0-d60a-4a79-9004-bef8fea68bbe": {
+        "uid": "48f5e5d0-d60a-4a79-9004-bef8fea68bbe",
+        "adv_id": "",
+        "status_id": "78",
+        "start": 0,
+        "text": "{Name}穿好衣物，抚平了衣服上的褶皱",
+        "premise": {},
+        "settle": {
+            "wear_daily_clothing": 1
+        }
     }
 }
