@@ -1,8 +1,61 @@
-from Script.Design import settle_behavior, constant
-from Script.Core import cache_control, game_type
+from types import FunctionType
+from Script.Design import buff, settle_behavior, constant
+from Script.Core import cache_control, game_type, get_text
 
 
 cache: game_type.Cache = cache_control.cache
+_: FunctionType = get_text._
+""" 翻译api """
+
+
+@buff.add_buff_effect(constant.Buff.HOLDING_URINE, _("憋尿"))
+def handle_holding_urine(
+    character_data: game_type.Character,
+    minutes: float,
+    change_data: game_type.CharacterStatusChange,
+    now_time: int,
+):
+    """只计算清醒时憋尿的痛苦，睡眠期间计时已推进，醒来不补算"""
+    if character_data.state in constant.CharacterStatus.SLEEP_STATES:
+        return
+    pain = character_data.status[29] * minutes / 60
+    character_data.status[9] = character_data.status.get(9, 0) + pain
+    change_data.status[9] = change_data.status.get(9, 0) + pain
+
+
+@settle_behavior.add_settle_behavior_effect(constant.BehaviorEffect.CLEAR_URINARY_URGE)
+def handle_clear_urinary_urge(
+    character_id: int,
+    add_time: int,
+    change_data: game_type.CharacterStatusChange,
+    now_time: int,
+):
+    """撒尿或失禁结束后清空尿意并移除憋尿效果"""
+    character_data: game_type.Character = cache.character_data[character_id]
+    if character_data.dead or (
+        add_time <= 0 and character_data.state != constant.CharacterStatus.STATUS_INCONTINENCE
+    ):
+        return
+    urge = character_data.status.get(29, 0)
+    character_data.status[29] = 0
+    buff.sync_urinary_buff(character_data, now_time)
+    change_data.status[29] = change_data.status.get(29, 0) - urge
+
+
+@settle_behavior.add_settle_behavior_effect(constant.BehaviorEffect.INCONTINENCE_PENALTY)
+def handle_incontinence_penalty(
+    character_id: int,
+    add_time: int,
+    change_data: game_type.CharacterStatusChange,
+    now_time: int,
+):
+    """清醒后发现失禁时按次增加羞耻和痛苦，不受之前行动时长影响"""
+    character_data: game_type.Character = cache.character_data[character_id]
+    if character_data.dead or character_data.state in constant.CharacterStatus.SLEEP_STATES:
+        return
+    for status_id in (13, 9):
+        character_data.status[status_id] = character_data.status.get(status_id, 0) + 50
+        change_data.status[status_id] = change_data.status.get(status_id, 0) + 50
 
 
 @settle_behavior.add_settle_behavior_effect(constant.BehaviorEffect.ADD_SMALL_HIT_POINT)

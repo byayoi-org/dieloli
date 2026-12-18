@@ -1,7 +1,7 @@
 import datetime
 from typing import List
 from uuid import UUID
-from Script.Design import handle_premise, map_handle, game_time, course, constant
+from Script.Design import handle_premise, map_handle, game_time, course, constant, character_move
 from Script.Core import game_type, cache_control
 from Script.Config import game_config
 
@@ -158,6 +158,19 @@ def handle_in_classroom(character_id: int) -> int:
     return 0
 
 
+@handle_premise.add_premise(constant.Premise.IN_ANY_CLASSROOM)
+def handle_in_any_classroom(character_id: int) -> int:
+    """按场景标签判断普通教室和专用教室，不限于角色所属班级"""
+    path = map_handle.get_map_system_path_str_for_list(cache.character_data[character_id].position)
+    return int("Classroom" in cache.scene_data[path].scene_tag)
+
+
+@handle_premise.add_premise(constant.Premise.NOT_IN_ANY_CLASSROOM)
+def handle_not_in_any_classroom(character_id: int) -> int:
+    """校验角色是否不在任何教室中"""
+    return 1 - handle_premise.handle_premise(constant.Premise.IN_ANY_CLASSROOM, character_id)
+
+
 @handle_premise.add_premise(constant.Premise.IN_SHOP)
 def handle_in_shop(character_id: int) -> int:
     """
@@ -189,7 +202,7 @@ def handle_in_toilet(character_id: int) -> int:
     now_position = character_data.position
     now_scene_str = map_handle.get_map_system_path_str_for_list(now_position)
     now_scene_data = cache.scene_data[now_scene_str]
-    if now_scene_data.scene_tag == "Toilet":
+    if now_scene_data.scene_tag in {"MaleToilet", "FemaleToilet"}:
         return 1
     return 0
 
@@ -203,13 +216,32 @@ def handle_not_in_toilet(character_id: int) -> int:
     Return arguments:
     int -- 权重
     """
-    character_data = cache.character_data[character_id]
-    now_position = character_data.position
-    now_scene_str = map_handle.get_map_system_path_str_for_list(now_position)
-    now_scene_data = cache.scene_data[now_scene_str]
-    if now_scene_data.scene_tag == "Toilet":
-        return 0
-    return 1
+    return 1 - handle_premise.handle_premise(constant.Premise.IN_TOILET, character_id)
+
+
+@handle_premise.add_premise(constant.Premise.IN_SUITABLE_TOILET)
+def handle_in_suitable_toilet(character_id: int) -> int:
+    """校验角色是否已进入适用的厕所内间"""
+    return int(character_move.in_suitable_toilet(character_id))
+
+
+@handle_premise.add_premise(constant.Premise.CAN_REACH_TOILET)
+def handle_can_reach_toilet(character_id: int) -> int:
+    """校验角色还需要移动且有路可达合适的厕所"""
+    return int(bool(character_move.nearest_toilets(character_id)))
+
+
+@handle_premise.add_premise(constant.Premise.AT_TOILET_ENTRANCE)
+def handle_at_toilet_entrance(character_id: int) -> int:
+    """校验角色是否在厕所入口"""
+    path = map_handle.get_map_system_path_str_for_list(cache.character_data[character_id].position)
+    return int(cache.scene_data[path].scene_tag == "ToiletEntrance")
+
+
+@handle_premise.add_premise(constant.Premise.NOT_AT_TOILET_ENTRANCE)
+def handle_not_at_toilet_entrance(character_id: int) -> int:
+    """校验角色是否不在厕所入口"""
+    return 1 - handle_premise.handle_premise(constant.Premise.AT_TOILET_ENTRANCE, character_id)
 
 
 @handle_premise.add_premise(constant.Premise.IN_PLAYER_SCENE)

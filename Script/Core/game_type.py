@@ -268,6 +268,8 @@ class TemporaryStatus:
     """角色行为产生的临时状态数据"""
 
     def __init__(self):
+        self.spring_drinker_sex: int | None = None
+        """ 喝下娘溺泉前的性别，其他事件为 None """
         self.lose_first_kiss: int = 0
         """ 正在失去初吻 """
         self.mouth_climax: int = 0
@@ -310,6 +312,10 @@ class Behavior:
         """ 角色临时状态 """
         self.start_event_draw_text: str = ""
         """ 角色行为开始时触发的事件文本 """
+        self.urination_premises: Dict[str, float] = {}
+        """ 撒尿或失禁开始时的事件前提，供结束事件沿用 """
+        self.incontinence_source: int = 0
+        """ 触发失禁判定时刚结算的行为id """
         self.read_book_id: str = ""
         """ 正在阅读的书籍id """
         self.book_name: str = ""
@@ -493,8 +499,10 @@ class Character:
         """ 角色罩杯数据 """
         self.nature: Dict[int, int] = {}
         """ 角色性格数据 """
-        self.status: Dict[int, int] = {}
-        """ 角色状态数据 状态id:状态数值 """
+        self.status: Dict[int, float] = {27: 0, 28: 0, 29: 0}
+        """ 角色状态数据 状态id:状态数值，饥饿、口渴和尿意初始为零 """
+        self.buffs: Dict[str, float] = {}
+        """ 生效中的增益和减益，效果id对应获得或上次结算的时间戳 """
         self.put_on: Dict[int, UUID] = {}
         """
         角色已穿戴服装数据
@@ -531,7 +539,7 @@ class Character:
         self.collection_character: Set = set()
         """ 收藏的角色列表 """
         self.last_hunger_time: int = 0
-        """ 最后一次结算饥饿的时间戳 """
+        """ 最后一次结算饥饿、口渴和尿意的时间戳 """
         self.extreme_exhaustion_time: int = 0
         """ 角色进入极度疲惫状态的时间戳 """
         self.cause_of_death: int = -1
@@ -918,7 +926,7 @@ class CharacterStatusChange:
         """ hp变化 """
         self.mana_point: int = 0
         """ mp变化 """
-        self.status: Dict[int, int] = {}
+        self.status: Dict[int, float] = {}
         """ 状态变化 """
         self.language: Dict[int, int] = {}
         """ 语言技能经验变化 """

@@ -13,6 +13,7 @@ from Script.Core import (
     get_text,
 )
 from Script.Config import normal_config
+from Script.Design import buff
 
 cache: game_type.Cache = cache_control.cache
 """ 游戏缓存数据 """
@@ -113,7 +114,19 @@ def input_load_save(save_id: str):
     save_id -- 存档id
     """
     save_cache = load_save(save_id)
+    # 地图扩建后沿用新布局，旧场景原地保留角色和互动，新场景从空房间开始。
+    new_scenes = cache.scene_data.keys() - save_cache.scene_data.keys()
+    if new_scenes:
+        for path, scene in cache.scene_data.items():
+            saved_scene = save_cache.scene_data.get(path)
+            scene.character_list = saved_scene.character_list if saved_scene else set()
+            scene.social_fields = getattr(saved_scene, "social_fields", {})
+        save_cache.map_data = cache.map_data
+        save_cache.scene_data = cache.scene_data
+        save_cache.no_character_scene_set.update(new_scenes)
     cache.__dict__ = save_cache.__dict__
+    for character_data in cache.character_data.values():
+        buff.sync_urinary_buff(character_data, character_data.last_hunger_time or cache.game_time)
     if not hasattr(cache, "library_hidden_notes"):
         cache.library_hidden_notes = {}
 

@@ -157,3 +157,7 @@ class Behavior:
     """ 上课前穿衣 """
     DRESS_FOR_OUTING = 78
     """ 外出时整理衣着 """
+    URINATE = 79
+    """ 撒尿 """
+    INCONTINENCE = 80
+    """ 失禁 """

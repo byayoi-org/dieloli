@@ -255,3 +255,8 @@ class Instruct:
     OBSERVE_OFF = 0
     """ 关闭看海模式 """
 
+    URINATE = 0
+    """ 尿尿 """
+    MOVE_TO_TOILET = 0
+    """ 去厕所 """
+

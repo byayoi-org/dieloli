@@ -1,7 +1,7 @@
 from functools import wraps
 from types import FunctionType
 from Script.Core import cache_control, game_type, get_text, text_handle
-from Script.Design import attr_text, constant
+from Script.Design import attr_text, buff, constant
 from Script.UI.Model import panel
 from Script.Config import game_config, normal_config
 
@@ -45,6 +45,8 @@ def handle_settle_behavior(character_id: int, now_time: int, event_id: str, now_
         except Exception as e:
             print(e)
             continue
+    # 先处理行动自身的恢复和清除效果，再结算仍在生效的持续效果。
+    buff.settle_buffs(now_character_data, now_time, status_data)
     change_character_favorability_for_time(character_id, now_time)
     change_character_social(character_id, status_data)
     now_judge = False

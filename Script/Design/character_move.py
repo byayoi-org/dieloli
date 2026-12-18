@@ -9,6 +9,49 @@ _: FunctionType = get_text._
 """ 翻译api """
 
 
+def suitable_toilet_tags(sex: int) -> tuple[str, ...]:
+    """按角色性别返回可用的厕所内间标签，入口不算内间"""
+    if sex == 0:
+        return ("MaleToilet",)
+    if sex == 1:
+        return ("FemaleToilet",)
+    return ("MaleToilet", "FemaleToilet")
+
+
+def in_suitable_toilet(character_id: int) -> bool:
+    """角色是否已经位于可用的厕所内间"""
+    character_data = cache.character_data[character_id]
+    path = map_handle.get_map_system_path_str_for_list(character_data.position)
+    return cache.scene_data[path].scene_tag in suitable_toilet_tags(character_data.sex)
+
+
+def nearest_toilets(character_id: int) -> list[str]:
+    """按全程通行时间找出并列最近的可达厕所，已在内间时无需再移动"""
+    if in_suitable_toilet(character_id):
+        return []
+    character_data = cache.character_data[character_id]
+    source = map_handle.get_map_system_path_str_for_list(character_data.position)
+    times = map_handle.scene_move_time.get(source, {})
+    routes = map_handle.scene_path_edge.get(source, {})
+    nearest = []
+    shortest = float("inf")
+    for tag in suitable_toilet_tags(character_data.sex):
+        for destination in constant.place_data.get(tag, []):
+            minutes = times.get(destination)
+            if minutes is None or minutes <= 0 or minutes > shortest or destination not in cache.scene_data:
+                continue
+            step = routes.get(destination)
+            if not step or not step[0] or step[1] <= 0 or step[0] == character_data.position:
+                continue
+            if map_handle.get_map_system_path_str_for_list(step[0]) not in cache.scene_data:
+                continue
+            if minutes < shortest:
+                shortest = minutes
+                nearest.clear()
+            nearest.append(destination)
+    return nearest
+
+
 @flow_handle.sub_panel
 def own_charcter_move(target_scene: list):
     """
@@ -23,7 +66,7 @@ def own_charcter_move(target_scene: list):
             return
         character_data: game_type.Character = cache.character_data[0]
         move_now, _, now_target_position, now_need_time = character_move(0, target_scene)
-        if move_now == "Null":
+        if move_now == "null" or now_need_time <= 0 or now_target_position == character_data.position:
             break
         character_data.behavior.behavior_id = constant.Behavior.MOVE
         character_data.behavior.move_target = now_target_position

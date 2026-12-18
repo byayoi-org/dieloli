@@ -181,6 +181,12 @@ def handle_shame_is_height(character_id: int) -> int:
     return 0
 
 
+@handle_premise.add_premise(constant.Premise.SHAME_IS_NOT_HEIGHT)
+def handle_shame_is_not_height(character_id: int) -> int:
+    """包含羞耻情绪低和普通两档，沿用已有的高涨判定"""
+    return 1 - handle_premise.handle_premise(constant.Premise.SHAME_IS_HEIGHT, character_id)
+
+
 @handle_premise.add_premise(constant.Premise.SHAME_IS_LOW)
 def handle_shame_is_low(character_id: int) -> int:
     """

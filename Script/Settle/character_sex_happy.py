@@ -152,7 +152,7 @@ def handle_sub_large_mouth_happy(character_id: int, add_time: int, change_data: 
     character_data: game_type.Character = cache.character_data[character_id]
     if character_data.dead:
         return
-    if not character_data.status[0]:
+    if not character_data.status.get(0, 0):
         return
     character_data.status.setdefault(0,0)
     character_data.sex_experience.setdefault(0,0)
@@ -305,7 +305,7 @@ def handle_sub_large_chest_happy(character_id: int, add_time: int, change_data: 
     character_data: game_type.Character = cache.character_data[character_id]
     if character_data.dead:
         return
-    if not character_data.status[1]:
+    if not character_data.status.get(1, 0):
         return
     character_data.status.setdefault(1,0)
     character_data.sex_experience.setdefault(1,0)
@@ -458,7 +458,7 @@ def handle_sub_large_vagina_happy(character_id: int, add_time: int, change_data:
     character_data: game_type.Character = cache.character_data[character_id]
     if character_data.dead:
         return
-    if not character_data.status[2]:
+    if not character_data.status.get(2, 0):
         return
     character_data.status.setdefault(2,0)
     character_data.sex_experience.setdefault(4,0)
@@ -611,7 +611,7 @@ def handle_sub_large_clitoris_happy(character_id: int, add_time: int, change_dat
     character_data: game_type.Character = cache.character_data[character_id]
     if character_data.dead:
         return
-    if not character_data.status[3]:
+    if not character_data.status.get(3, 0):
         return
     character_data.status.setdefault(3,0)
     character_data.sex_experience.setdefault(2,0)
@@ -764,7 +764,7 @@ def handle_sub_large_anus_happy(character_id: int, add_time: int, change_data: g
     character_data: game_type.Character = cache.character_data[character_id]
     if character_data.dead:
         return
-    if not character_data.status[4]:
+    if not character_data.status.get(4, 0):
         return
     character_data.status.setdefault(4,0)
     character_data.sex_experience.setdefault(5,0)
@@ -917,7 +917,7 @@ def handle_sub_large_penis_happy(character_id: int, add_time: int, change_data: 
     character_data: game_type.Character = cache.character_data[character_id]
     if character_data.dead:
         return
-    if not character_data.status[5]:
+    if not character_data.status.get(5, 0):
         return
     character_data.status.setdefault(5,0)
     character_data.sex_experience.setdefault(3,0)

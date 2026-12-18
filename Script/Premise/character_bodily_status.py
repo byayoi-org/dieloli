@@ -326,3 +326,71 @@ def handle_not_thirsty(character_id: int) -> int:
     if character_data.status[28] <= 15:
         return 1
     return 0
+
+
+@handle_premise.add_premise(constant.Premise.HAS_URINARY_URGE)
+def handle_has_urinary_urge(character_id: int) -> int:
+    """校验角色是否有尿意，旧存档默认没有尿意"""
+    return int(cache.character_data[character_id].status.get(29, 0) > 0)
+
+
+@handle_premise.add_premise(constant.Premise.HIGH_URINARY_URGE)
+def handle_high_urinary_urge(character_id: int) -> int:
+    """尿意达到 6 点（约五小时）时需要找厕所"""
+    urge = cache.character_data[character_id].status.get(29, 0)
+    return int(round(urge, 2) >= 6)
+
+
+@handle_premise.add_premise(constant.Premise.LOW_URINARY_URGE)
+def handle_low_urinary_urge(character_id: int) -> int:
+    """校验角色尿意是否低于尿急阈值"""
+    return 1 - handle_premise.handle_premise(constant.Premise.HIGH_URINARY_URGE, character_id)
+
+
+@handle_premise.add_premise(constant.Premise.EXTREME_URINARY_URGE)
+def handle_extreme_urinary_urge(character_id: int) -> int:
+    """在可能失禁的尿意范围内，区分尿意是否已达到8点"""
+    urge = cache.character_data[character_id].status.get(29, 0)
+    return int(round(urge, 8) >= 8)
+
+
+@handle_premise.add_premise(constant.Premise.NOT_EXTREME_URINARY_URGE)
+def handle_not_extreme_urinary_urge(character_id: int) -> int:
+    """校验角色尿意是否低于8点"""
+    return 1 - handle_premise.handle_premise(constant.Premise.EXTREME_URINARY_URGE, character_id)
+
+
+@handle_premise.add_premise(constant.Premise.INCONTINENCE_DURING_SLEEP)
+def handle_incontinence_during_sleep(character_id: int) -> int:
+    """按已经结算的睡觉行为判断尿床，不依赖醒来时的位置"""
+    return int(cache.character_data[character_id].behavior.incontinence_source == constant.Behavior.SLEEP)
+
+
+@handle_premise.add_premise(constant.Premise.INCONTINENCE_DURING_SIESTA)
+def handle_incontinence_during_siesta(character_id: int) -> int:
+    """午睡可能在教室等没有床的场景发生"""
+    return int(cache.character_data[character_id].behavior.incontinence_source == constant.Behavior.SIESTA)
+
+
+@handle_premise.add_premise(constant.Premise.INCONTINENCE_SPRING_TRANSFORMED)
+def handle_incontinence_spring_transformed(character_id: int) -> int:
+    """按本次喝水前的性别区分变身事件，不依赖成就记录"""
+    temporary = cache.character_data[character_id].behavior.temporary_status
+    return int(temporary.spring_drinker_sex == 0)
+
+
+@handle_premise.add_premise(constant.Premise.INCONTINENCE_SPRING_UNCHANGED)
+def handle_incontinence_spring_unchanged(character_id: int) -> int:
+    """喝下娘溺泉但未变身"""
+    temporary = cache.character_data[character_id].behavior.temporary_status
+    return int(temporary.spring_drinker_sex is not None and temporary.spring_drinker_sex != 0)
+
+
+@handle_premise.add_premise(constant.Premise.INCONTINENCE_WHILE_AWAKE)
+def handle_incontinence_while_awake(character_id: int) -> int:
+    """清醒时按当前位置选择普通失禁事件，娘溺泉另有专属事件"""
+    behavior = cache.character_data[character_id].behavior
+    return int(
+        behavior.incontinence_source not in {constant.Behavior.SLEEP, constant.Behavior.SIESTA}
+        and behavior.temporary_status.spring_drinker_sex is None
+    )

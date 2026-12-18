@@ -9,13 +9,15 @@ import datetime
 from Script.Core import cache_control, game_type, value_handle, get_text
 from Script.Design import (
     character_handle, constant, game_time, settle_behavior, handle_premise, event,
-    cooking, map_handle, attr_calculation, session_handler,
+    cooking, map_handle, attr_calculation, session_handler, buff, handle_state_machine,
 )
 from Script.Config import game_config, normal_config
 
 cache: game_type.Cache = cache_control.cache
 """ 游戏缓存数据 """
 _ = get_text._
+NEED_GROWTH_PER_MINUTE = 0.02
+""" 每分钟增加的饥饿、口渴和尿意 """
 
 
 def update_social_sessions():
@@ -107,20 +109,20 @@ def init_character_behavior():
             continue
         status = check_character_status_judge(i)
         now_status_data[status].add(i)
-    if len(now_status_data[1]) == len(cache.character_data) - 1:
-        return
-    now_list = [character_target_judge(i) for i in now_status_data[0]]
-    for result in now_list:
-        run_character_target(result)
-    for i in now_status_data[2]:
-        judge_character_status(i, cache.game_time)
-    for i in cache.character_data:
-        if not i:
-            continue
-        attr_calculation.update_character_mana_point_and_hp_point_max(i)
-        judge_character_dead(i)
-    refresh_teacher_classroom()
-    time_index = 0
+    if now_status_data[0] or now_status_data[2]:
+        now_list = [character_target_judge(i) for i in now_status_data[0]]
+        for result in now_list:
+            run_character_target(result)
+        for i in now_status_data[2]:
+            judge_character_status(i, cache.game_time)
+        for i in cache.character_data:
+            if not i:
+                continue
+            attr_calculation.update_character_mana_point_and_hp_point_max(i)
+            judge_character_dead(i)
+        refresh_teacher_classroom()
+        time_index = 0
+    # 即使本分钟没有 NPC 需要行动，也要结算已完成的玩家行为。
     player_data: game_type.Character = cache.character_data[0]
     if cache.game_time >= player_data.behavior.start_time + 60 * player_data.behavior.duration:
         judge_character_status(0, cache.game_time)
@@ -141,14 +143,18 @@ def check_character_status_judge(character_id: int) -> int:
     if character_data.state == constant.CharacterStatus.STATUS_DEAD:
         return 1
         
-    # 穿衣结束后再评估邀请，避免尚未结算就被新活动覆盖。
-    if character_data.social_requests and character_data.state != constant.CharacterStatus.STATUS_WEAR:
+    # 穿衣、撒尿结束后再评估邀请，避免尚未结算就被新活动覆盖。
+    if character_data.social_requests and character_data.state not in {
+        constant.CharacterStatus.STATUS_WEAR, constant.CharacterStatus.STATUS_URINATE
+    }:
         return 0
         
     # 当角色状态为闲置时需要查找目标
     if character_data.state == constant.CharacterStatus.STATUS_ARDER:
         if character_data.behavior.start_time == 0:
             character_data.behavior.start_time = cache.game_time
+        # 连续空闲时也按经过的时间更新需求，具体行动仍由目标权重决定。
+        update_body_needs(character_data, character_data.behavior.start_time, cache.game_time)
         return 0
     # 当行动所需时间为0时立刻进行结算
     if character_data.behavior.duration == 0:
@@ -380,6 +386,55 @@ def judge_character_dead(character_id: int):
         character_data.state = 13
 
 
+def update_body_needs(character_data: game_type.Character, start_time: int, now_time: int) -> bool:
+    """
+    按经过的时间增加饥饿、口渴和尿意
+    Keyword arguments:
+    character_data -- 角色数据
+    start_time -- 首次结算时的起始时间戳
+    now_time -- 本次结算时间戳
+    Return arguments:
+    bool -- 是否有新的时间需要结算
+    """
+    last_time = character_data.last_hunger_time or start_time
+    if now_time < last_time or character_data.dead:
+        return False
+    previous_urge = character_data.status.get(29, 0)
+    increase = NEED_GROWTH_PER_MINUTE * (now_time - last_time) / 60
+    for status_id in (27, 28, 29):
+        character_data.status[status_id] = character_data.status.get(status_id, 0) + increase
+    character_data.last_hunger_time = now_time
+    # 长行动或过夜可能中途才开始憋尿，只结算超过阈值后的时间。
+    minutes_to_threshold = max(0, buff.URGE_THRESHOLD - previous_urge) / NEED_GROWTH_PER_MINUTE
+    buff.sync_urinary_buff(character_data, last_time + minutes_to_threshold * 60)
+    return now_time > last_time
+
+
+def check_incontinence(character_id: int, now_time: int, source_behavior: int = 0):
+    """行动结束或睡醒后判定一次失禁，source_behavior 用于区分刚结束的行动"""
+    character_data: game_type.Character = cache.character_data[character_id]
+    if character_data.state in constant.CharacterStatus.SLEEP_STATES:
+        return
+    urge = round(character_data.status.get(29, 0), 8)
+    if character_data.dead or urge <= buff.URGE_THRESHOLD:
+        return
+    chance = min(100, 6 + int(urge - buff.URGE_THRESHOLD))
+    if random.random() < chance / 100:
+        trigger_incontinence(character_id, now_time, source_behavior)
+
+
+def trigger_incontinence(
+    character_id: int, now_time: int, source_behavior: int = 0, *, spring_drinker_sex: int | None = None
+):
+    """直接触发一次失禁，普通判定和娘溺泉共用首尾事件及结算，不额外推进时间"""
+    handle_state_machine.handle_state_machine(constant.StateMachine.INCONTINENCE, character_id)
+    behavior = cache.character_data[character_id].behavior
+    behavior.incontinence_source = source_behavior
+    behavior.temporary_status.spring_drinker_sex = spring_drinker_sex
+    event.handle_event(character_id, 1, now_time, now_time)
+    event.handle_event(character_id, 0, now_time, now_time)
+
+
 def judge_character_status(character_id: int, now_time: int) -> int:
     """
     校验并结算角色状态
@@ -400,15 +455,7 @@ def judge_character_status(character_id: int, now_time: int) -> int:
         character_data.behavior.start_time = now_time
         character_data.state = constant.CharacterStatus.STATUS_ARDER
         return 1
-    # 增加饥饿和口渴
-    last_hunger_time = start_time
-    if character_data.last_hunger_time:
-        last_hunger_time = character_data.last_hunger_time
-    character_data.status.setdefault(27, 0)
-    character_data.status.setdefault(28, 0)
-    character_data.status[27] += 0.02 * (now_time - last_hunger_time) / 60
-    character_data.status[28] += 0.02 * (now_time - last_hunger_time) / 60
-    character_data.last_hunger_time = now_time
+    needs_updated = update_body_needs(character_data, start_time, now_time)
     # 增加疲惫
     if character_data.state != constant.CharacterStatus.STATUS_SLEEP:
         character_data.status.setdefault(25, 0)
@@ -421,11 +468,14 @@ def judge_character_status(character_id: int, now_time: int) -> int:
                 character_data.extreme_exhaustion_time = 0
     character_data.behavior.temporary_status = game_type.TemporaryStatus()
     if cache.game_time >= end_time:
-        if character_data.state == constant.CharacterStatus.STATUS_SLEEP:
-            character_data.just_woke_up = True
+        source_behavior = character_data.behavior.behavior_id
         event.handle_event(character_id, 0, cache.game_time, cache.game_time)
+        if source_behavior == constant.Behavior.SLEEP:
+            character_data.just_woke_up = True
         character_data.behavior.start_time = cache.game_time
         character_data.behavior.duration = 0
+        if needs_updated:
+            check_incontinence(character_id, now_time, source_behavior)
 
 
 def refresh_teacher_classroom():

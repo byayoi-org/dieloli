@@ -6,7 +6,7 @@ from types import FunctionType
 from openai import OpenAI
 import ollama
 from Script.Core import cache_control, game_type, value_handle, get_text
-from Script.Design import map_handle, constant, settle_behavior
+from Script.Design import buff, map_handle, constant, settle_behavior
 from Script.UI.Panel import draw_event_text_panel
 from Script.Config import normal_config, game_config
 from Script.UI.Model import draw
@@ -33,6 +33,12 @@ def handle_event(character_id: int, start: int, now_time: int, end_time: int) ->
     """
     character_data: game_type.Character = cache.character_data[character_id]
     behavior_id = character_data.behavior.behavior_id
+    premise_data = character_data.premise_data
+    if behavior_id in {constant.Behavior.URINATE, constant.Behavior.INCONTINENCE}:
+        # 失禁可能紧接移动发生，重新判断所在场景，首尾沿用开始时的情境。
+        if start:
+            character_data.behavior.urination_premises = {}
+        premise_data = character_data.behavior.urination_premises
     now_event_data = {}
     if (
             behavior_id in game_config.config_event_status_data
@@ -44,14 +50,14 @@ def handle_event(character_id: int, start: int, now_time: int, end_time: int) ->
             if len(event_config.premise):
                 now_weight = 0
                 for premise in event_config.premise:
-                    if premise in character_data.premise_data:
-                        if not character_data.premise_data[premise]:
+                    if premise in premise_data:
+                        if not premise_data[premise]:
                             now_weight = 0
                             break
-                        now_weight += character_data.premise_data[premise]
+                        now_weight += premise_data[premise]
                     else:
                         now_add_weight = constant.handle_premise_data[premise](character_id)
-                        character_data.premise_data[premise] = now_add_weight
+                        premise_data[premise] = now_add_weight
                         if now_add_weight:
                             now_weight += now_add_weight
                         else:
@@ -80,6 +86,8 @@ def handle_event(character_id: int, start: int, now_time: int, end_time: int) ->
             now_draw.draw()
             line_feed.draw()
         if not start:
+            # 没有匹配的结束事件时，持续效果仍需按时结算。
+            buff.settle_buffs(character_data, end_time, game_type.CharacterStatusChange())
             character_data.behavior.temporary_status = game_type.TemporaryStatus()
             character_data.behavior.behavior_id = constant.Behavior.SHARE_BLANKLY
             character_data.ai_target = 0
@@ -89,6 +97,13 @@ def handle_event(character_id: int, start: int, now_time: int, end_time: int) ->
             character_data.behavior.duration = 0
             character_data.state = constant.CharacterStatus.STATUS_ARDER
         return
+    # 保存选中事件的前提和结算前的行动，避免补全文本误用其他情境或空闲状态。
+    event_config = game_config.config_event[now_event_id]
+    action_status = character_data.state
+    spring = (
+        behavior_id == constant.Behavior.INCONTINENCE
+        and character_data.behavior.temporary_status.spring_drinker_sex is not None
+    )
     now_event_draw = draw_event_text_panel.DrawEventTextPanel(now_event_id, character_id)
     settle_output = settle_behavior.handle_settle_behavior(character_id, end_time, now_event_id, now_target_id)
     start_text = character_data.behavior.start_event_draw_text
@@ -104,16 +119,21 @@ def handle_event(character_id: int, start: int, now_time: int, end_time: int) ->
         character_data.ai_target = 0
     else:
         character_data.behavior.start_event_draw_text = now_event_draw.text
-    climax_draw = settlement_pleasant_sensation(character_id)
+    # 娘溺泉的首尾事件在同一刻执行，已有快感和泉水效果只合并结算一次。
+    climax_draw = None
+    if not spring or not start:
+        climax_draw = settlement_pleasant_sensation(character_id, spring=spring)
     player_data: game_type.Character = cache.character_data[0]
     if (not character_id) or (player_data.target_character_id == character_id):
         if now_event_draw.text != "":
             if  not start:
                 npc_name = character_data.name
-                action_text = game_config.config_status[character_data.state].name
+                action_text = game_config.config_status.get(action_status, game_config.config_status[character_data.state]).name
                 end_text = now_event_draw.text
                 premise_text_list = [game_config.config_premise[premise_id].premise for premise_id in event_config.premise]
                 prompt = _(normal_config.config_normal.prompt).format(npc_name=npc_name, action_text=action_text, start_text=start_text, end_text=end_text, premise_text_list=premise_text_list)
+                if behavior_id in {constant.Behavior.URINATE, constant.Behavior.INCONTINENCE}:
+                    prompt += _("\n只用白描写一个可见的神态或手部动作。不要旁白、对白、心理活动、动机解释或评价。")
                 if normal_config.config_normal.ai_mode == 1:
                     try:
                         ollama.list()
@@ -221,22 +241,36 @@ def send_event_text_to_api(prompt: str) -> str:
         return ""
 
 
-def settlement_pleasant_sensation(character_id: int) -> draw.NormalDraw():
+def settlement_pleasant_sensation(character_id: int, *, spring: bool = False) -> draw.NormalDraw():
     """
     结算角色快感
     Keyword arguments:
     character_id -- 角色id
+    spring -- 是否结算本次娘溺泉效果
     Return arguments:
     draw.NormalDraw -- 高潮结算绘制文本
     """
     character_data: game_type.Character = cache.character_data[character_id]
     behavior_data: game_type.Behavior = character_data.behavior
     climax_data: Dict[int, Set] = {1: set(), 2: set()}
-    for organ in character_data.sex_experience:
+    organs = character_data.sex_experience.keys()
+    if spring:
+        # 变身后的器官与旧经验表可能不同，按当前性别模板选取，保留已有经验。
+        sex = game_config.config_sex_tem[character_data.sex]
+        organs = game_config.config_organ_data[2].copy()
+        if sex.has_woman_organ:
+            organs.update(game_config.config_organ_data[0])
+        if sex.has_man_organ:
+            organs.update(game_config.config_organ_data[1])
+        character_data.status.setdefault(21, 0)
+        for organ in organs:
+            character_data.sex_experience.setdefault(organ, 0)
+            character_data.status.setdefault(game_config.config_organ[organ].status_id, 0)
+    for organ in organs:
         organ_config = game_config.config_organ[organ]
         status_id = organ_config.status_id
         if status_id in character_data.status:
-            if character_data.status[status_id] >= 1000:
+            if spring or character_data.status[status_id] >= 1000:
                 now_level = 1
                 if character_data.status[status_id] >= 10000:
                     now_level = 2

@@ -10,6 +10,7 @@ from Script.Core import (
 )
 from Script.Design import (
     attr_calculation,
+    buff,
     clothing,
     nature,
     game_time,
@@ -166,6 +167,28 @@ def init_character_behavior_start_time(character_id: int, now_time: int):
     """
     character_data = cache.character_data[character_id]
     character_data.behavior.start_time = now_time
+
+
+def relieve_thirst(
+    character_data: game_type.Character,
+    amount: float,
+    now_time: int,
+    change_data: game_type.CharacterStatusChange | None = None,
+):
+    """按实际解渴量的十分之一和溢出量的一半增加尿意"""
+    thirst = character_data.status.get(28, 0)
+    relieved = min(thirst, amount)
+    overflow = amount - relieved
+    character_data.status[28] = thirst - relieved
+    if change_data is not None:
+        change_data.status[28] = change_data.status.get(28, 0) - relieved
+    if amount <= 0:
+        return
+    urge_gain = relieved / 10 + overflow / 2
+    character_data.status[29] = character_data.status.get(29, 0) + urge_gain
+    if change_data is not None:
+        change_data.status[29] = change_data.status.get(29, 0) + urge_gain
+    buff.sync_urinary_buff(character_data, now_time)
 
 
 def character_rest_to_time(character_id: int, need_time: int):

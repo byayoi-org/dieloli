@@ -185,6 +185,10 @@ class BehaviorEffect:
     角色肉体状态类结算器
     =========================
     """
+    CLEAR_URINARY_URGE = "clear_urinary_urge"
+    """ 清空尿意 """
+    INCONTINENCE_PENALTY = "incontinence_penalty"
+    """ 失禁时增加羞耻和痛苦 """
     ADD_SMALL_HIT_POINT = "add_small_hit_point"
     """ 增加少量健康 """
     ADD_MEDIUM_HIT_POINT = "add_medium_hit_point"

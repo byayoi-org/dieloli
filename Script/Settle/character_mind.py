@@ -244,7 +244,7 @@ def handle_sub_small_pain(character_id: int, add_time: int, change_data: game_ty
     character_data.status[9] -= now_sub_value
     character_data.status[9] = max(character_data.status[9],0)
     change_data.status.setdefault(9,0)
-    change_data.status[9] -= now_sub_value
+    change_data.status[9] += character_data.status[9] - now_value
 
 
 @settle_behavior.add_settle_behavior_effect(constant.BehaviorEffect.SUB_MEDIUM_PAIN)
@@ -270,7 +270,7 @@ def handle_sub_medium_pain(character_id: int, add_time: int, change_data: game_t
     character_data.status[9] -= now_sub_value
     character_data.status[9] = max(character_data.status[9],0)
     change_data.status.setdefault(9,0)
-    change_data.status[9] -= now_sub_value
+    change_data.status[9] += character_data.status[9] - now_value
 
 
 @settle_behavior.add_settle_behavior_effect(constant.BehaviorEffect.SUB_LARGE_PAIN)
@@ -296,7 +296,7 @@ def handle_sub_large_pain(character_id: int, add_time: int, change_data: game_ty
     character_data.status[9] -= now_sub_value
     character_data.status[9] = max(character_data.status[9],0)
     change_data.status.setdefault(9,0)
-    change_data.status[9] -= now_sub_value
+    change_data.status[9] += character_data.status[9] - now_value
 
 
 @settle_behavior.add_settle_behavior_effect(constant.BehaviorEffect.ADD_SMALL_YEARN)
@@ -832,7 +832,7 @@ def handle_sub_small_shame(character_id: int, add_time: int, change_data: game_t
     character_data.status[13] -= now_sub_value
     character_data.status[13] = max(character_data.status[13],0)
     change_data.status.setdefault(13,0)
-    change_data.status[13] -= now_sub_value
+    change_data.status[13] += character_data.status[13] - now_value
 
 
 @settle_behavior.add_settle_behavior_effect(constant.BehaviorEffect.SUB_MEDIUM_SHAME)
@@ -858,7 +858,7 @@ def handle_sub_medium_shame(character_id: int, add_time: int, change_data: game_
     character_data.status[13] -= now_sub_value
     character_data.status[13] = max(character_data.status[13],0)
     change_data.status.setdefault(13,0)
-    change_data.status[13] -= now_sub_value
+    change_data.status[13] += character_data.status[13] - now_value
 
 
 @settle_behavior.add_settle_behavior_effect(constant.BehaviorEffect.SUB_LARGE_SHAME)
@@ -884,7 +884,7 @@ def handle_sub_large_shame(character_id: int, add_time: int, change_data: game_t
     character_data.status[13] -= now_sub_value
     character_data.status[13] = max(character_data.status[13],0)
     change_data.status.setdefault(13,0)
-    change_data.status[13] -= now_sub_value
+    change_data.status[13] += character_data.status[13] - now_value
 
 
 @settle_behavior.add_settle_behavior_effect(constant.BehaviorEffect.ADD_SMALL_DEPRESSED)

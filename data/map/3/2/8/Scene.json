@@ -1,5 +1,5 @@
 {
-  "SceneName":"右厕所",
+  "SceneName":"厕所入口",
   "InOutDoor":"In",
-  "SceneTag":"Room"
+  "SceneTag":"ToiletEntrance"
 }

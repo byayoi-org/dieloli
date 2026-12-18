@@ -167,6 +167,8 @@ settle_type,son_type,settle_info,settle_id
 交互对象心灵状态类结算器,色欲,交互对象减少少量色欲,target_sub_small_lust
 交互对象心灵状态类结算器,色欲,交互对象减少中量色欲,target_sub_medium_lust
 交互对象心灵状态类结算器,色欲,交互对象减少大量色欲,target_sub_large_lust
+肉体状态类结算器,尿意,清空尿意,clear_urinary_urge
+肉体状态类结算器,尿意,失禁时增加大量羞耻和痛苦,incontinence_penalty
 肉体状态类结算器,健康,增加少量健康,add_small_hit_point
 肉体状态类结算器,健康,增加中量健康,add_medium_hit_point
 肉体状态类结算器,健康,增加大量健康,add_large_hit_point

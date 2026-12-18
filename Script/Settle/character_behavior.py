@@ -98,6 +98,9 @@ def handle_eat_food(
             if feel in {27, 28}:
                 character_data.day_add_calories += now_feel_value
                 now_feel_value /= 100
+                if feel == 28:
+                    character.relieve_thirst(character_data, now_feel_value, now_time, change_data)
+                    continue
                 character_data.status[feel] -= now_feel_value
                 if character_data.status[feel] < 0:
                     character_data.status[feel] = 0

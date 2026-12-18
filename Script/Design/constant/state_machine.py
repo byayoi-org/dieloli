@@ -201,6 +201,10 @@ class StateMachine:
     """ 休息一会儿 """
     SIESTA = "siesta"
     """ 午睡 """
+    URINATE = "urinate"
+    """ 撒尿 """
+    INCONTINENCE = "incontinence"
+    """ 失禁 """
 
     """
     =========================

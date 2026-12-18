@@ -6,6 +6,7 @@ from Script.Design.constant.awareness import Awareness
 from Script.Design.constant.behavior import Behavior
 from Script.Design.constant.behavior_effect import BehaviorEffect
 from Script.Design.constant.book_type import BookType
+from Script.Design.constant.buff import Buff
 from Script.Design.constant.character_status import CharacterStatus
 from Script.Design.constant.dressing_style import DressingStyle
 from Script.Design.constant.hot_reload import HotReload
@@ -38,6 +39,10 @@ instruct_to_type_data: Dict[int, int] = {}
 """ 指令对应的指令类型数据 """
 handle_state_machine_data: Dict[str, FunctionType] = {}
 """ 角色状态机函数 """
+buff_effect_data: Dict[str, FunctionType] = {}
+""" 角色持续效果结算函数 """
+buff_name_data: Dict[str, str] = {}
+""" 角色持续效果名称 """
 family_region_list: Dict[int, str] = {}
 """ 姓氏区间数据 """
 boys_region_list: Dict[int, str] = {}

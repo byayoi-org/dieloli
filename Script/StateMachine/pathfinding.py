@@ -1,7 +1,7 @@
 import random
 import numpy
 import datetime
-from Script.Design import handle_state_machine, character_move, map_handle, constant
+from Script.Design import handle_state_machine, character, character_move, map_handle, constant
 from Script.Core import cache_control, game_type
 
 cache: game_type.Cache = cache_control.cache
@@ -128,22 +128,14 @@ def character_move_to_nearest_restaurant(character_id: int):
 
 @handle_state_machine.add_state_machine(constant.StateMachine.MOVE_TO_NEAREST_TOILET)
 def character_move_to_nearest_toilet(character_id: int):
-    """
-    移动至最近的洗手间
-    Keyword arguments:
-    character_id -- 角色id
-    """
+    """朝最近的可用厕所走一段路，沿用移动事件逐段结算"""
     character_data: game_type.Character = cache.character_data[character_id]
-    toilet_list = constant.place_data["Toilet"]
-    now_position_str = map_handle.get_map_system_path_str_for_list(character_data.position)
-    time_dict = {}
-    for toilet in toilet_list:
-        now_move_time = map_handle.scene_move_time[now_position_str][toilet]
-        time_dict.setdefault(now_move_time, [])
-        time_dict[now_move_time].append(toilet)
-    min_time = min(time_dict.keys())
-    to_toilet = map_handle.get_map_system_path_for_str(random.choice(time_dict[min_time]))
+    toilets = character_move.nearest_toilets(character_id)
+    if not toilets:
+        return
+    to_toilet = map_handle.get_map_system_path_for_str(random.choice(toilets))
     _, _, move_path, move_time = character_move.character_move(character_id, to_toilet)
+    character.init_character_behavior_start_time(character_id, cache.game_time)
     character_data.behavior.behavior_id = constant.Behavior.MOVE
     character_data.behavior.move_target = move_path
     character_data.behavior.duration = move_time

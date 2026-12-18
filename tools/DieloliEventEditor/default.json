@@ -16143,5 +16143,1273 @@
         "settle": {
             "wear_daily_clothing": 1
         }
+    },
+    "a0bbdc1a-8b7c-4a0a-8ae9-298f0dd0b74c": {
+        "uid": "a0bbdc1a-8b7c-4a0a-8ae9-298f0dd0b74c",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 1,
+        "text": "{Name}在{SceneName}扣上隔间门闩，刚抬腕看表就没憋住，尿湿了裤子。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_toilet": 1,
+            "ethic_is_low": 1
+        },
+        "settle": {}
+    },
+    "43391b1e-d726-46bb-b927-e3a8d31078c2": {
+        "uid": "43391b1e-d726-46bb-b927-e3a8d31078c2",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 0,
+        "text": "{Name}拉下袖口盖住表盘，跨过地上的尿迹，反手带上门。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_toilet": 1,
+            "ethic_is_low": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1,
+            "incontinence_penalty": 1
+        }
+    },
+    "0d9c1adc-567d-48c7-805f-1dfc90a32381": {
+        "uid": "0d9c1adc-567d-48c7-805f-1dfc90a32381",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 1,
+        "text": "{SceneName}的隔间里，{Name}一把攥住门把手，指节发白。尿液不受控制地喷了出来。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_toilet": 1,
+            "ethic_is_low": 1
+        },
+        "settle": {}
+    },
+    "4d035542-70d7-4934-8d19-226f020830c1": {
+        "uid": "4d035542-70d7-4934-8d19-226f020830c1",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 0,
+        "text": "{Name}松开门把手，掌心横着一道红印。几张纸巾从手里落下，盖住了门槛上的尿迹。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_toilet": 1,
+            "ethic_is_low": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1,
+            "incontinence_penalty": 1
+        }
+    },
+    "558b880e-59ef-43e6-aac5-4f97d2109533": {
+        "uid": "558b880e-59ef-43e6-aac5-4f97d2109533",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 1,
+        "text": "{Name}在{SceneName}的镜子前拨着头发，突然失禁了。手停在耳边，镜子里那双眼睛一下子睁圆了。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_toilet": 1,
+            "ethic_is_medium": 1
+        },
+        "settle": {}
+    },
+    "801b8f37-6906-4303-b44a-cf8b217c0f0a": {
+        "uid": "801b8f37-6906-4303-b44a-cf8b217c0f0a",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 0,
+        "text": "{Name}用纸巾按了按尿湿的衣摆，又捧水洗了把脸。抬起头，下巴上还挂着两颗水珠。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_toilet": 1,
+            "ethic_is_medium": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1,
+            "incontinence_penalty": 1
+        }
+    },
+    "14424862-97fb-4e90-935c-899c66a298f1": {
+        "uid": "14424862-97fb-4e90-935c-899c66a298f1",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 1,
+        "text": "{SceneName}里，隔间门才关到一半，{Name}就失禁了。一小摊尿从门底下漫出去，{Name}一把扯下一长截卷纸。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_toilet": 1,
+            "ethic_is_height": 1
+        },
+        "settle": {}
+    },
+    "a5f11e76-38cf-4060-a6a5-0a5591d0d40b": {
+        "uid": "a5f11e76-38cf-4060-a6a5-0a5591d0d40b",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 0,
+        "text": "{Name}沿着门底擦净尿迹，把纸折出一个尖角，按进砖缝里。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_toilet": 1,
+            "ethic_is_height": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1,
+            "incontinence_penalty": 1
+        }
+    },
+    "c2217d2f-51ec-478d-864d-295178614be5": {
+        "uid": "c2217d2f-51ec-478d-864d-295178614be5",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 1,
+        "text": "刚到厕所入口，{Name}脚下一滑，手掌啪地拍在墙上。这一下没憋住，尿湿了裤子。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "at_toilet_entrance": 1,
+            "shame_is_not_height": 1
+        },
+        "settle": {}
+    },
+    "65832163-62cc-4d37-881d-beda7bcb3377": {
+        "uid": "65832163-62cc-4d37-881d-beda7bcb3377",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 0,
+        "text": "{Name}扶着墙擦掉鞋底的尿，把滑开的防滑垫拖回门口，踩平卷起的边角。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "at_toilet_entrance": 1,
+            "shame_is_not_height": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1,
+            "incontinence_penalty": 1
+        }
+    },
+    "aa0cad00-6801-4b00-a82c-87523e2c91ae": {
+        "uid": "aa0cad00-6801-4b00-a82c-87523e2c91ae",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 1,
+        "text": "{Name}在厕所入口突然失禁了。低头看了一眼尿湿的裤子，侧身一闪，躲到了门后。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "at_toilet_entrance": 1,
+            "shame_is_height": 1
+        },
+        "settle": {}
+    },
+    "5af024ed-4d2a-4dba-a778-42da4d2c0e6e": {
+        "uid": "5af024ed-4d2a-4dba-a778-42da4d2c0e6e",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 0,
+        "text": "{Name}从门后伸出手，拿纸抹去脚印和尿迹。门推开一条缝，露出通红的耳尖。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "at_toilet_entrance": 1,
+            "shame_is_height": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1,
+            "incontinence_penalty": 1
+        }
+    },
+    "fec9861e-bb39-4b3e-8634-6f4d53aa66ef": {
+        "uid": "fec9861e-bb39-4b3e-8634-6f4d53aa66ef",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 1,
+        "text": "空教室里，{Name}写到一半忽然没憋住，尿湿了椅面。笔尖一滑，纸上划出一道长长的斜线。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_any_classroom": 1,
+            "scene_no_have_other_character": 1,
+            "not_extreme_urinary_urge": 1,
+            "is_optimistic": 1
+        },
+        "settle": {}
+    },
+    "3bfad653-b134-4ce2-b575-0bab5b6c78c3": {
+        "uid": "3bfad653-b134-4ce2-b575-0bab5b6c78c3",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 0,
+        "text": "{Name}擦干尿湿的椅子，坐下拾起笔，给那道斜线添上伞面和伞骨。画到伞柄的小钩时，嘴角翘了起来。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_any_classroom": 1,
+            "scene_no_have_other_character": 1,
+            "not_extreme_urinary_urge": 1,
+            "is_optimistic": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1,
+            "incontinence_penalty": 1
+        }
+    },
+    "5f8ab193-9bc3-41b2-a721-ebf0cf94228f": {
+        "uid": "5f8ab193-9bc3-41b2-a721-ebf0cf94228f",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 1,
+        "text": "空教室里，{Name}刚尿湿了裤子，走廊上就响起了脚步声。{Name}猛地一缩脖子，两眼直盯着门把手。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_any_classroom": 1,
+            "scene_no_have_other_character": 1,
+            "not_extreme_urinary_urge": 1,
+            "is_pessimism": 1
+        },
+        "settle": {}
+    },
+    "f0791287-7647-440c-a4d5-e241f53ed60e": {
+        "uid": "f0791287-7647-440c-a4d5-e241f53ed60e",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 0,
+        "text": "{Name}的目光没离开门把手。手里的纸巾在椅面那块尿迹上来回蹭，纸屑粘了一手。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_any_classroom": 1,
+            "scene_no_have_other_character": 1,
+            "not_extreme_urinary_urge": 1,
+            "is_pessimism": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1,
+            "incontinence_penalty": 1
+        }
+    },
+    "f4684733-afd4-412f-8cdf-7744ac80242a": {
+        "uid": "f4684733-afd4-412f-8cdf-7744ac80242a",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 1,
+        "text": "{Name}猛地起身，椅脚在空教室里刮出一声尖响。人还没站稳就失禁了，椅沿也沾上了尿。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_any_classroom": 1,
+            "scene_no_have_other_character": 1,
+            "extreme_urinary_urge": 1,
+            "is_resolution": 1
+        },
+        "settle": {}
+    },
+    "cdeacfb9-70aa-4d26-b8d2-f3e42b446589": {
+        "uid": "cdeacfb9-70aa-4d26-b8d2-f3e42b446589",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 0,
+        "text": "{Name}抬脚勾回椅子，卷起袖口，拧干抹布，一把抹掉了椅沿上的尿。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_any_classroom": 1,
+            "scene_no_have_other_character": 1,
+            "extreme_urinary_urge": 1,
+            "is_resolution": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1,
+            "incontinence_penalty": 1
+        }
+    },
+    "4c5ed563-ed38-44f3-a2ea-545068a026c3": {
+        "uid": "4c5ed563-ed38-44f3-a2ea-545068a026c3",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 1,
+        "text": "空教室里，{Name}提起书包又放下。第二次伸手去提，手指刚勾住背带就没憋住，尿了裤子。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_any_classroom": 1,
+            "scene_no_have_other_character": 1,
+            "extreme_urinary_urge": 1,
+            "is_hesitate": 1
+        },
+        "settle": {}
+    },
+    "db017f62-46d4-410a-aea1-9a959e4bff2d": {
+        "uid": "db017f62-46d4-410a-aea1-9a959e4bff2d",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 0,
+        "text": "{Name}把书包挡在尿湿的裤子前，走到教室门口又折回来。背带在手上绕了一圈，又一圈。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_any_classroom": 1,
+            "scene_no_have_other_character": 1,
+            "extreme_urinary_urge": 1,
+            "is_hesitate": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1,
+            "incontinence_penalty": 1
+        }
+    },
+    "a16530b0-036b-4ef6-a1c4-cd9cba7cae0f": {
+        "uid": "a16530b0-036b-4ef6-a1c4-cd9cba7cae0f",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 1,
+        "text": "{Name}朝邻桌比画着，笑到一半没憋住，尿湿了裤子。笑声戛然而止，两只手还举在半空。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_any_classroom": 1,
+            "scene_have_other_character": 1,
+            "not_extreme_urinary_urge": 1,
+            "is_lively": 1
+        },
+        "settle": {}
+    },
+    "2efcfe82-6c7a-4296-933b-e034bf6f5110": {
+        "uid": "2efcfe82-6c7a-4296-933b-e034bf6f5110",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 0,
+        "text": "邻桌递来一包纸巾。{Name}抽出几张擦掉椅子上的尿，抬起头，朝对方咧嘴笑了笑。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_any_classroom": 1,
+            "scene_have_other_character": 1,
+            "not_extreme_urinary_urge": 1,
+            "is_lively": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1,
+            "incontinence_penalty": 1
+        }
+    },
+    "57862419-addf-4387-9786-1a125c9037c0": {
+        "uid": "57862419-addf-4387-9786-1a125c9037c0",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 1,
+        "text": "邻座翻过一页书。{Name}在座位上失禁了，低着头把外套搭在尿湿的裤子上，轻轻撕下一角草稿纸。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_any_classroom": 1,
+            "scene_have_other_character": 1,
+            "not_extreme_urinary_urge": 1,
+            "is_low_key": 1
+        },
+        "settle": {}
+    },
+    "b478475a-a305-41ec-b6b2-74b791eea054": {
+        "uid": "b478475a-a305-41ec-b6b2-74b791eea054",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 0,
+        "text": "{Name}把纸条推到邻座手边。对方起身挡住过道，{Name}挪开外套，擦干尿湿的座椅。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_any_classroom": 1,
+            "scene_have_other_character": 1,
+            "not_extreme_urinary_urge": 1,
+            "is_low_key": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1,
+            "incontinence_penalty": 1
+        }
+    },
+    "ca7998e9-8ac2-44ba-9c0b-9a07a8ebe36b": {
+        "uid": "ca7998e9-8ac2-44ba-9c0b-9a07a8ebe36b",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 1,
+        "text": "离教室门口还差两步，{Name}就失禁了。尿洒在过道上，{Name}咬紧牙关，一手撑住课桌，一手拦住迎面走来的人。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_any_classroom": 1,
+            "scene_have_other_character": 1,
+            "extreme_urinary_urge": 1,
+            "is_tenacity": 1
+        },
+        "settle": {}
+    },
+    "14b81b38-2035-4ab3-82fe-c00d95fc89ce": {
+        "uid": "14b81b38-2035-4ab3-82fe-c00d95fc89ce",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 0,
+        "text": "{Name}接过递来的拖把，来回两趟，把过道里的尿迹拖干。汗珠滑到眉梢，{Name}抬起胳膊蹭了一下。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_any_classroom": 1,
+            "scene_have_other_character": 1,
+            "extreme_urinary_urge": 1,
+            "is_tenacity": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1,
+            "incontinence_penalty": 1
+        }
+    },
+    "a79f513f-6274-4296-8729-3d153f2be80e": {
+        "uid": "a79f513f-6274-4296-8729-3d153f2be80e",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 1,
+        "text": "{Name}在课桌前突然失禁了。旁边有人站了起来。{Name}低头望着尿湿的衣裤，嘴唇直抖，眼泪落在桌上。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_any_classroom": 1,
+            "scene_have_other_character": 1,
+            "extreme_urinary_urge": 1,
+            "is_fragile": 1
+        },
+        "settle": {}
+    },
+    "3d0dae6b-5f20-4290-8738-1ccf7ef99c06": {
+        "uid": "3d0dae6b-5f20-4290-8738-1ccf7ef99c06",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 0,
+        "text": "身旁的人递来一件外套。{Name}把外套围在尿湿的裤子外面，抬手抹了抹眼角，朝对方鞠了一躬。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_any_classroom": 1,
+            "scene_have_other_character": 1,
+            "extreme_urinary_urge": 1,
+            "is_fragile": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1,
+            "incontinence_penalty": 1
+        }
+    },
+    "e431a96b-bbc3-4064-9484-fc61c7274e3a": {
+        "uid": "e431a96b-bbc3-4064-9484-fc61c7274e3a",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 1,
+        "text": "{SceneName}里，{Name}走着走着就失禁了。脚边多了一摊尿，{Name}用鞋尖把一张废纸拨了过去。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_door": 1,
+            "not_in_toilet": 1,
+            "not_at_toilet_entrance": 1,
+            "not_in_any_classroom": 1,
+            "morality_is_low": 1
+        },
+        "settle": {}
+    },
+    "5c455bd7-2883-4308-82dd-54d55df3c6fd": {
+        "uid": "5c455bd7-2883-4308-82dd-54d55df3c6fd",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 0,
+        "text": "废纸只盖住了一半尿迹。{Name}在门垫上蹭了两下鞋底，拉开门走了出去。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_door": 1,
+            "not_in_toilet": 1,
+            "not_at_toilet_entrance": 1,
+            "not_in_any_classroom": 1,
+            "morality_is_low": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1,
+            "incontinence_penalty": 1
+        }
+    },
+    "a5f7c25f-8585-405b-85f0-7c38e72c4475": {
+        "uid": "a5f7c25f-8585-405b-85f0-7c38e72c4475",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 1,
+        "text": "{SceneName}里，{Name}靠着墙攥紧衣摆，还是没憋住，尿湿了裤子。手一松，衣摆上留下几道深褶。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_door": 1,
+            "not_in_toilet": 1,
+            "not_at_toilet_entrance": 1,
+            "not_in_any_classroom": 1,
+            "morality_is_medium": 1
+        },
+        "settle": {}
+    },
+    "66e0b8db-ad77-4ebb-8254-89dd738a1912": {
+        "uid": "66e0b8db-ad77-4ebb-8254-89dd738a1912",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 0,
+        "text": "{Name}扶着墙蹲下，拿纸巾吸干脚边的尿。起身时膝盖一晃，手又撑回了墙上。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_door": 1,
+            "not_in_toilet": 1,
+            "not_at_toilet_entrance": 1,
+            "not_in_any_classroom": 1,
+            "morality_is_medium": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1,
+            "incontinence_penalty": 1
+        }
+    },
+    "f151eb1c-18e8-418a-a6cb-760d25292b72": {
+        "uid": "f151eb1c-18e8-418a-a6cb-760d25292b72",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 1,
+        "text": "{Name}在{SceneName}门口失禁了。地上的尿快漫到纸箱底下，{Name}赶紧弯腰把箱子抱了起来。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_door": 1,
+            "not_in_toilet": 1,
+            "not_at_toilet_entrance": 1,
+            "not_in_any_classroom": 1,
+            "morality_is_height": 1
+        },
+        "settle": {}
+    },
+    "a2131f7d-b730-4894-8331-d381af24ee3c": {
+        "uid": "a2131f7d-b730-4894-8331-d381af24ee3c",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 0,
+        "text": "{Name}擦净门槛上的尿迹，翻过纸箱，伸手摸了摸箱底的四个角，再把箱子放回原处。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "in_door": 1,
+            "not_in_toilet": 1,
+            "not_at_toilet_entrance": 1,
+            "not_in_any_classroom": 1,
+            "morality_is_height": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1,
+            "incontinence_penalty": 1
+        }
+    },
+    "9b365ffe-8d04-4a50-875f-524223f5f82d": {
+        "uid": "9b365ffe-8d04-4a50-875f-524223f5f82d",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 1,
+        "text": "{Name}走到{SceneName}，忽然没憋住，尿了裤子。一阵风掀起外套下摆，{Name}赶忙伸手按住。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "out_door": 1,
+            "not_in_toilet": 1,
+            "not_at_toilet_entrance": 1,
+            "not_in_any_classroom": 1
+        },
+        "settle": {}
+    },
+    "ce676d9c-e0a1-4ae9-a63a-ccfe9d31d8e8": {
+        "uid": "ce676d9c-e0a1-4ae9-a63a-ccfe9d31d8e8",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 0,
+        "text": "{Name}把外套围在腰间，盖住尿湿的裤子，两只袖子打了个双结。风吹乱了头发，几缕粘在嘴角。",
+        "premise": {
+            "incontinence_while_awake": 1,
+            "out_door": 1,
+            "not_in_toilet": 1,
+            "not_at_toilet_entrance": 1,
+            "not_in_any_classroom": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1,
+            "incontinence_penalty": 1
+        }
+    },
+    "358e2340-917a-4d8a-98b1-322d84af7e3f": {
+        "uid": "358e2340-917a-4d8a-98b1-322d84af7e3f",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 1,
+        "text": "{Name}醒来掀开被子，才看见自己夜里尿了床。睡衣和床单湿了一大片，{Name}攥紧了被角。",
+        "premise": {
+            "incontinence_during_sleep": 1
+        },
+        "settle": {}
+    },
+    "9f92ef81-2c20-4aa8-89b1-090ebf7d78df": {
+        "uid": "9f92ef81-2c20-4aa8-89b1-090ebf7d78df",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 0,
+        "text": "{Name}揉了揉眼睛，把尿湿的床单从床垫四角扯下来，湿面朝里折了两折，抱在臂弯里。",
+        "premise": {
+            "incontinence_during_sleep": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1,
+            "incontinence_penalty": 1
+        }
+    },
+    "3669980c-67a9-4f06-a678-fc2c1fcf8345": {
+        "uid": "3669980c-67a9-4f06-a678-fc2c1fcf8345",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 1,
+        "text": "{Name}午睡时尿了裤子。醒来低头一看，哈欠打到一半就停了，脸颊上还印着袖口的折痕。",
+        "premise": {
+            "incontinence_during_siesta": 1
+        },
+        "settle": {}
+    },
+    "9c4d6023-8f14-45ce-8847-0b45012e3f0c": {
+        "uid": "9c4d6023-8f14-45ce-8847-0b45012e3f0c",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 0,
+        "text": "{Name}一手揉着脸上的印子，一手拿纸巾擦掉座位上的尿，擦完又换了张干纸按了按。",
+        "premise": {
+            "incontinence_during_siesta": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1,
+            "incontinence_penalty": 1
+        }
+    },
+    "956c5aeb-59e7-4bd7-9834-fc8c9456e74f": {
+        "uid": "956c5aeb-59e7-4bd7-9834-fc8c9456e74f",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 1,
+        "text": "隔间门一开，{Name}侧身让人先出来，随后进门落闩。坐下小便时，十指还紧紧扣在一起。",
+        "premise": {
+            "in_toilet": 1,
+            "high_urinary_urge": 1,
+            "is_tolerance": 1
+        },
+        "settle": {}
+    },
+    "5e961653-a467-43c4-851e-bbbd3e68be5c": {
+        "uid": "5e961653-a467-43c4-851e-bbbd3e68be5c",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 0,
+        "text": "{Name}尿完，十指一根根松开。冲过水，走到水池前，低头慢慢搓洗指缝。",
+        "premise": {
+            "in_toilet": 1,
+            "high_urinary_urge": 1,
+            "is_tolerance": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1
+        }
+    },
+    "96d16bcd-2ac1-4af9-b2ba-2cec05fee109": {
+        "uid": "96d16bcd-2ac1-4af9-b2ba-2cec05fee109",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 1,
+        "text": "{Name}冲进隔间，门闩拨了两次才扣上。刚一坐下就开始撒尿，一只手还搭在门闩上。",
+        "premise": {
+            "in_toilet": 1,
+            "high_urinary_urge": 1,
+            "is_impetuous": 1
+        },
+        "settle": {}
+    },
+    "0627a0b2-1954-40ae-8e08-79bcc7c9ce2f": {
+        "uid": "0627a0b2-1954-40ae-8e08-79bcc7c9ce2f",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 0,
+        "text": "{Name}刚尿完就按下冲水键，拉开门快步往外走。走过洗手池，又急匆匆折回来拧开水龙头。",
+        "premise": {
+            "in_toilet": 1,
+            "high_urinary_urge": 1,
+            "is_impetuous": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1
+        }
+    },
+    "89caaad6-bde2-4835-940a-167159036c28": {
+        "uid": "89caaad6-bde2-4835-940a-167159036c28",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 1,
+        "text": "{Name}扣好门闩，推了推门板，把包挂上门钩。坐下小便时，又把垂到地上的背带提了起来。",
+        "premise": {
+            "in_toilet": 1,
+            "low_urinary_urge": 1,
+            "is_rigorous": 1
+        },
+        "settle": {}
+    },
+    "de6be8ea-7119-4bf0-97f3-4cea2d308fdc": {
+        "uid": "de6be8ea-7119-4bf0-97f3-4cea2d308fdc",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 0,
+        "text": "{Name}尿完按下冲水键，取下包。临出门，又回头看了一眼空挂钩。",
+        "premise": {
+            "in_toilet": 1,
+            "low_urinary_urge": 1,
+            "is_rigorous": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1
+        }
+    },
+    "0c4c4cc2-1863-4d6e-85f6-771997578b70": {
+        "uid": "0c4c4cc2-1863-4d6e-85f6-771997578b70",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 1,
+        "text": "{Name}打着哈欠踱进{SceneName}的隔间，用脚跟带上门。坐下来撒尿时，哈欠还没打完。",
+        "premise": {
+            "in_toilet": 1,
+            "low_urinary_urge": 1,
+            "is_relax": 1
+        },
+        "settle": {}
+    },
+    "a457f16d-fe92-4a78-ad90-388361d8a906": {
+        "uid": "a457f16d-fe92-4a78-ad90-388361d8a906",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 0,
+        "text": "撒完尿，{Name}伸了个懒腰，顺手冲水。洗过手，对着镜子把额前的乱发往后一捋。",
+        "premise": {
+            "in_toilet": 1,
+            "low_urinary_urge": 1,
+            "is_relax": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1
+        }
+    },
+    "2fdd8d09-7b6e-4bdf-b1c3-227ba61e5381": {
+        "uid": "2fdd8d09-7b6e-4bdf-b1c3-227ba61e5381",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 1,
+        "text": "{Name}在厕所入口扶着墙急喘了两口气。一转过墙角，就撕开应急尿袋，往袋里尿。",
+        "premise": {
+            "at_toilet_entrance": 1,
+            "high_urinary_urge": 1
+        },
+        "settle": {}
+    },
+    "1843d102-7867-47d5-8bd3-08169c6b4802": {
+        "uid": "1843d102-7867-47d5-8bd3-08169c6b4802",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 0,
+        "text": "{Name}尿完直起腰，双手捏紧袋口。额前几缕头发被汗黏在一起，{Name}拿手背往上一抹。",
+        "premise": {
+            "at_toilet_entrance": 1,
+            "high_urinary_urge": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1
+        }
+    },
+    "6bb88af2-8cdd-4d1a-9eb3-ab735b11fc08": {
+        "uid": "6bb88af2-8cdd-4d1a-9eb3-ab735b11fc08",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 1,
+        "text": "{Name}在厕所入口拉开背包，取出便携尿袋。绕到隔墙背面，撑开袋口，往里小便。",
+        "premise": {
+            "at_toilet_entrance": 1,
+            "low_urinary_urge": 1
+        },
+        "settle": {}
+    },
+    "3369a0f6-34e5-42b8-9a57-e7afcd25369f": {
+        "uid": "3369a0f6-34e5-42b8-9a57-e7afcd25369f",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 0,
+        "text": "小便完了，{Name}卷好袋口，把尿袋收进背包。有人推门出来，{Name}往旁边让了半步。",
+        "premise": {
+            "at_toilet_entrance": 1,
+            "low_urinary_urge": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1
+        }
+    },
+    "7e6a4483-5c00-48b2-bd09-4248acb2c43b": {
+        "uid": "7e6a4483-5c00-48b2-bd09-4248acb2c43b",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 1,
+        "text": "空教室里，{Name}反手关上后门，一把推开最后一排的椅子。往课桌后一蹲，撕开应急尿袋就往里尿。",
+        "premise": {
+            "in_any_classroom": 1,
+            "scene_no_have_other_character": 1,
+            "high_urinary_urge": 1,
+            "is_resolution": 1
+        },
+        "settle": {}
+    },
+    "711d61ff-9805-4d01-99f7-eb0f902d36cc": {
+        "uid": "711d61ff-9805-4d01-99f7-eb0f902d36cc",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 0,
+        "text": "{Name}刚尿完，一掌压紧密封条，起身把椅子推回桌下。两张椅背齐齐排成一线。",
+        "premise": {
+            "in_any_classroom": 1,
+            "scene_no_have_other_character": 1,
+            "high_urinary_urge": 1,
+            "is_resolution": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1
+        }
+    },
+    "59bbe1de-0eb3-4e3b-acff-29fadb5d1592": {
+        "uid": "59bbe1de-0eb3-4e3b-acff-29fadb5d1592",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 1,
+        "text": "{Name}在空教室门口探了两次头，松开门把，又握了上去。蹲到讲台后往尿袋里小便时，两眼还盯着门。",
+        "premise": {
+            "in_any_classroom": 1,
+            "scene_no_have_other_character": 1,
+            "high_urinary_urge": 1,
+            "is_hesitate": 1
+        },
+        "settle": {}
+    },
+    "31607a9d-c35f-4de5-aa6e-298e31eeb696": {
+        "uid": "31607a9d-c35f-4de5-aa6e-298e31eeb696",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 0,
+        "text": "尿都撒完了，{Name}还蹲在讲台后。探头看一眼，缩回去，捏紧袋口，又探出头来。",
+        "premise": {
+            "in_any_classroom": 1,
+            "scene_no_have_other_character": 1,
+            "high_urinary_urge": 1,
+            "is_hesitate": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1
+        }
+    },
+    "a6d3cfc8-5199-4b3e-963b-b708ce55cddc": {
+        "uid": "a6d3cfc8-5199-4b3e-963b-b708ce55cddc",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 1,
+        "text": "{Name}拉上空教室的窗帘，把两幅帘子交叠处的缝隙也掩严了。走到后排，沿虚线撕开包装，用便携尿袋小便。",
+        "premise": {
+            "in_any_classroom": 1,
+            "scene_no_have_other_character": 1,
+            "low_urinary_urge": 1,
+            "is_rigorous": 1
+        },
+        "settle": {}
+    },
+    "d77874b2-7752-47d7-8a62-2969db02681c": {
+        "uid": "d77874b2-7752-47d7-8a62-2969db02681c",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 0,
+        "text": "{Name}小便完毕，把封条从头压到尾。俯身看了看椅面和地砖，又把窗帘往两边拉开，左右各留一掌宽。",
+        "premise": {
+            "in_any_classroom": 1,
+            "scene_no_have_other_character": 1,
+            "low_urinary_urge": 1,
+            "is_rigorous": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1
+        }
+    },
+    "c1f7ab3f-a4a5-4e35-bdbf-36dc124ae1ef": {
+        "uid": "c1f7ab3f-a4a5-4e35-bdbf-36dc124ae1ef",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 1,
+        "text": "{Name}趿拉着鞋绕过空教室里歪斜的桌椅，往最后一排一坐，掏出便携尿袋，慢悠悠地往里尿。",
+        "premise": {
+            "in_any_classroom": 1,
+            "scene_no_have_other_character": 1,
+            "low_urinary_urge": 1,
+            "is_relax": 1
+        },
+        "settle": {}
+    },
+    "d7566bb9-3377-4bac-970c-f4ed201b3a4c": {
+        "uid": "d7566bb9-3377-4bac-970c-f4ed201b3a4c",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 0,
+        "text": "尿撒完了，{Name}随手封好袋子，伸脚勾正过道里的椅子。脚一收，鞋掉在了桌底下。",
+        "premise": {
+            "in_any_classroom": 1,
+            "scene_no_have_other_character": 1,
+            "low_urinary_urge": 1,
+            "is_relax": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1
+        }
+    },
+    "473a15f3-a566-4b66-af20-412984112251": {
+        "uid": "473a15f3-a566-4b66-af20-412984112251",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 1,
+        "text": "{Name}轻敲邻桌，指了指手里的应急尿袋。对方起身撑开外套，{Name}在外套后面蹲下，开始往袋里小便。",
+        "premise": {
+            "in_any_classroom": 1,
+            "scene_have_other_character": 1,
+            "high_urinary_urge": 1,
+            "is_steady": 1
+        },
+        "settle": {}
+    },
+    "abc124e4-8c0e-49d5-a60a-8c54c797f0f5": {
+        "uid": "abc124e4-8c0e-49d5-a60a-8c54c797f0f5",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 0,
+        "text": "{Name}尿完，封紧袋口，朝对方点了点头。接过外套，抖平衣角，沿着衣缝叠好递回去。",
+        "premise": {
+            "in_any_classroom": 1,
+            "scene_have_other_character": 1,
+            "high_urinary_urge": 1,
+            "is_steady": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1
+        }
+    },
+    "741630e9-ed27-476e-85fd-9acfa6527c3d": {
+        "uid": "741630e9-ed27-476e-85fd-9acfa6527c3d",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 1,
+        "text": "{Name}抱着应急尿袋跑到讲台旁，朝教室里的人连连摆手。等几个人都背过身，{Name}躲到讲台后往袋里尿。",
+        "premise": {
+            "in_any_classroom": 1,
+            "scene_have_other_character": 1,
+            "high_urinary_urge": 1,
+            "is_childish": 1
+        },
+        "settle": {}
+    },
+    "b50ee970-22aa-47a0-82d9-1ba270643658": {
+        "uid": "b50ee970-22aa-47a0-82d9-1ba270643658",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 0,
+        "text": "尿完了，{Name}从讲台后探出半张红脸。有人招了招手，{Name}也抬手挥了两下，另一只手还攥着封好的尿袋。",
+        "premise": {
+            "in_any_classroom": 1,
+            "scene_have_other_character": 1,
+            "high_urinary_urge": 1,
+            "is_childish": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1
+        }
+    },
+    "d9a256f9-1d83-4318-99bf-443395c3aff9": {
+        "uid": "d9a256f9-1d83-4318-99bf-443395c3aff9",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 1,
+        "text": "{Name}朝黑板一指。几张脸齐齐转了过去，{Name}绕到教室后排，蹲在桌后用便携尿袋撒尿。",
+        "premise": {
+            "in_any_classroom": 1,
+            "scene_have_other_character": 1,
+            "low_urinary_urge": 1,
+            "is_lively": 1
+        },
+        "settle": {}
+    },
+    "ea2e0ee2-f4b7-483a-ad7d-1c021e9634cc": {
+        "uid": "ea2e0ee2-f4b7-483a-ad7d-1c021e9634cc",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 0,
+        "text": "{Name}撒完尿，封好袋子收起来，轻轻拍了两下手。几张脸又齐齐转回来，{Name}咧嘴一笑。",
+        "premise": {
+            "in_any_classroom": 1,
+            "scene_have_other_character": 1,
+            "low_urinary_urge": 1,
+            "is_lively": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1
+        }
+    },
+    "4632be2e-056a-45d6-9e7d-faeb675045f3": {
+        "uid": "4632be2e-056a-45d6-9e7d-faeb675045f3",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 1,
+        "text": "邻座低头翻书。{Name}把便携尿袋夹在笔记本里，贴着教室墙边走到柜子后，抽出尿袋往里小便。",
+        "premise": {
+            "in_any_classroom": 1,
+            "scene_have_other_character": 1,
+            "low_urinary_urge": 1,
+            "is_low_key": 1
+        },
+        "settle": {}
+    },
+    "ade40d21-fb1b-4f3d-bee4-ed9726903b6d": {
+        "uid": "ade40d21-fb1b-4f3d-bee4-ed9726903b6d",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 0,
+        "text": "小便完了，{Name}封好尿袋，踮着脚走回座位。椅脚刚擦着地板响了一声，{Name}便把整把椅子提了起来。",
+        "premise": {
+            "in_any_classroom": 1,
+            "scene_have_other_character": 1,
+            "low_urinary_urge": 1,
+            "is_low_key": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1
+        }
+    },
+    "9c60720f-e4f7-442d-a3ee-b88089a503b7": {
+        "uid": "9c60720f-e4f7-442d-a3ee-b88089a503b7",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 1,
+        "text": "{SceneName}里只有{Name}一人。{Name}快步闪到门后，撕开应急尿袋就开始往里尿。包装纸飘落在鞋边。",
+        "premise": {
+            "in_door": 1,
+            "not_in_toilet": 1,
+            "not_at_toilet_entrance": 1,
+            "not_in_any_classroom": 1,
+            "scene_no_have_other_character": 1,
+            "high_urinary_urge": 1
+        },
+        "settle": {}
+    },
+    "138a4b54-3bfa-48b8-b964-207d8b7c18d5": {
+        "uid": "138a4b54-3bfa-48b8-b964-207d8b7c18d5",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 0,
+        "text": "{Name}尿完，呼了口气，低头封好尿袋。一抬脚，包装纸粘在鞋底，{Name}弯腰把它揭了下来。",
+        "premise": {
+            "in_door": 1,
+            "not_in_toilet": 1,
+            "not_at_toilet_entrance": 1,
+            "not_in_any_classroom": 1,
+            "scene_no_have_other_character": 1,
+            "high_urinary_urge": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1
+        }
+    },
+    "113449af-d360-43da-8912-21eb2a3c6328": {
+        "uid": "113449af-d360-43da-8912-21eb2a3c6328",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 1,
+        "text": "{Name}独自在{SceneName}的角落展开便携尿袋，拇指顺着折痕抹了两下，撑开袋口往里小便。",
+        "premise": {
+            "in_door": 1,
+            "not_in_toilet": 1,
+            "not_at_toilet_entrance": 1,
+            "not_in_any_classroom": 1,
+            "scene_no_have_other_character": 1,
+            "low_urinary_urge": 1
+        },
+        "settle": {}
+    },
+    "02eddfcc-e529-4e14-b6f2-7a8c35e41698": {
+        "uid": "02eddfcc-e529-4e14-b6f2-7a8c35e41698",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 0,
+        "text": "{Name}小便完了，捏紧封口，用纸巾擦了擦指尖，再把纸巾折进外包装里。",
+        "premise": {
+            "in_door": 1,
+            "not_in_toilet": 1,
+            "not_at_toilet_entrance": 1,
+            "not_in_any_classroom": 1,
+            "scene_no_have_other_character": 1,
+            "low_urinary_urge": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1
+        }
+    },
+    "a9e0c740-7afc-49d1-bb50-0481d2d18b40": {
+        "uid": "a9e0c740-7afc-49d1-bb50-0481d2d18b40",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 1,
+        "text": "{SceneName}里，{Name}朝身旁的人急急摆了两下手。那人刚转过身，{Name}就退到墙角，往拆开的应急尿袋里撒尿。",
+        "premise": {
+            "in_door": 1,
+            "not_in_toilet": 1,
+            "not_at_toilet_entrance": 1,
+            "not_in_any_classroom": 1,
+            "scene_have_other_character": 1,
+            "high_urinary_urge": 1
+        },
+        "settle": {}
+    },
+    "44b61a93-def6-4a30-90f1-b1b8a3cfdff0": {
+        "uid": "44b61a93-def6-4a30-90f1-b1b8a3cfdff0",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 0,
+        "text": "{Name}刚撒完尿，便长长地呼出一口气。双手按紧袋口，朝退到门边的人欠了欠身。",
+        "premise": {
+            "in_door": 1,
+            "not_in_toilet": 1,
+            "not_at_toilet_entrance": 1,
+            "not_in_any_classroom": 1,
+            "scene_have_other_character": 1,
+            "high_urinary_urge": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1
+        }
+    },
+    "da9fc019-2201-424f-94ae-3609bc2d15ed": {
+        "uid": "da9fc019-2201-424f-94ae-3609bc2d15ed",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 1,
+        "text": "{Name}在{SceneName}拍了拍身旁人的肩膀，指了指门外。对方转身面向门口，{Name}走到另一头，取出便携尿袋小便。",
+        "premise": {
+            "in_door": 1,
+            "not_in_toilet": 1,
+            "not_at_toilet_entrance": 1,
+            "not_in_any_classroom": 1,
+            "scene_have_other_character": 1,
+            "low_urinary_urge": 1
+        },
+        "settle": {}
+    },
+    "464cf948-62ae-405e-ab6c-432c682abbe5": {
+        "uid": "464cf948-62ae-405e-ab6c-432c682abbe5",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 0,
+        "text": "尿完后，{Name}拉好封条，收起尿袋，回到那人身旁。{Name}用胳膊肘轻轻碰了碰对方，两人一起转过身来。",
+        "premise": {
+            "in_door": 1,
+            "not_in_toilet": 1,
+            "not_at_toilet_entrance": 1,
+            "not_in_any_classroom": 1,
+            "scene_have_other_character": 1,
+            "low_urinary_urge": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1
+        }
+    },
+    "1db43c6f-3601-47b9-a839-2d93f747f864": {
+        "uid": "1db43c6f-3601-47b9-a839-2d93f747f864",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 1,
+        "text": "{Name}独自走在{SceneName}的小路上，拨开树枝，绕到树丛后撒尿。一根细枝弹回来，扫过袖口。",
+        "premise": {
+            "out_door": 1,
+            "scene_no_have_other_character": 1
+        },
+        "settle": {}
+    },
+    "8879ac17-5e6a-4afe-9ff3-ae762053cb4b": {
+        "uid": "8879ac17-5e6a-4afe-9ff3-ae762053cb4b",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 0,
+        "text": "{Name}撒完尿，拨开树枝钻出来。袖口沾了一排草籽，{Name}边走边一粒粒摘下来。",
+        "premise": {
+            "out_door": 1,
+            "scene_no_have_other_character": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1
+        }
+    },
+    "0d49d6ce-805d-4297-9b52-7e5f286a6906": {
+        "uid": "0d49d6ce-805d-4297-9b52-7e5f286a6906",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 1,
+        "text": "{SceneName}里有人迎面走来。{Name}侧身让过，等脚步声远了，绕到路边的矮墙后小便。",
+        "premise": {
+            "out_door": 1,
+            "scene_have_other_character": 1
+        },
+        "settle": {}
+    },
+    "03ba2b26-d56d-4341-80b7-b131fa9e24db": {
+        "uid": "03ba2b26-d56d-4341-80b7-b131fa9e24db",
+        "adv_id": "",
+        "status_id": "79",
+        "start": 0,
+        "text": "{Name}小便完了，理平衣摆，刚从矮墙后迈出一步，又收回脚。几个人说笑着从面前走过。",
+        "premise": {
+            "out_door": 1,
+            "scene_have_other_character": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1
+        }
+    },
+    "c7731680-65f0-4c76-af4a-46ed60e4ce10": {
+        "uid": "c7731680-65f0-4c76-af4a-46ed60e4ce10",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 1,
+        "text": "{Name}咽下娘溺泉的水，转眼变成了女孩子。双手还捧在嘴边，{Name}突然失禁了。",
+        "premise": {
+            "incontinence_spring_transformed": 1
+        },
+        "settle": {}
+    },
+    "e138e8e2-c8ef-42b2-842e-a41636f9ddc5": {
+        "uid": "e138e8e2-c8ef-42b2-842e-a41636f9ddc5",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 0,
+        "text": "{Name}擦净池边的尿迹，俯身望着水面。她抬手捏了捏脸颊，水里的女孩也捏了捏脸。",
+        "premise": {
+            "incontinence_spring_transformed": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1,
+            "incontinence_penalty": 1
+        }
+    },
+    "19f59dad-701d-465d-8dd2-aedc01b8bdeb": {
+        "uid": "19f59dad-701d-465d-8dd2-aedc01b8bdeb",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 1,
+        "text": "{Name}捧起娘溺泉的水喝了一口，突然失禁了。手一松，剩下的泉水全洒在了鞋面上。",
+        "premise": {
+            "incontinence_spring_unchanged": 1
+        },
+        "settle": {}
+    },
+    "edb7fcea-f04b-4a06-ba58-00fdb6723ef0": {
+        "uid": "edb7fcea-f04b-4a06-ba58-00fdb6723ef0",
+        "adv_id": "",
+        "status_id": "80",
+        "start": 0,
+        "text": "{Name}低头看了看尿湿的衣裤，抿紧嘴唇。擦干池边的尿迹，又蹲下来，一只手扶着池沿，一只手擦鞋。",
+        "premise": {
+            "incontinence_spring_unchanged": 1
+        },
+        "settle": {
+            "clear_urinary_urge": 1,
+            "incontinence_penalty": 1
+        }
     }
 }

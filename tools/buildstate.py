@@ -436,7 +436,7 @@ def build_character_mind():
             out_str += f'\n    character_data.status[{cid}] -= now_sub_value'
             out_str += f'\n    character_data.status[{cid}] = max(character_data.status[{cid}],0)'
             out_str += f'\n    change_data.status.setdefault({cid},0)'
-            out_str += f'\n    change_data.status[{cid}] -= now_sub_value\n\n'
+            out_str += f'\n    change_data.status[{cid}] += character_data.status[{cid}] - now_value\n\n'
             out_str += f'\n@settle_behavior.add_settle_behavior_effect(constant.BehaviorEffect.{sub_medium_str})'
             out_str += f'\ndef handle_sub_medium_{skill}(character_id: int, add_time: int, change_data: game_type.CharacterStatusChange, now_time: int):'
             out_str += f'\n    """'
@@ -458,7 +458,7 @@ def build_character_mind():
             out_str += f'\n    character_data.status[{cid}] -= now_sub_value'
             out_str += f'\n    character_data.status[{cid}] = max(character_data.status[{cid}],0)'
             out_str += f'\n    change_data.status.setdefault({cid},0)'
-            out_str += f'\n    change_data.status[{cid}] -= now_sub_value\n\n'
+            out_str += f'\n    change_data.status[{cid}] += character_data.status[{cid}] - now_value\n\n'
             out_str += f'\n@settle_behavior.add_settle_behavior_effect(constant.BehaviorEffect.{sub_large_str})'
             out_str += f'\ndef handle_sub_large_{skill}(character_id: int, add_time: int, change_data: game_type.CharacterStatusChange, now_time: int):'
             out_str += f'\n    """'
@@ -480,7 +480,7 @@ def build_character_mind():
             out_str += f'\n    character_data.status[{cid}] -= now_sub_value'
             out_str += f'\n    character_data.status[{cid}] = max(character_data.status[{cid}],0)'
             out_str += f'\n    change_data.status.setdefault({cid},0)'
-            out_str += f'\n    change_data.status[{cid}] -= now_sub_value\n\n'
+            out_str += f'\n    change_data.status[{cid}] += character_data.status[{cid}] - now_value\n\n'
     with open(out_path,"w",encoding="utf-8") as out_file:
         out_file.write(out_str)
 

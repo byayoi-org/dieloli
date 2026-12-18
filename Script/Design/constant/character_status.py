@@ -153,3 +153,9 @@ class CharacterStatus:
     """ 协同社交场状态 """
     STATUS_READ_BOOK = 75
     """ 阅读书籍 """
+    STATUS_URINATE = 79
+    """ 撒尿 """
+    STATUS_INCONTINENCE = 80
+    """ 失禁 """
+    SLEEP_STATES = frozenset({STATUS_SLEEP, STATUS_SIESTA})
+    """ 睡眠和午睡状态 """

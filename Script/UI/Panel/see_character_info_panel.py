@@ -252,14 +252,18 @@ class CharacterStatusListPanel:
             if status_id in {27, 28}:
                 continue
             status_text = game_config.config_character_state[status_id].name
-            status_value = 0
-            if status_id in character_data.status:
-                status_value = character_data.status[status_id]
-            status_value = round(status_value)
+            status_value = character_data.status.get(status_id, 0)
+            # 尿意每分钟增加 0.02，保留小数以显示短时间内的变化。
+            if status_id != 29:
+                status_value = round(status_value)
             status_value = attr_text.get_value_text(status_value)
             status_value = status_value.lstrip("+")
             now_text = f"{status_text}:{status_value}"
             status_text_list.append(now_text)
+        if status_type == 2:
+            for buff_id in getattr(character_data, "buffs", {}):
+                if buff_id in constant.buff_name_data:
+                    status_text_list.append(_("持续效果:{name}").format(name=constant.buff_name_data[buff_id]))
         if self.center_status:
             now_draw = panel.CenterDrawTextListPanel()
         else:

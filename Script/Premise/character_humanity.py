@@ -22,6 +22,15 @@ def handle_ethic_is_height(character_id: int) -> int:
     return 0
 
 
+@handle_premise.add_premise(constant.Premise.ETHIC_IS_MEDIUM)
+def handle_ethic_is_medium(character_id: int) -> int:
+    """校验角色伦理水平是否介于低和高之间（3～5级）"""
+    return int(not (
+        handle_premise.handle_premise(constant.Premise.ETHIC_IS_LOW, character_id)
+        or handle_premise.handle_premise(constant.Premise.ETHIC_IS_HEIGHT, character_id)
+    ))
+
+
 @handle_premise.add_premise(constant.Premise.ETHIC_IS_LOW)
 def handle_ethic_is_low(character_id: int) -> int:
     """
@@ -55,6 +64,15 @@ def handle_morality_is_height(character_id: int) -> int:
         if level > 5:
             return 1
     return 0
+
+
+@handle_premise.add_premise(constant.Premise.MORALITY_IS_MEDIUM)
+def handle_morality_is_medium(character_id: int) -> int:
+    """校验角色道德水平是否介于低和高之间（3～5级）"""
+    return int(not (
+        handle_premise.handle_premise(constant.Premise.MORALITY_IS_LOW, character_id)
+        or handle_premise.handle_premise(constant.Premise.MORALITY_IS_HEIGHT, character_id)
+    ))
 
 
 @handle_premise.add_premise(constant.Premise.MORALITY_IS_LOW)

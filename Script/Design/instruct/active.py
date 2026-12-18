@@ -4,7 +4,7 @@ from types import FunctionType
 from Script.Core import cache_control, game_type, get_text
 from Script.Design import (
     update, character, attr_calculation, constant, handle_instruct, character_move,
-    map_handle, handle_achieve
+    map_handle, handle_achieve, handle_state_machine, character_behavior
 )
 from Script.Config import normal_config
 from Script.UI.Model import draw
@@ -26,10 +26,38 @@ def handle_eat():
     cache.now_panel_id = constant.Panel.FOOD_BAG
 
 
+@handle_instruct.add_instruct(
+    constant.Instruct.URINATE, constant.InstructType.ACTIVE, _("尿尿"), {constant.Premise.HAS_URINARY_URGE}
+)
+def handle_urinate():
+    """处理在当前场景撒尿的指令"""
+    character_data: game_type.Character = cache.character_data[0]
+    if character_data.dead or character_data.status.get(29, 0) <= 0:
+        return
+    handle_state_machine.handle_state_machine(constant.StateMachine.URINATE, 0)
+    update.game_update_flow(character_data.behavior.duration)
+
+
 @handle_instruct.add_instruct(constant.Instruct.MOVE, constant.InstructType.ACTIVE, _("移动"), {})
 def handle_move():
     """处理移动指令"""
     cache.now_panel_id = constant.Panel.SEE_MAP
+
+
+@handle_instruct.add_instruct(
+    constant.Instruct.MOVE_TO_TOILET,
+    constant.InstructType.ACTIVE,
+    _("去厕所"),
+    {constant.Premise.CAN_REACH_TOILET},
+)
+def handle_move_to_toilet():
+    """前往最近的可用厕所，到达后由玩家自行选择行动"""
+    if cache.character_data[0].dead:
+        return
+    toilets = character_move.nearest_toilets(0)
+    if toilets:
+        destination = map_handle.get_map_system_path_for_str(random.choice(toilets))
+        character_move.own_charcter_move(destination)
 
 
 @handle_instruct.add_instruct(
@@ -153,29 +181,30 @@ def handle_but_clothing():
     {constant.Premise.IN_FOUNTAIN},
 )
 def handle_drink_spring():
-    """处理喝泉水指令"""
-    now_draw = draw.WaitDraw()
-    now_draw.width = width
-    now_draw.text = "\n"
+    """喝到娘溺泉必定失禁，只有男性会同时变身"""
     character_data: game_type.Character = cache.character_data[0]
-    value = random.randint(0, 100)
-    if value <= 5 and not character_data.sex:
-        now_draw.text += _("喝到了奇怪的泉水！身体变化了！！！")
-        character_data.sex = 1
-        character.init_character_end_age(0)
-        character.init_character_height(0)
-        character.init_character_weight_and_bodyfat(0)
-        character.init_character_measurements(0)
-        chest_tem = attr_calculation.get_rand_npc_chest_tem()
-        character_data.chest_tem = chest_tem
-        character_data.chest = attr_calculation.get_chest(chest_tem, character_data.birthday)
-        cache_control.achieve.drowned_girl = True
+    if character_data.dead or character_data.state in constant.CharacterStatus.SLEEP_STATES:
+        return
+    if random.randint(0, 100) <= 5:
+        original_sex = character_data.sex
+        if original_sex == 0:
+            character_data.sex = 1
+            character.init_character_end_age(0)
+            character.init_character_height(0)
+            character.init_character_weight_and_bodyfat(0)
+            character.init_character_measurements(0)
+            chest_tem = attr_calculation.get_rand_npc_chest_tem()
+            character_data.chest_tem = chest_tem
+            character_data.chest = attr_calculation.get_chest(chest_tem, character_data.birthday)
+            cache_control.achieve.drowned_girl = True
+        character_behavior.trigger_incontinence(0, cache.game_time, spring_drinker_sex=original_sex)
     else:
-        now_draw.text += _("喝到了甜甜的泉水～")
-        character_data.status[28] = 0
-    now_draw.text += "\n"
-    now_draw.draw_event = True
-    now_draw.draw()
+        character.relieve_thirst(character_data, character_data.status.get(28, 0), cache.game_time)
+        now_draw = draw.WaitDraw()
+        now_draw.width = width
+        now_draw.text = "\n" + _("喝到了甜甜的泉水～") + "\n"
+        now_draw.draw_event = True
+        now_draw.draw()
     handle_achieve.check_all_achieve()
 
 

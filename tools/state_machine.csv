@@ -69,6 +69,8 @@ see_star,科学类状态机,看星星
 sleep,回复类状态机,睡觉
 rest,回复类状态机,休息一会儿
 siesta,回复类状态机,午睡
+urinate,回复类状态机,撒尿
+incontinence,回复类状态机,失禁
 kiss_to_like_target_in_scene,性爱类状态机,亲吻场景中自己喜欢的还是初吻的随机对象
 kiss_to_no_first_kiss_target_in_scene,性爱类状态机,亲吻场景中自己喜欢的随机对象
 masturbation,性爱类状态机,手淫

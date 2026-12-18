@@ -8,7 +8,7 @@ from Script.Design import (
     update, character, clothing,
     constant, handle_instruct,
     game_time, map_handle, character_handle,
-    character_behavior, attr_calculation, weather,
+    character_behavior, attr_calculation, weather, buff,
 )
 from Script.Config import normal_config
 from Script.UI.Model import draw
@@ -50,6 +50,7 @@ def handle_siesta():
 )
 def handle_sleep():
     """处理睡觉指令"""
+    sleep_start_time = cache.game_time
     game_time.to_next_day()
     for character_id in cache.character_data:
         character_data = cache.character_data[character_id]
@@ -72,12 +73,20 @@ def handle_sleep():
             character_data.sex
         )
         character_data.height.now_height += growth_height
-        # 初始化角色状态
+        # 跳过夜间时间时也要以睡眠状态推进需求和持续效果的计时。
+        character_data.state = constant.CharacterStatus.STATUS_SLEEP
+        needs_updated = character_behavior.update_body_needs(
+            character_data, sleep_start_time, cache.game_time
+        )
+        if needs_updated:
+            buff.settle_buffs(character_data, cache.game_time, game_type.CharacterStatusChange())
+        # 先完成起床和原有的状态恢复，再处理醒来时发现的失禁。
         character_data.state = constant.CharacterStatus.STATUS_ARDER
         if character_id:
             character_data.just_woke_up = True
             for status_id in character_data.status:
-                character_data.status[status_id] = 0
+                if status_id != 29:
+                    character_data.status[status_id] = 0
         else:
             character_data.status[25] = 0
         # 初始化角色行为
@@ -92,17 +101,9 @@ def handle_sleep():
         character_data.behavior.eat_food = None
         character_data.behavior.food_name = ""
         character_data.behavior.food_quality = 0
-        last_hunger_time = character_data.last_hunger_time
-        character_data.status.setdefault(27, 0)
-        character_data.status.setdefault(28, 0)
-        if not character_id:
-            character_data.status[27] += 0.02 * (cache.game_time - last_hunger_time) / 60
-            character_data.status[28] += 0.02 * (cache.game_time - last_hunger_time) / 60
-        else:
-            character_data.status[27] = 0
-            character_data.status[28] = 0
-        character_data.last_hunger_time = cache.game_time
         character_data.extreme_exhaustion_time = 0
+        if needs_updated:
+            character_behavior.check_incontinence(character_id, cache.game_time, constant.Behavior.SLEEP)
         # 刷新角色体重和体脂率
         attr_calculation.handle_character_weight_and_body_fat(character_id)
     # 刷新食堂

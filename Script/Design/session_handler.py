@@ -1,6 +1,6 @@
 from typing import Dict, List, Any
 from Script.Core import cache_control, game_type
-from Script.Design import constant, map_handle
+from Script.Design import character, constant, map_handle
 
 cache: game_type.Cache = cache_control.cache
 
@@ -143,9 +143,8 @@ class DiningSessionHandler(BaseSessionHandler):
                 member_data = cache.character_data.get(member_id)
                 if member_data:
                     member_data.status.setdefault(27, 0) # Hunger
-                    member_data.status.setdefault(28, 0) # Thirst
                     member_data.status[27] = max(0, member_data.status[27] - 2)
-                    member_data.status[28] = max(0, member_data.status[28] - 2)
+                    character.relieve_thirst(member_data, 2, cache.game_time)
                     
                     # Random topic interest boost
                     if random.random() < 0.2:
