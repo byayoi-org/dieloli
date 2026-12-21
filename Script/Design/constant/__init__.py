@@ -15,6 +15,7 @@ from Script.Design.constant.instruct_type import InstructType
 from Script.Design.constant.panel import Panel
 from Script.Design.constant.premise import Premise
 from Script.Design.constant.school import School
+from Script.Design.constant.species import Species
 from Script.Design.constant.state_machine import StateMachine
 
 
@@ -37,8 +38,8 @@ instruct_premise_data: Dict[int, Set] = {}
 """ 指令显示的所需前提集合 """
 instruct_to_type_data: Dict[int, int] = {}
 """ 指令对应的指令类型数据 """
-handle_state_machine_data: Dict[str, FunctionType] = {}
-""" 角色状态机函数 """
+handle_state_machine_data: Dict[str, Dict[str, FunctionType]] = {}
+""" 各物种的状态机函数 {物种id: {状态机id: 处理函数}} """
 buff_effect_data: Dict[str, FunctionType] = {}
 """ 角色持续效果结算函数 """
 buff_name_data: Dict[str, str] = {}

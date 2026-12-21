@@ -32,11 +32,13 @@ def handle_settle_behavior(character_id: int, now_time: int, event_id: str, now_
     self_draw_judge -- 结算的文本里是否有自身的信息
     """
     now_character_data: game_type.Character = cache.character_data[character_id]
+    event_data: game_type.Event = game_config.config_event[event_id]
+    if event_data.species != now_character_data.species:
+        return
     status_data = game_type.CharacterStatusChange()
     status_data.now_target_id = now_target_id
     start_time = now_character_data.behavior.start_time
     add_time = int((now_time - start_time) / 60)
-    event_data: game_type.Event = game_config.config_event[event_id]
     for settle in event_data.settle:
         try:
             constant.settle_behavior_effect_data[settle](

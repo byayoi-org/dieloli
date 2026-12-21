@@ -357,8 +357,9 @@ class CharacterInfoHead:
         status_draw.width = width / 2
         status_draw.text = f"{status_text}"
         if character_data.ai_target != 0:
-            target = game_config.config_target[character_data.ai_target]
-            status_draw.text = target.text
+            target = game_config.config_target.get(character_data.ai_target)
+            if target and target.species == character_data.species:
+                status_draw.text = target.text
         self.draw_list: List[Tuple[draw.NormalDraw, draw.NormalDraw]] = [
             (message_draw, hp_draw),
             (status_draw, mp_draw),
@@ -539,7 +540,7 @@ class CharacterClubText:
 
 class CharacterBirthdayText:
     """
-    角色年龄/生日信息显示面板
+    角色物种、年龄和生日信息显示面板
     Keyword arguments:
     character_id -- 角色id
     width -- 最大宽度
@@ -552,6 +553,8 @@ class CharacterBirthdayText:
         self.width = width
         """ 当前最大可绘制宽度 """
         character_data: game_type.Character = cache.character_data[self.character_id]
+        species_name = game_config.config_species.get(character_data.species, character_data.species)
+        species_text = _("物种：{species}").format(species=species_name)
         age_text = _("年龄:{character_age}岁").format(character_age=character_data.age)
         if character_data.birthday > 0:
             birthday = datetime.datetime.fromtimestamp(character_data.birthday)
@@ -562,7 +565,7 @@ class CharacterBirthdayText:
         birthday_text = _("生日:{birthday_month}月{birthday_day}日").format(
             birthday_month=birthday.month, birthday_day=birthday.day
         )
-        self.info_list = [age_text, birthday_text]
+        self.info_list = [species_text, age_text, birthday_text]
         """ 绘制的文本列表 """
 
     def draw(self):
@@ -570,7 +573,7 @@ class CharacterBirthdayText:
         line = draw.LineDraw(".", self.width)
         line.draw()
         info_draw = panel.CenterDrawTextListPanel()
-        info_draw.set(self.info_list, self.width, 2)
+        info_draw.set(self.info_list, self.width, 3)
         info_draw.draw()
 
 

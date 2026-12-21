@@ -84,6 +84,7 @@ def init_character(character_id: int, character_tem: game_type.NpcTem):
     now_character = game_type.Character()
     now_character.cid = character_id
     now_character.name = character_tem.Name
+    now_character.species = getattr(character_tem, "Species", constant.Species.HUMAN)
     now_character.sex = character_tem.Sex
     now_character.adv = character_tem.AdvNpc
     now_character.target_character_id = -1

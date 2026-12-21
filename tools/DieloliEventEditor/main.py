@@ -6,6 +6,8 @@ import json
 import csv
 import uuid
 import random
+from itertools import islice
+from pathlib import Path
 from openai import OpenAI
 from typing import Optional, Dict, Set, Any
 from PySide6.QtWidgets import (
@@ -53,7 +55,6 @@ status_data: Dict[str, str] = {}
 settle_data: Dict[str, str] = {}
 settle_type_data: Dict[str, Dict[str, Set[str]]] = {}
 macro_data: Dict[str, str] = {}
-event_text_set: set = set()
 
 def load_config() -> None:
     """ 载入前提、状态、结算器和宏配置数据 """
@@ -92,6 +93,8 @@ class Event:
     """ 事件对象 """
     def __init__(self) -> None:
         self.uid: str = ""
+        self.species: str = "human"
+        """ 触发事件的角色物种id """
         self.adv_id: str = ""
         self.status_id: str = ""
         self.start: bool = False
@@ -112,11 +115,11 @@ class EventManager(QObject):
         with open(file_path, "r", encoding="utf-8") as f:
             data = json.load(f)
         self.events.clear()
+        self.current_event_id = None
         for uid, edict in data.items():
             event = Event()
-            event.__dict__ = edict
+            event.__dict__.update(edict)
             self.events[uid] = event
-            event_text_set.add(event.text)
         self.event_updated.emit()
 
     def save_events(self, file_path: str) -> None:
@@ -131,6 +134,7 @@ class EventManager(QObject):
         event.uid = uid
         event.text = text
         if main_window:
+            event.species = main_window.species_combo.currentData()
             current_state = main_window.state_filter_widget.list_widget.currentItem()
             if current_state is not None:
                 selected_state = current_state.data(Qt.UserRole)
@@ -509,6 +513,14 @@ class MainWindow(QMainWindow):
         self.state_filter_widget = StateFilterWidget()
         self.state_filter_widget.stateSelected.connect(self.on_state_selected)
         state_width = self.state_filter_widget_width()
+        self.species_combo = QComboBox()
+        species_path = Path(__file__).resolve().parents[2] / "data" / "csv" / "Species.csv"
+        with species_path.open(encoding="utf-8") as f:
+            for row in islice(csv.DictReader(f), 4, None):
+                self.species_combo.addItem(row["name"], row["cid"])
+        self.species_combo.currentIndexChanged.connect(self.update_event_list)
+        filter_layout.addWidget(QLabel("物种"))
+        filter_layout.addWidget(self.species_combo)
         self.event_type_combo = QComboBox()
         self.event_type_combo.addItem("开始事件", True)
         self.event_type_combo.addItem("结束事件", False)
@@ -615,7 +627,8 @@ class MainWindow(QMainWindow):
             start_type = "结束"
         event_lenght = random.choice(["一", "两", "三", "四", "五"])
         prompt = f"\n请你为游戏中角色的行动设计一条事件文本，只允许使用{event_lenght}句话，每句话不超过60个中文或120个英文，所有断句包括逗号均视为一句\n尽可能避免直接描写对话\n需要避免重复句式\n需要避免和现有的事件相似\n游戏的背景为08年中国小县城的学校，当角色没有明确的高水平的神秘学技能时，事件中不可以出现神秘学元素\n现在角色的行动为:{state_text}，需要设计行动{start_type}时的事件\n请尽可能多的尝试不同的事件\n可以多考虑故事性和冲突性\n事件类型为[结束]时，需要明确事件的结果\n这是过去的参考:\n[+\n"
-        for now_event in event_text_set:
+        species = self.species_combo.currentData()
+        for now_event in {event.text for event in self.event_manager.events.values() if event.species == species}:
             prompt += "  " + now_event + "\n"
         prompt += "]\n这是触发事件所需的前提:\n[\n" + self.generate_premise_list()
         prompt += "]\n应当依照前提条件来写事件文本，即只要符合了这些前提，其他变量任意变化，都不会产生违和感，例如只有在音乐活动室才会有钢琴，天台没有喷泉，早上不会出现暮色\n事件需要尽可能通用，即多次重复出现时不能出现违和感\n请注意，在角色状态中，老师进行讲课被称为[教学]，学生上课被称为[上课]，[睡觉]特指在宿舍中进入深度睡眠，结束即起床，[抚摸]是一种性行为，指抚摸交互对象的身体，[摸头]是一种类似用掌心抚摸小猫的脑袋的亲密行为\n[邀请做爱]指的是邀请对方现在立刻马上原地与自己开始做爱\n为敏感行为设计时不需要避免直白描述\n不需要避免尴尬场景"
@@ -628,6 +641,8 @@ class MainWindow(QMainWindow):
         prompt += "]\n请你设计且仅设计一个事件\n需要避免使用过多的形容词和修饰，请以暗示和留白为主要风格\n为了避免你给出重复的文本，请使用这个随机数作为种子：" + str(random.randint(0, 999999999)) +"\n你需要在返回里给出最终使用的前提和结算器列表\n"
         prompt += "在此状态下现在已有了以下事件，请你参考这些事件的设计风格:\n["
         for uid, event in self.event_manager.events.items():
+            if event.species != species:
+                continue
             if selected_state is not None and event.status_id != selected_state:
                 continue
             if current_type is not None and event.start != current_type:
@@ -698,13 +713,11 @@ class MainWindow(QMainWindow):
             return
         new_event = Event()
         new_event.uid = str(uuid.uuid4())
+        new_event.species = original.species
+        new_event.adv_id = original.adv_id
         new_event.text = original.text + " (复制)"
         new_event.status_id = original.status_id
         new_event.start = original.start
-        new_event.premise = original.premise.copy()
-        new_event.settle = original.settle.copy()
-        self.event_manager.events[new_event.uid] = new_event
-        self.event_manager.current_event_id = new_event.uid
         new_event.premise = original.premise.copy()
         new_event.settle = original.settle.copy()
         self.event_manager.events[new_event.uid] = new_event
@@ -742,7 +755,10 @@ class MainWindow(QMainWindow):
         current_state = self.state_filter_widget.list_widget.currentItem()
         selected_state = current_state.data(Qt.UserRole) if current_state else None
         current_type = self.event_type_combo.currentData()
+        species = self.species_combo.currentData()
         for uid, event in self.event_manager.events.items():
+            if event.species != species:
+                continue
             if selected_state is not None and event.status_id != selected_state:
                 continue
             if current_type is not None and event.start != current_type:
@@ -757,6 +773,13 @@ class MainWindow(QMainWindow):
                     self.event_list.setCurrentRow(i)
                     break
         self.event_list.blockSignals(False)
+        if self.event_list.currentRow() < 0:
+            self.event_manager.current_event_id = None
+            self.text_edit.clear()
+            self.premise_list.clear()
+            self.settle_list.clear()
+        else:
+            self.load_event_detail(self.event_list.currentRow())
 
     def load_event_detail(self, row: int) -> None:
         if row < 0 or row >= self.event_list.count():
@@ -777,7 +800,9 @@ class MainWindow(QMainWindow):
             event = self.event_manager.events.get(uid)
             if event:
                 event.text = self.text_edit.toPlainText()
-                self.update_event_list()
+                item = self.event_list.currentItem()
+                if item is not None and item.data(Qt.UserRole) == uid:
+                    item.setText(event.text)
 
     def update_premise_list(self, event: Event) -> None:
         self.premise_list.clear()

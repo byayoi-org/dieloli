@@ -138,6 +138,12 @@ for i in file_list:
     build_csv_config(now_file, i)
     index += 1
 
+# 运行时和 AI 编辑器共用状态机的物种归属。
+with open(os.path.join("tools", "state_machine.csv"), encoding="utf-8") as machine_file:
+    config_data["StateMachineSpecies"] = {
+        row["cid"]: row["species"] for row in csv.DictReader(machine_file)
+    }
+
 event_file_list = os.listdir(event_dir)
 event_list = []
 for i in event_file_list:

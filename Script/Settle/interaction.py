@@ -7,7 +7,7 @@ from Script.Design import (
     game_time,
     character,
     constant,
-    map_handle
+    handle_state_machine,
 )
 from Script.Core import (
     get_text,
@@ -109,6 +109,11 @@ def handle_let_all_not_students_leaving_classroom(
             if now_identity_data.classroom != classroom_path_str:
                 now_judge = True
         if now_judge:
+            move = handle_state_machine.get_state_machine(
+                constant.StateMachine.MOVE_TO_NEAREST_NOT_CLASSROOM, now_character_id
+            )
+            if move is None:
+                continue
             now_add_time = 1
             if now_time > now_character_data.behavior.start_time:
                 now_add_time = now_time - now_character_data.behavior.start_time
@@ -116,7 +121,7 @@ def handle_let_all_not_students_leaving_classroom(
             if now_character_data.state != constant.CharacterStatus.STATUS_ARDER:
                 constant.settle_behavior_effect_data[constant.BehaviorEffect.INTERRUPT_TARGET_ACTIVITY](character_id, now_add_time, None, now_time)
             now_character_data.behavior.start_time = now_time
-            constant.handle_state_machine_data[constant.StateMachine.MOVE_TO_NEAREST_NOT_CLASSROOM](now_character_id)
+            move(now_character_id)
             if not now_character_id:
                 now_draw = draw.LeftDraw()
                 now_draw.width = window_width

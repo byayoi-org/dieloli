@@ -546,7 +546,16 @@ msgstr ""
 msgid "身份:{club_identity}"
 msgstr ""
 
-#: Script/UI/Panel/see_character_info_panel.py:551
+#: Script/Config/game_config.py:1031 class:Species id:human type:name
+msgid "人类"
+msgstr ""
+
+#: Script/UI/Panel/see_character_info_panel.py:557
+#, python-brace-format
+msgid "物种：{species}"
+msgstr ""
+
+#: Script/UI/Panel/see_character_info_panel.py:558
 #, python-brace-format
 msgid "年龄:{character_age}岁"
 msgstr ""

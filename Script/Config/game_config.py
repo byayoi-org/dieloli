@@ -2,6 +2,7 @@ import os
 from typing import Dict, List, Set
 from Script.Config import config_def
 from Script.Core import json_handle, get_text, game_type, game_path_config
+from Script.Design import constant
 
 
 data_path = os.path.join("data", "data.json")
@@ -92,11 +93,8 @@ config_end_age_tem_sex_data: Dict[int, int] = {}
 """ 各性别最终年龄范围配置数据 """
 config_event: Dict[str, game_type.Event] = {}
 """ 事件配置数据 """
-config_event_status_data: Dict[int, Dict[int, Set]] = {}
-"""
-各个状态下事件列表
-状态id:开始/结束事件:口上id集合
-"""
+config_event_status_data: Dict[tuple[str, int, int], Set[str]] = {}
+""" (物种id, 状态id, 开始/结束) 对应的事件id集合 """
 config_font: Dict[int, config_def.FontConfig] = {}
 """ 字体配置数据 """
 config_font_data: Dict[str, int] = {}
@@ -255,6 +253,10 @@ config_solar_period_weather: Dict[int, config_def.SolarPeriodWeather] = {}
 """ 节气天气配置 """
 config_solar_period_weather_data: Dict[int, List] = {}
 """ 节气天气配置数据 {节气id:[天气列表]} """
+config_species: Dict[str, str] = {}
+""" 物种id对应的显示名称 """
+config_state_machine_species: Dict[str, str] = {}
+""" 状态机id对应的物种id """
 config_stature_description_premise: Dict[int, config_def.StatureDescriptionPremise] = {}
 """ 身材描述文本前提配置 """
 config_stature_description_premise_data: Dict[int, Set] = {}
@@ -265,8 +267,10 @@ config_status: Dict[int, config_def.Status] = {}
 """ 角色状态类型配置数据 """
 config_target: Dict[str, game_type.Target] = {}
 """ 目标配置数据 """
-config_effect_target_data: Dict[int, Set] = {}
-""" 能达成效果的目标集合 """
+config_species_target_data: Dict[str, Set[str]] = {}
+""" 各物种的目标id集合 """
+config_effect_target_data: Dict[tuple[str, str], Set[str]] = {}
+""" (物种id, 效果id) 对应的目标id集合 """
 config_waist_hip_proportion: Dict[int, config_def.WaistHipProportion] = {}
 """ 不同肥胖程度腰臀比例差值配置 """
 config_weather: Dict[int, config_def.Weather] = {}
@@ -1014,30 +1018,50 @@ def load_system_language():
         config_system_language_data[now_tem.name] = now_tem.cid
 
 
+def load_species():
+    """载入物种名称和状态机归属，旧配置中的角色行为均属于人类"""
+    config_species.clear()
+    config_state_machine_species.clear()
+    if "Species" in config_data:
+        now_data = config_data["Species"]
+        translate_data(now_data)
+        for row in now_data["data"]:
+            config_species[row["cid"]] = row["name"]
+    else:
+        config_species[constant.Species.HUMAN] = get_text._("人类")
+    config_state_machine_species.update(config_data.get("StateMachineSpecies", {}))
+
+
 def load_event():
     """载入事件配置"""
     now_data = config_data["Event"]
     translate_data(now_data)
+    config_event.clear()
+    config_event_status_data.clear()
     for tem_data in now_data["data"]:
         now_tem = game_type.Event()
-        now_tem.__dict__ = tem_data
+        now_tem.__dict__.update(tem_data)
         config_event[now_tem.uid] = now_tem
-        config_event_status_data.setdefault(int(now_tem.status_id), {})
-        config_event_status_data[int(now_tem.status_id)].setdefault(int(now_tem.start), set())
-        config_event_status_data[int(now_tem.status_id)][int(now_tem.start)].add(now_tem.uid)
+    for event in config_event.values():
+        key = (event.species, int(event.status_id), int(event.start))
+        config_event_status_data.setdefault(key, set()).add(event.uid)
 
 
 def load_target():
     """载入目标配置"""
     now_data = config_data["Target"]
     translate_data(now_data)
+    config_target.clear()
+    config_species_target_data.clear()
+    config_effect_target_data.clear()
     for tem_data in now_data["data"]:
         now_tem = game_type.Target()
-        now_tem.__dict__ = tem_data
+        now_tem.__dict__.update(tem_data)
         config_target[now_tem.uid] = now_tem
-        for effect in now_tem.effect:
-            config_effect_target_data.setdefault(effect, set())
-            config_effect_target_data[effect].add(now_tem.uid)
+    for target in config_target.values():
+        config_species_target_data.setdefault(target.species, set()).add(target.uid)
+        for effect in target.effect:
+            config_effect_target_data.setdefault((target.species, effect), set()).add(target.uid)
 
 
 def load_waist_hip_proportion():
@@ -1083,6 +1107,7 @@ def load_weight_tem():
 def init():
     """初始化游戏配置数据"""
     load_data_json()
+    load_species()
     load_achieve()
     load_age_judge_sex_experience_tem_data()
     load_age_tem()

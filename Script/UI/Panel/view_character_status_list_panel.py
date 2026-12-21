@@ -235,8 +235,9 @@ class SeeCharacterStatusDraw:
             target_id = now_target.uid
             if now_target.affiliation != "":
                 target_id = now_target.affiliation
-            now_target_data = game_config.config_target[target_id]
-            target_text = now_target_data.text
+            now_target_data = game_config.config_target.get(target_id)
+            if now_target_data and now_target_data.species == character_data.species:
+                target_text = now_target_data.text
         if target_text == "":
             target_text = _("发呆中")
         position_text = attr_text.get_scene_path_text(character_data.position)

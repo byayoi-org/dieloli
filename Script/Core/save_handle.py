@@ -13,7 +13,7 @@ from Script.Core import (
     get_text,
 )
 from Script.Config import normal_config
-from Script.Design import buff
+from Script.Design import buff, constant
 
 cache: game_type.Cache = cache_control.cache
 """ 游戏缓存数据 """
@@ -126,6 +126,8 @@ def input_load_save(save_id: str):
         save_cache.no_character_scene_set.update(new_scenes)
     cache.__dict__ = save_cache.__dict__
     for character_data in cache.character_data.values():
+        if not hasattr(character_data, "species"):
+            character_data.species = constant.Species.HUMAN
         buff.sync_urinary_buff(character_data, character_data.last_hunger_time or cache.game_time)
     if not hasattr(cache, "library_hidden_notes"):
         cache.library_hidden_notes = {}

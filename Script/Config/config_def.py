@@ -774,3 +774,12 @@ class StatureDescriptionText:
     """ 描述文本id """
     text: str
     """ 文本 """
+
+
+class Species:
+    """ 角色物种 """
+
+    cid: str
+    """ 物种id """
+    name: str
+    """ 物种名称 """

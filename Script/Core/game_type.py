@@ -1,5 +1,6 @@
 from uuid import UUID
 from typing import List, Dict, Set
+from Script.Design import constant
 
 
 class FlowContorl:
@@ -45,6 +46,8 @@ class NpcTem:
     def __init__(self):
         self.Name: str = ""
         """ npc名字 """
+        self.Species: str = constant.Species.HUMAN
+        """ npc物种id """
         self.Sex: str = ""
         """ npc性别 """
         self.Age: str = ""
@@ -410,6 +413,8 @@ class Character:
         """ 角色名字 """
         self.nick_name: str = ""
         """ 他人对角色的称呼 """
+        self.species: str = constant.Species.HUMAN
+        """ 角色物种id """
         self.sex: int = 0
         """ 角色性别 """
         self.age: int = 17
@@ -953,6 +958,8 @@ class Event:
         """初始化事件对象"""
         self.uid: str = ""
         """ 事件唯一id """
+        self.species: str = constant.Species.HUMAN
+        """ 触发事件的角色物种id """
         self.adv_id: str = ""
         """ 事件所属advnpcid """
         self.status_id: str = ""
@@ -974,6 +981,8 @@ class Target:
         """初始化目标对象"""
         self.uid: str = ""
         """ 目标唯一id """
+        self.species: str = constant.Species.HUMAN
+        """ 执行目标的角色物种id """
         self.text: str = ""
         """ 目标描述 """
         self.state_machine_id: str = ""

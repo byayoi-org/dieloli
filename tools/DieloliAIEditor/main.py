@@ -38,7 +38,7 @@ def load_ai_data():
         now_data = json_handle.load_json(file_path)
         for k in now_data:
             now_target: game_type.Target = game_type.Target()
-            now_target.__dict__ = now_data[k]
+            now_target.__dict__.update(now_data[k])
             print(now_target.text)
             cache_control.now_target_data[k] = now_target
             cache_control.now_target_id = ""

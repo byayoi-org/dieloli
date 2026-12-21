@@ -7,8 +7,10 @@ premise_type_data: Dict[str, Set] = {}
 """ 前提类型列表 """
 state_machine_data: Dict[str, str] = {}
 """ 状态机列表 """
-state_machine_type_data: Dict[str, Set] = {}
-""" 状态机类型列表 """
+state_machine_species: Dict[str, str] = {}
+""" 状态机id对应的物种id """
+state_machine_type_data: Dict[tuple[str, str], Set[str]] = {}
+""" (物种名称, 状态机类型) 对应的状态机id集合 """
 now_file_path: str = ""
 """ 当前文件路径 """
 now_target_data: Dict[str, Target] = {}

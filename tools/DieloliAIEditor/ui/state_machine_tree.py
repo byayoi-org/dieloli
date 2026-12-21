@@ -15,16 +15,15 @@ class StateMachineTree(QTreeWidget):
         self.setHeaderLabel("状态机列表")
         self.setSelectionMode(QAbstractItemView.SingleSelection)
         self.setSelectionBehavior(QAbstractItemView.SelectRows)
-        state_machine_type_list = list(cache_control.state_machine_type_data.keys())
-        root_list = []
-        for now_type in state_machine_type_list:
-            now_root = QTreeWidgetItem(self)
+        species_nodes = {}
+        for (species, now_type), machines in cache_control.state_machine_type_data.items():
+            if species not in species_nodes:
+                species_nodes[species] = QTreeWidgetItem(self, [species])
+                species_nodes[species].setExpanded(True)
+            now_root = QTreeWidgetItem(species_nodes[species])
             now_root.setText(0,now_type)
-            state_machine_list = list(cache_control.state_machine_type_data[now_type])
-            for state_machine in state_machine_list:
+            for state_machine in machines:
                 state_machine_node = TreeItem(now_root)
                 state_machine_node.cid = state_machine
                 state_machine_node.setText(0,cache_control.state_machine_data[state_machine])
-            root_list.append(now_root)
-        self.addTopLevelItems(root_list)
         self.setFont(self.font)

@@ -40,32 +40,29 @@ def handle_event(character_id: int, start: int, now_time: int, end_time: int) ->
             character_data.behavior.urination_premises = {}
         premise_data = character_data.behavior.urination_premises
     now_event_data = {}
-    if (
-            behavior_id in game_config.config_event_status_data
-            and start in game_config.config_event_status_data[behavior_id]
-    ):
-        for event_id in game_config.config_event_status_data[behavior_id][start]:
-            now_weight = 1
-            event_config = game_config.config_event[event_id]
-            if len(event_config.premise):
-                now_weight = 0
-                for premise in event_config.premise:
-                    if premise in premise_data:
-                        if not premise_data[premise]:
-                            now_weight = 0
-                            break
-                        now_weight += premise_data[premise]
+    event_key = (character_data.species, behavior_id, start)
+    for event_id in game_config.config_event_status_data.get(event_key, ()):
+        now_weight = 1
+        event_config = game_config.config_event[event_id]
+        if len(event_config.premise):
+            now_weight = 0
+            for premise in event_config.premise:
+                if premise in premise_data:
+                    if not premise_data[premise]:
+                        now_weight = 0
+                        break
+                    now_weight += premise_data[premise]
+                else:
+                    now_add_weight = constant.handle_premise_data[premise](character_id)
+                    premise_data[premise] = now_add_weight
+                    if now_add_weight:
+                        now_weight += now_add_weight
                     else:
-                        now_add_weight = constant.handle_premise_data[premise](character_id)
-                        premise_data[premise] = now_add_weight
-                        if now_add_weight:
-                            now_weight += now_add_weight
-                        else:
-                            now_weight = 0
-                            break
-            if now_weight:
-                now_event_data.setdefault(now_weight, set())
-                now_event_data[now_weight].add(event_id)
+                        now_weight = 0
+                        break
+        if now_weight:
+            now_event_data.setdefault(now_weight, set())
+            now_event_data[now_weight].add(event_id)
     now_event_id = ""
     if now_event_data:
         event_weight = value_handle.get_rand_value_for_value_region(list(now_event_data.keys()))

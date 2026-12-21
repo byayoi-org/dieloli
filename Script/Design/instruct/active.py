@@ -34,8 +34,8 @@ def handle_urinate():
     character_data: game_type.Character = cache.character_data[0]
     if character_data.dead or character_data.status.get(29, 0) <= 0:
         return
-    handle_state_machine.handle_state_machine(constant.StateMachine.URINATE, 0)
-    update.game_update_flow(character_data.behavior.duration)
+    if handle_state_machine.handle_state_machine(constant.StateMachine.URINATE, 0):
+        update.game_update_flow(character_data.behavior.duration)
 
 
 @handle_instruct.add_instruct(constant.Instruct.MOVE, constant.InstructType.ACTIVE, _("移动"), {})

@@ -91,6 +91,7 @@ class DataList(QListWidget):
         target = game_type.Target()
         target.uid = item.uid
         target.state_machine_id = cache_control.now_state_machine_id
+        target.species = cache_control.state_machine_species[target.state_machine_id]
         target.text = item.text()
         target.needs_hierarchy = cache_control.now_needs_hierarchy
         cache_control.now_target_data[target.uid] = target
@@ -117,6 +118,7 @@ class DataList(QListWidget):
         target = game_type.Target()
         target.uid = new_item.uid
         target.state_machine_id = old_target.state_machine_id
+        target.species = old_target.species
         for premise in old_target.premise:
             target.premise[premise] = old_target.premise[premise]
         for effect in old_target.effect:
@@ -152,6 +154,8 @@ class DataList(QListWidget):
         for uid in cache_control.now_target_data:
             now_target: game_type.Target = cache_control.now_target_data[uid]
             if now_target.state_machine_id != cache_control.now_state_machine_id:
+                continue
+            if now_target.species != cache_control.state_machine_species.get(now_target.state_machine_id):
                 continue
             if "needs_hierarchy" not in now_target.__dict__:
                 now_target.needs_hierarchy = 0

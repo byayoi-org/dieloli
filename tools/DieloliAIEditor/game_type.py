@@ -8,6 +8,8 @@ class Target:
         """初始化口上对象"""
         self.uid: str = ""
         """ 目标唯一id """
+        self.species: str = "human"
+        """ 执行目标的角色物种id """
         self.text: str = ""
         """ 目标描述 """
         self.state_machine_id: str = ""

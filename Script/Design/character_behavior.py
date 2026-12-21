@@ -240,7 +240,7 @@ def character_target_judge(character_id: int) -> game_type.ExecuteTarget:
     null_target_set = set()
     target, target_weight, judge = search_target(
         character_id,
-        set(game_config.config_target.keys()),
+        game_config.config_species_target_data.get(character_data.species, set()),
         null_target_set,
         target_weight_data,
         0,
@@ -250,7 +250,11 @@ def character_target_judge(character_id: int) -> game_type.ExecuteTarget:
         target = game_type.ExecuteTarget()
         target_weight = 0
 
-    # Process social requests
+    # 目前接受社交邀请属于人类的特殊目标。
+    if character_data.species != constant.Species.HUMAN and character_data.social_requests:
+        for req in character_data.social_requests:
+            handle_reject_social_request(req['session_uid'])
+        character_data.social_requests.clear()
     if character_data.social_requests:
         # Evaluate dynamic weights
         for req in character_data.social_requests:
@@ -299,44 +303,43 @@ def character_target_judge(character_id: int) -> game_type.ExecuteTarget:
     target.character_id = character_id
     return target
 
+
 def run_character_target(target: game_type.ExecuteTarget):
-    """
-    执行角色目标
-    Keyword arguments:
-    Return arguments:
-    game_type.Character -- 更新后的角色数据
-    """
-    now_time: int = cache.game_time
-    character_id: int = target.character_id
-    character_data: game_type.Character = cache.character_data[target.character_id]
-    if target.uid:
-        character_data.just_woke_up = False
-    elif character_data.state == constant.CharacterStatus.STATUS_ARDER:
-        # 夜间脱衣后可能暂时没有可执行目标，避免一直用夜间时间判断能否穿衣。
-        character_data.behavior.start_time = now_time
-    
+    """按执行时的物种确认目标和状态机，避免失效目标影响行为与评分。"""
+    now_time = cache.game_time
+    character_id = target.character_id
+    character_data: game_type.Character = cache.character_data[character_id]
     if target.uid == "SOCIAL_SESSION_ACCEPT":
-        # Handle accepting social session
-        # Find which session is being accepted? We assume active_session or finding from interactions
-        # For simplicity, we just set state to SOCIAL_INTERACTING
+        if character_data.species != constant.Species.HUMAN:
+            return
+        character_data.just_woke_up = False
         character_data.state = constant.CharacterStatus.STATUS_SOCIAL_INTERACTING
         character_data.behavior.start_time = now_time
         character_data.behavior.duration = 10
         character_data.active_session = target.affiliation
         return
-        
-    if target.uid != "":
+
+    if target.uid:
+        targets = game_config.config_species_target_data.get(character_data.species, set())
+        if target.uid not in targets or (target.affiliation and target.affiliation not in targets):
+            return
+        target_config = game_config.config_target[target.uid]
+        handler = handle_state_machine.get_state_machine(target_config.state_machine_id, character_id)
+        if handler is None:
+            return
+        character_data.just_woke_up = False
         if target.imitate_character_id != 0:
             if target.imitate_character_id in cache.character_target_data:
                 cache.character_target_data[target.imitate_character_id].score += 1
                 cache.character_target_score_data[target.imitate_character_id] += 1
         cache.character_target_data[character_id] = target
         cache.character_target_score_data[character_id] = 0
-        target_config = game_config.config_target[target.uid]
         character_data.ai_target = target.affiliation
-        constant.handle_state_machine_data[target_config.state_machine_id](character_id)
+        handler(character_id)
         event.handle_event(character_id, 1, now_time, now_time)
-        cache.character_target_data[target.character_id] = target
+    elif character_data.state == constant.CharacterStatus.STATUS_ARDER:
+        # 夜间脱衣后可能暂时没有可执行目标，避免一直用夜间时间判断能否穿衣。
+        character_data.behavior.start_time = now_time
     start_time = cache.character_data[character_id].behavior.start_time
     now_judge = game_time.judge_date_big_or_small(start_time, now_time)
     if now_judge:
@@ -427,7 +430,8 @@ def trigger_incontinence(
     character_id: int, now_time: int, source_behavior: int = 0, *, spring_drinker_sex: int | None = None
 ):
     """直接触发一次失禁，普通判定和娘溺泉共用首尾事件及结算，不额外推进时间"""
-    handle_state_machine.handle_state_machine(constant.StateMachine.INCONTINENCE, character_id)
+    if not handle_state_machine.handle_state_machine(constant.StateMachine.INCONTINENCE, character_id):
+        return
     behavior = cache.character_data[character_id].behavior
     behavior.incontinence_source = source_behavior
     behavior.temporary_status.spring_drinker_sex = spring_drinker_sex
@@ -531,8 +535,15 @@ def search_target(
     """
     character_data = cache.character_data[character_id]
     target_data: Dict[float, Set[game_type.ExecuteTarget]] = {}
+    machines = constant.handle_state_machine_data.get(character_data.species, {})
     for target in target_list:
         if target in null_target:
+            continue
+        # 递归目标和历史偏好也必须在读取缓存权重前按物种筛选。
+        target_config = game_config.config_target.get(target)
+        if target_config is None or target_config.species != character_data.species:
+            continue
+        if target_config.state_machine_id not in machines:
             continue
         if target in target_weight_data:
             target_data.setdefault(target_weight_data[target], set())
@@ -543,7 +554,6 @@ def search_target(
             target_data.setdefault(now_execute_target.weight, set())
             target_data[now_execute_target.weight].add(now_execute_target)
             continue
-        target_config = game_config.config_target[target]
         if character_data.passive_sex:
             if target_config.needs_hierarchy > 1:
                 continue
@@ -581,7 +591,10 @@ def search_target(
             if premise_judge:
                 now_weight += premise_judge
             else:
-                if premise in game_config.config_effect_target_data and premise not in character_data.premise_data:
+                if (
+                    (character_data.species, premise) in game_config.config_effect_target_data
+                    and premise not in character_data.premise_data
+                ):
                     null_premise_set.add(premise)
                 else:
                     now_target_pass_judge = 1
@@ -594,27 +607,25 @@ def search_target(
             for premise in null_premise_set:
                 now_judge = 0
                 now_target_weight = 0
-                if premise in cache.character_premise_target_data:
-                    if cache.character_premise_target_data[premise]:
-                        conformity_judge = 0
-                        if character_data.nature[1] > 50:
-                            conformity = (character_data.nature[1] - 50) * 2
-                            now_range = random.random() * 100
-                            if now_range < conformity:
-                                conformity_judge = 1
-                        if conformity_judge:
-                            now_target_id = value_handle.get_random_for_weight(
-                                cache.character_premise_target_data[premise])
-                            now_target, now_target_weight, conformity_judge = search_target(
-                                character_id,
-                                {now_target_id},
-                                null_target,
-                                target_weight_data,
-                                now_original_target_id,
-                            )
+                effect_targets = game_config.config_effect_target_data[character_data.species, premise]
+                now_target_list = effect_targets - null_target
+                now_target_list.discard(target)
+                # 存档中的从众权重按前提保存，只从当前物种可用的目标中抽取。
+                history = cache.character_premise_target_data.get(premise, {})
+                weights = {uid: count for uid, count in history.items() if uid in now_target_list}
+                if weights and character_data.nature[1] > 50:
+                    conformity = (character_data.nature[1] - 50) * 2
+                    if random.random() * 100 < conformity:
+                        now_target_id = value_handle.get_random_for_weight(weights)
+                        now_target, now_target_weight, now_judge = search_target(
+                            character_id,
+                            {now_target_id},
+                            null_target,
+                            target_weight_data,
+                            now_weight,
+                            now_original_target_id,
+                        )
                 if not now_judge:
-                    now_target_list = game_config.config_effect_target_data[premise] - null_target
-                    now_target_list.remove(target)
                     now_target, now_target_weight, now_judge = search_target(
                         character_id,
                         now_target_list,
